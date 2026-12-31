@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QG PokeIdle">
+<meta name="robots" content="noindex">
+<title>QG PokeIdle</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><meta name="theme-color" content="#1d1a36"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QG PokeIdle"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ceu:#1d1a3a;--ceu2:#28234f;--poco:#141129;--placa:#332c61;--placa2:#40387a;--luz:#6e62b8;--tinta:#0d0a1f;--texto:#fff4e0;--fraco:#c3b9e6;
+--coral:#ff7557;--coral2:#c9452f;--sol:#ffc84a;--azul:#62c4ff;--vida:#ff8fa3;--ok:#8be0d0;--ruim:#ff9a8a;--px:"Pixelify Sans","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+*{font-variant-ligatures:none}html{scrollbar-color:var(--luz) var(--poco)}
+body{margin:0;color:var(--texto);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",sans-serif;display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh;
+background:var(--ceu);background-image:radial-gradient(#ffffff2e 1px,transparent 1.5px),radial-gradient(#ffc84a2b 1px,transparent 1.5px);background-size:62px 74px,118px 96px;background-position:0 0,31px 40px;background-attachment:fixed}
+h1,h2,h3,.px{font-family:var(--px);font-weight:700;margin:0;line-height:1.15}
+h1{font-size:30px}h2{font-size:20px}h3{font-size:17px}
+p{margin:0 0 10px}
+/* placa: canto em degrau, contorno escuro e filete de luz */
+.placa{position:relative;background:var(--placa);border:3px solid var(--tinta);border-radius:14px;box-shadow:inset 0 0 0 2px var(--luz),inset 0 -5px 0 2px #241e4a,0 4px 0 var(--tinta);padding:18px 18px 22px;min-width:0}
+nav{position:sticky;top:0;height:100vh;padding:14px 0 14px 14px;display:flex;flex-direction:column;gap:6px}
+.marca{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;font-family:var(--px);font-size:22px;font-weight:700;line-height:1}
+.marca small{display:block;font:500 13px var(--px);color:var(--sol)}
+.marca svg{width:46px;height:46px;flex:none}
+button{font:inherit;color:inherit}
+nav button{display:flex;align-items:center;gap:11px;border:3px solid transparent;border-radius:12px;background:none;padding:8px 11px;cursor:pointer;color:var(--fraco);font:500 17px var(--px);text-align:left;transition:background .12s,transform .12s}
+nav button svg{width:20px;height:20px;flex:none}
+nav button:hover{background:var(--ceu2);color:var(--texto)}
+nav button[aria-current=page]{background:var(--coral);border-color:var(--tinta);color:#2a0c06;font-weight:700;box-shadow:inset 0 -4px 0 var(--coral2),0 3px 0 var(--tinta)}
+nav .fim{margin-top:auto}
+main{padding:18px 20px 40px;min-width:0}
+.pag{display:none}.pag.on{display:block;animation:entra .16s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(5px)}}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.entre{justify-content:space-between}
+.grade{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.mt{margin-top:14px}
+.b{border:3px solid var(--tinta);border-radius:11px;background:var(--placa2);box-shadow:inset 0 -4px 0 #2b2558,0 3px 0 var(--tinta);padding:6px 14px 9px;cursor:pointer;font:500 16px var(--px);transition:transform .08s,filter .12s}
+.b:hover{filter:brightness(1.14)}.b:active,nav button:active{transform:translateY(3px);box-shadow:inset 0 -1px 0 #0003}
+.b.pri{background:var(--sol);color:#3a2300;box-shadow:inset 0 -4px 0 #c98a16,0 3px 0 var(--tinta);font-weight:700}
+.b.min{padding:2px 10px 5px;font-size:14px}
+.seg{display:inline-flex;background:var(--poco);border:3px solid var(--tinta);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:8px;padding:4px 12px;cursor:pointer;font:500 15px var(--px);color:var(--fraco)}
+.seg button.on{background:var(--placa2);color:var(--texto)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.fraco{color:var(--fraco)}.peq{font-size:13.5px}.r-ok{color:var(--ok)}.r-md{color:var(--sol)}.r-ru{color:var(--ruim)}
+.num{font:800 26px/1.15 "Segoe UI Variable Display","Segoe UI",-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+input,select,textarea{font:inherit;background:var(--poco);color:var(--texto);border:3px solid var(--tinta);border-radius:10px;padding:7px 10px;max-width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral);flex:none}
+label.c{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--fraco)}label.c>*{color:var(--texto);font-size:15px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}form .cresce{flex:1 1 200px}
+.item{display:flex;gap:11px;align-items:center;padding:9px 0;border-top:2px solid #0000002e}.item:first-of-type{border-top:0}.item>.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.rol{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 9px;border-top:2px solid #0000002e;white-space:nowrap}th{font-size:13.5px;color:var(--fraco);font-weight:500;border:0}th:first-child,td:first-child{text-align:left}
+tr.atual td{background:#ffffff14}
+.feito{text-decoration:line-through;color:var(--fraco)}
+.visor{position:relative;background:var(--tinta);border:3px solid var(--tinta);border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px var(--luz),0 7px 0 var(--tinta);margin:3px}
+.visor canvas{display:block;width:100%;image-rendering:auto}
+.visor .vazio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;background:var(--poco)}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--poco);border:3px solid var(--tinta);border-radius:999px;padding:3px 13px 4px;font:500 15px var(--px)}
+.selo i{width:10px;height:10px;border-radius:3px;background:var(--fraco)}.selo.ok i{background:var(--ok);animation:pisca 1.6s steps(2) infinite}.selo.ru i{background:var(--ruim)}.selo.md i{background:var(--sol)}
+@keyframes pisca{50%{opacity:.25}}
+.vivo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.barra{height:20px;background:var(--poco);border:3px solid var(--tinta);border-radius:8px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--c);box-shadow:inset 0 4px 0 #ffffff45,inset 0 -3px 0 #0000002e;transition:width .4s}
+.jogada{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.jogada svg{width:74px;height:74px;flex:none}.jogada .t{flex:1 1 260px;min-width:0}
+.jogada .num{color:var(--sol)}
+.esp img{display:block;width:100%;border-radius:9px;border:3px solid var(--tinta)}
+.graf{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:3px solid var(--luz)}
+.graf>span{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}.graf>span>i{display:block;width:100%;max-width:26px;margin:auto;margin-bottom:0;background:var(--azul);border-radius:4px 4px 0 0;min-height:0}
+.graf>span:hover>i{background:var(--sol)}
+.eixo{display:flex;gap:2px;font-size:12px;color:var(--fraco)}.eixo span{flex:1;text-align:center;min-width:0;overflow:visible;white-space:nowrap}
+.tempo{display:flex;gap:2px;height:26px;margin:8px 0}.tempo i{border-radius:4px}
+.fase{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px}.fase.agora{background:#ffffff17}
+.telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.telas button{padding:0;border:0;background:none;cursor:zoom-in;text-align:left;width:100%}.telas img{display:block;width:100%;border-radius:9px;border:3px solid var(--tinta)}
+iframe{width:100%;height:760px;border:3px solid var(--tinta);border-radius:12px;background:#0e1116}
+dialog{background:var(--placa);color:var(--texto);border:3px solid var(--tinta);border-radius:16px;box-shadow:inset 0 0 0 2px var(--luz);padding:24px;max-width:480px;width:calc(100% - 32px)}dialog.largo{max-width:94vw}dialog::backdrop{background:#0d0a1fd0}
+ol{padding-left:22px;margin:10px 0}li{margin:5px 0}
+#aviso,#dica{position:fixed;background:var(--texto);color:var(--tinta);border:3px solid var(--tinta);border-radius:11px;padding:7px 14px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:9}#aviso{right:20px;bottom:20px}#dica{padding:3px 9px;font-size:13.5px}
+#aviso.on,#dica.on{opacity:1}[hidden]{display:none!important}
+body.cheia{grid-template-columns:1fr}body.cheia nav{display:none}
+@media(max-width:1180px){.vivo{grid-template-columns:1fr}.lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.lado>*{margin:0!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lin{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:2px solid #0000002e}.lin:first-of-type{border-top:0}.lin>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.solto,.solto button{font-family:inherit!important;font-weight:700!important}.seg.abas{display:flex;width:fit-content;max-width:100%}
+.plano{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;color:inherit;font:inherit}.plano.on{background:var(--placa2);box-shadow:inset 0 0 0 3px var(--sol),inset 0 -5px 0 2px #241e4a,0 4px 0 var(--tinta)}.plano .num{color:var(--sol)}.plano.neg .num{color:var(--ruim)}.plano>:last-child{margin-top:auto}
+.trilha{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:2px solid #0000002e;align-items:center}.trilha:first-child{border-top:0}.trilha .barra{grid-column:1/-1;height:10px;border-width:2px;border-radius:5px}
+.prob{border-left:0;display:grid;gap:4px;padding:12px 0;border-top:2px solid #0000002e}.prob:first-of-type{border-top:0}
+.contas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+details{border-top:2px solid #0000002e;padding:10px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font:700 17px/1.3 var(--px)}details[open] summary{color:var(--sol)}details ul{padding-left:20px;margin:8px 0}
+.passo{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px}.passo>b{font:800 28px/1 "Segoe UI",sans-serif;color:var(--sol)}
+.entrada{position:fixed;inset:0;z-index:20;background:var(--ceu);display:grid;place-items:center;padding:20px;overflow:auto}.entrada .placa{width:100%;max-width:420px}.entrada form>*{width:100%}
+a{color:var(--azul)}.pc{display:contents}body.cel .so-pc{display:none!important}.so-cel{display:none!important}
+@media(max-width:820px){body{display:block;font-size:16px}main{padding:calc(14px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+nav{position:fixed;inset:auto 0 0;top:auto;height:auto;flex-direction:row;justify-content:center;gap:4px;z-index:5;background:var(--poco);border-top:3px solid var(--tinta);box-shadow:inset 0 2px 0 var(--luz);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+nav .marca,nav .fim,nav [data-p]:not(.prin){display:none}nav button{flex:1;max-width:130px;min-height:54px;flex-direction:column;justify-content:center;gap:4px;padding:4px 0;font-size:14px;line-height:1}.so-cel{display:flex!important}
+.b{min-height:44px;font-size:17px}.b.min{font-size:15px}.seg button{min-height:42px;flex:1 1 auto}.seg.abas{width:100%}input,select,textarea{font-size:16px;min-height:46px}input[type=checkbox]{width:26px;height:26px;min-height:0}.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3 .placa{padding:12px 13px 16px}.num{font-size:22px}.placa{padding:16px 14px 20px}form>label.c{flex:1 1 130px}form>label.c>*{width:100%!important}.jogada .b{width:100%}#aviso{left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));text-align:center}.solto{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<nav aria-label="Partes do QG"></nav>
+<main id="m">
+<div class="pag" id="p-vivo">
+  <div class="topo"><div class="linha"><h1>Ao vivo</h1><span class="selo" id="selo"><i></i><span></span></span></div>
+  <div class="linha so-pc"><div class="seg" role="group" aria-label="O que espelhar"><button data-a="modo" data-v="cena" class="on">Batalha</button><button data-a="modo" data-v="tudo">Jogo inteiro</button></div><button class="b" data-a="cheia">Tela cheia</button></div></div>
+  <div id="quais"></div>
+  <div class="placa jogada" id="jogada" aria-live="polite"></div>
+  <div id="abertos"></div>
+  <div class="vivo mt"><div>
+    <div class="visor so-pc"><canvas id="esp" width="1266" height="779" aria-label="Espelho do jogo"></canvas><div class="vazio" id="vazio"></div></div>
+    <div class="grade g3 mt" id="nums"></div>
+    <div class="grade g2 mt so-pc"><div class="placa esp"><h2>Equipe</h2><p></p><img id="i-equipe" alt="Sua equipe, espelhada do jogo"></div><div class="placa esp"><h2>Itens e automações</h2><p></p><img id="i-estoque" alt="Seus itens, espelhados do jogo"></div></div>
+  </div><div class="lado">
+    <div class="placa" id="vitais"></div>
+    <div class="placa mt" id="meuplano"></div>
+    <div class="placa mt"><h2>Problemas e avisos</h2><div id="fluxo"></div></div>
+  </div></div>
+</div>
+<div class="pag" id="p-planos"></div><div class="pag" id="p-precos"></div><div class="pag" id="p-carteira"></div><div class="pag" id="p-contas"></div><div class="pag" id="p-guia"></div><div class="pag" id="p-stats"></div><div class="pag" id="p-telas"></div><div class="pag" id="p-agenda"></div>
+<div class="pag" id="p-calc"><div class="topo"><h1>Calculadora</h1></div><div class="placa"><h2>Refazer as rotas quando você evoluir</h2><ol><li>No jogo, abra a ficha do seu pokemon, selecione do nome até "Stats-base da espécie" e copie.</li><li>Cole a ficha na calculadora abaixo, ponha seu nível e marque o tipo do dia.</li><li>Na tabela que aparecer, selecione da linha "# HUNT" até a última rota, copie e clique no botão.</li></ol><div class="linha"><button class="b pri" data-a="importa">Trazer a tabela para o QG</button><button class="b" data-a="calcfora">Abrir em outra janela</button><button class="b" data-a="limpaR">Voltar para a tabela original</button></div></div><iframe class="mt" id="fr" title="Calculadora de rotas do PokéIdle Hub"></iframe></div>
+<div class="pag" id="p-ajustes"></div><div class="pag" id="p-mais"></div>
+</main>
+<div id="porta"></div>
+<dialog id="d"></dialog><div id="aviso" role="status"></div><div id="dica"></div>
+<script>
+// De onde vêm os dados. No computador, do programa QG. No celular, direto da nuvem (Supabase), com as mesmas regras do nuvem.cs.
+const LOCAL=location.port==='47821';
+const API='https://dodjeptyhyugfirmewsq.supabase.co',PUBLICA='sb_publishable_AR0sIRvH74KYFfU5U-7-FQ_BmwuNMF6',VOLTA=LOCAL?'http://localhost:47821/conta':/ QGApp/.test(navigator.userAgent)?'qgpokeidle://conta':'https://henriqueferreiramendes.github.io/qg-app/';
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const LISTAS=['lembretes','gatilhos','tarefas','carteira','estoque','contas'],SOAQUI=['nivelTreinador','nivelPokemon','rotaAtual','rotaInicio','contaPrincipal','semDormir','avisosVivo'];
+let api,rev='';
+
+if(LOCAL)api=(u,b)=>fetch('/api/'+u,b===undefined?{}:{method:'POST',headers:{'X-QG':'1','X-Rev':rev},body:b}).then(r=>{if(!r.ok)throw Error(r.status);const v=r.headers.get('X-Rev');return v?r.json().then(j=>Object.defineProperty(j,'_rev',{value:v})):r.json()});
+else{
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0)):v);
+const N={eu:Math.random().toString(36).slice(2,12),nome:/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Celular Android':'Navegador',dono:'',email:'',renova:'',cursor:0,juntou:false,itens:{},...ls('qg-nuvem')};
+let acesso='',ate=0,rel=Math.max(0,...Object.values(N.itens).map(i=>i.m)),folga=0,aparelhos=[],erro='',leu=0,enviou=0,timer=0,rodando=null;
+const grava=()=>ls('qg-nuvem',N),hora=()=>rel=Math.max(rel+1,Date.now());
+const pede=async(met,cam,corpo,chave,pref)=>{let r;try{r=await fetch(API+cam,{method:met,headers:{apikey:PUBLICA,...(chave?{Authorization:'Bearer '+chave}:{}),...(corpo?{'Content-Type':'application/json'}:{}),...(pref?{Prefer:pref}:{})},body:corpo?JSON.stringify(corpo):undefined})}catch{throw Error('Sem internet')}
+ let d=null;try{d=await r.json()}catch{}return{c:r.status,d}};
+const motivo=({c,d})=>{const t=[d?.error_code,d?.code,d?.msg,d?.error_description,d?.message].join(' ');
+ for(const[k,v]of[['invalid_credentials','E-mail ou senha errados'],['email_not_confirmed','Falta confirmar o e-mail. Abra a mensagem que chegou e toque no link'],['user_already_exists','Esse e-mail já tem conta. Use Entrar'],['weak_password','Senha fraca. Use pelo menos 6 letras ou números'],['same_password','A senha nova precisa ser diferente da antiga'],['email_address_not_authorized','O envio de e-mails para outras pessoas ainda não foi ligado no Supabase'],['rate_limit','Muitos pedidos seguidos. Espere uma hora e tente de novo'],['limite de 10','As 10 vagas já foram usadas'],['Database error saving','As 10 vagas já foram usadas'],['email_address_invalid','Confira o e-mail digitado'],['validation_failed','Confira o e-mail digitado']])if(t.includes(k))return v;
+ return c===429?'Muitos pedidos seguidos. Espere uma hora e tente de novo':'O servidor respondeu com o erro '+c};
+const entrada=d=>{acesso=d.access_token;ate=Date.now()+(Math.max(60,d.expires_in)-60)*1e3;N.renova=d.refresh_token;grava()};
+async function entrou(d){let u=d.user;if(!u){const r=await pede('GET','/auth/v1/user',null,d.access_token);if(r.c!==200)throw Error(motivo(r));u=r.d}
+ if(N.dono&&N.dono!==u.id){ls('qg-nuvem-'+N.dono,{itens:N.itens,cursor:N.cursor,juntou:N.juntou});Object.assign(N,{itens:{},cursor:0,juntou:false},ls('qg-nuvem-'+u.id));ls('qg-aqui',null)}
+ N.dono=u.id;N.email=u.email;entrada(d);erro='';await roda();mudouFora()}
+async function chave(){if(acesso&&Date.now()<ate)return acesso;const r=await pede('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:N.renova});if(r.c===200){entrada(r.d);return acesso}if([400,401,403].includes(r.c)){N.renova=acesso='';grava();throw Error('Sua entrada venceu. Entre de novo na conta')}throw Error(motivo(r))}
+async function puxa(){const fora=[];let de=folga>0?Math.max(0,N.cursor-50):N.cursor,fim=N.cursor;
+ for(;;){const r=await pede('GET','/rest/v1/registros?select=chave,valor,apagado,mudou,aparelho,ordem&order=ordem.asc&limit=1000&ordem=gt.'+de,null,await chave());if(r.c!==200)throw Error(motivo(r));for(const f of r.d){de=f.ordem;fim=Math.max(fim,de);fora.push([f.chave,{m:f.mudou,a:f.aparelho,j:f.apagado?null:canon(f.valor),foi:true}])}if(r.d.length<1000)break}
+ folga=fim>N.cursor?2:Math.max(0,folga-1);let m=false;
+ if(!N.juntou&&fora.length){const nome=j=>JSON.parse(j).nome,tem=new Set(fora.map(f=>f[0]));for(const l of['lembretes/','gatilhos/','tarefas/']){const ns=new Set(fora.filter(f=>f[0].startsWith(l)&&f[1].j).map(f=>nome(f[1].j)));for(const k in N.itens)if(k.startsWith(l)&&N.itens[k].j&&!tem.has(k)&&ns.has(nome(N.itens[k].j))){delete N.itens[k];m=true}}for(const[k]of fora)if(!k.includes('/')&&N.itens[k])N.itens[k].m=0}
+ for(const[k,x]of fora){rel=Math.max(rel,x.m);const r=N.itens[k];if(r&&(r.m>x.m||r.m===x.m&&r.a>=x.a))continue;if(r?r.j!==x.j:x.j!==null)m=true;N.itens[k]=x}
+ N.juntou=true;N.cursor=fim;leu=Date.now();grava();return m}
+async function empurra(){const v=Object.entries(N.itens).filter(([,x])=>!x.foi).slice(0,300);if(!v.length)return;const r=await pede('POST','/rest/v1/rpc/guardar',{itens:v.map(([chave,x])=>({chave,valor:x.j===null?null:JSON.parse(x.j),apagado:x.j===null,mudou:x.m,aparelho:x.a}))},await chave());if(r.c>=300)throw Error(motivo(r));for(const[k,x]of v)if(N.itens[k]===x)x.foi=true;enviou=Date.now();grava();if(v.length===300)await empurra()}
+// uma rodada por vez: buscar o que é novo, enviar o que mudou aqui, ver os computadores
+const roda=()=>rodando??=(async()=>{try{if(!N.renova)return;const m=await puxa();await empurra();const r=await pede('GET','/rest/v1/aparelhos?select=id,nome,visto,contas',null,await chave());if(r.c===200)aparelhos=r.d;erro='';if(m)mudouFora()}catch(e){erro=e.message}finally{rodando=null}})();
+const logo=()=>{clearTimeout(timer);timer=setTimeout(()=>roda().then(()=>{if(Object.values(N.itens).some(x=>!x.foi)&&!erro)logo()}),1200)};
+setInterval(()=>{if(!document.hidden)roda()},20000);addEventListener('online',logo);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roda()});
+const solta=d=>{const m={};for(const k in d)if(LISTAS.includes(k)&&Array.isArray(d[k]))for(const r of d[k])m[k+'/'+r.id]=r;else if(k==='feitos')for(const x in d[k])m['feitos/'+x]=d[k][x];else m[k]=d[k];return m};
+const junta=()=>{const e=Object.entries(N.itens).filter(([,x])=>x.j!==null).sort((a,b)=>a[1].m-b[1].m);if(!e.length)return{};const d=Object.fromEntries(LISTAS.map(l=>[l,[]]));d.feitos={};for(const[k,x]of e){const i=k.indexOf('/'),v=JSON.parse(x.j);if(i<0)d[k]=v;else if(k.startsWith('feitos/'))d.feitos[k.slice(i+1)]=v;else d[k.slice(0,i)]?.push(v)}return Object.assign(d,ls('qg-aqui'))};
+let mudouFora=()=>{};
+const salvaTudo=D=>{const m=solta(D),aqui={};for(const k in m){if(SOAQUI.includes(k)){aqui[k]=m[k];continue}const j=canon(m[k]);if(N.itens[k]?.j!==j)N.itens[k]={m:hora(),a:N.eu,j,foi:false}}for(const k in N.itens)if(N.itens[k].j!==null&&!(k in m))N.itens[k]={m:hora(),a:N.eu,j:null,foi:false};ls('qg-aqui',aqui);grava();logo()};
+const contaFaz=async p=>{try{const c={email:(p.email||'').trim(),password:p.senha};let r;switch(p.acao){
+ case'entrar':r=await pede('POST','/auth/v1/token?grant_type=password',c);if(r.c!==200)return motivo(r);await entrou(r.d);return'';
+ case'criar':r=await pede('POST','/auth/v1/signup?redirect_to='+encodeURIComponent(VOLTA),c);if(r.c>=300)return motivo(r);if(r.d.access_token){await entrou(r.d);return''}return'ok:Conta criada. Abra o e-mail que chegou, toque no link e depois use Entrar';
+ case'esqueci':r=await pede('POST','/auth/v1/recover?redirect_to='+encodeURIComponent(VOLTA),{email:c.email});return r.c>=300?motivo(r):'ok:Se esse e-mail tiver conta, chega uma mensagem com o link para criar outra senha';
+ case'link':r=await pede('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:p.token});if(r.c!==200)return'Esse link já foi usado ou venceu';await entrou(r.d);return'';
+ case'senha':r=await pede('PUT','/auth/v1/user',{password:p.senha},await chave());return r.c===200?'':motivo(r);
+ case'nome':N.nome=c.email;grava();return'';
+ case'sair':try{await pede('POST','/auth/v1/logout?scope=local',null,await chave())}catch{}N.renova=acesso='';aparelhos=[];grava();return''}}catch(e){return e.message}};
+// o que os computadores contaram há pouco
+const vivo=c=>{const v=aparelhos.filter(a=>a.contas?.contas&&Date.now()-new Date(a.visto)<42e4),todas=v.flatMap(a=>a.contas.contas.map(x=>({...x,pc:a.nome}))).sort((a,b)=>(b.estado==='ok')-(a.estado==='ok')),cs=todas.filter((x,i)=>todas.findIndex(y=>y.conta===x.conta)===i),L=cs.find(x=>x.conta===c)||cs[0]||{estado:'semjogo'};
+ return{...L,mobs:[],contas:cs,problemas:v.flatMap(a=>a.contas.problemas||[]),sync:L.nv?{nivelTreinador:L.nv,rotaAtual:L.centro?null:L.lugar||null}:{}}};
+api=async(u,b)=>{const[p,q]=u.split('?');switch(p){
+ case'dados':if(b===undefined)return junta();salvaTudo(JSON.parse(b));return junta();
+ case'vivo':return vivo(new URLSearchParams(q).get('c'));
+ case'avisos':return{disparados:[],historico:[],problemas:vivo('').problemas};
+ case'nuvem':return{ligada:!!N.renova,email:N.renova?N.email:'',erro,eu:N.eu,nome:N.nome,falta:Object.values(N.itens).filter(x=>!x.foi).length,enviou:enviou?new Date(enviou).toISOString():'',leu:leu?new Date(leu).toISOString():'',aparelhos};
+ case'conta':return contaFaz(JSON.parse(b));
+ case'precos':{const g=ls('qg-precos');if(!N.renova)return g||{};if(g&&Date.now()-g.lido<9e5)return g;const r=await pede('GET','/rest/v1/mercado?select=dados&id=eq.1',null,await chave());if(r.c===200&&r.d[0]?.dados){const d={...r.d[0].dados,lido:Date.now()};ls('qg-precos',d);return d}return g||{}}
+ case'especie':{const n=new URLSearchParams(q).get('n');return fetch('https://pokeidleguide.io/data/mercado-precos/'+encodeURIComponent(n)+'.json').then(r=>r.ok?r.json():{vendas:[]})}
+ default:return null}};
+api.aoMudar=f=>{mudouFora=f;if(N.renova)roda()};
+}
+// Contas do QG: áreas, preços, lucro e planos. Nada aqui mexe na tela.
+const COL=[15,17,20,24,30,40,50,60,80,100,120,150,200,250,300,500,700,1000,1500,2000,2500,3500,5000];
+const TIPOS=['Normal','Fogo','Água','Planta','Elétrico','Gelo','Lutador','Venenoso','Terrestre','Voador','Psíquico','Inseto','Pedra','Fantasma','Dragão','Sombrio','Aço','Fada'];
+const REG={ka:'Kanto',jo:'Johto',ho:'Hoenn',si:'Sinnoh',un:'Unova',O:'Outland'};
+const REGIOES=[['Kanto',1],['Outland',150],['Johto',200],['Hoenn',500],['Sinnoh',1000],['Unova',5000],['Kalos',10000],['Alola',25000],['Galar',40000],['Paldea',75000]];
+const sem=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// uma linha por área: derrotas por hora e risco em cada faixa de nível (Charmander, evoluindo no 40 e no 80, dia comum)
+const T=`Parasect||ka|50|11.3|940|1|1508|434|------ahadcan7aqfas5asuat1at1at1at1at1at1at1at1at1at1at1a
+Magnemite||ka|10|4.16|1465|1|68|166|ejagrajeam7apjat5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5a
+Kakuna||ka|10|11.7|1175|1|68|166|egagvajjamdapbasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqa
+Metapod||ka|10|11|1175|1|68|166|e5agaaioalxap8at5at8at8at8at8at8at8at8at8at8at8at8at8at8at8at8at8at8a
+Bulbasaur||ka|20|3.7|1465|1|248|251|--5ma7caahajfan1apsasuasxasxasxasxasxasxasxasxasxasxasxasxasxasxa
+Weepinbell||ka|30|3.7|1175|1|548|320|----4kbaraerai7aqparoarwarwarwarwarwarwarwarwarwarwarwarwarwa
+Venonat||ka|20|11.7|1175|1|248|251|--4xa6ka97aj3amoapoatpattattattattattattattattattattattattattatta
+Tangela||ka|50|3|1175|1|1508|434|------66a7yahdamsaq8asaat7ataataataataataataataataataataa
+Gloom||ka|30|3.7|1175|1|548|320|----3rb93acfag2aq2asnattau5au8au8au8au8au8au8au8au8au8au8au8a
+Diglett||ka|10|8|1175|1|68|166|ascd5cg5bj5bmsas8asnasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqasqa
+Exeggcute||ka|10|3.10|1175|1|68|166|afacaaevaiaam1asmat2at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5a
+Ivysaur||ka|40|3.7|1175|1|968|379|-----5ja86aauajiao6aqtasiat5at8at8at8at8at8at8at8at8at8at8a
+Abra||ka|10|10|1465|1|68|166|8yaavadoagualuashauxav5av9av9av9av9av9av9av9av9av9av9av9av9av9av9av9a
+Gastly||ka|20|13.7|1465|1|248|251|--3sa53a7cafhajvamkasiat5at8at8at8at8at8at8at8at8at8at8at8at8at8a
+Butterfree||ka|30|11.9|940|1|548|320|----40c9fbd3agkapaarlas7asdasgasgasgasgasgasgasgasgasgasgasga
+Spearow||ka|10|0.9|1175|1|68|166|7ib9bbbdaeoaimaquasaaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaska
+Beedrill||ka|30|11.7|940|1|548|320|----40c9obcvagtaq5aspatzaujaumaumaumaumaumaumaumaumaumaumauma
+Doduo||ka|10|0.9|1175|1|68|166|7eb8wbaobeaahraq7arqas1as1as1as1as1as1as1as1as1as1as1as1as1as1as1as1a
+Pikachu||ka|60|4|1175|1|2168|484|-------40b8kbc4aejajpaouaqwaruas9as9as9as9as9as9as9as9a
+Meowth||ka|20|0|1175|1|248|251|--33b43b60bdwahqaldas5asvaszat2at2at2at2at2at2at2at2at2at2at2at2a
+Zubat||ka|10|7.9|1465|1|68|166|6va89aagadpahxaptaskat2at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5a
+Mankey||ka|10|6|1465|1|68|166|6oa87aadad8ahmaqhatlaugausausausausausausausausausausausausausausausa
+Ekans||ka|10|7|1175|1|68|166|6gb81b9uacyagsapaarzastaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswa
+Nidoranma|Nidoran Male|ka|10|7|1465|1|68|166|66a7ra9macmageaq1at0atmatxatxatxatxatxatxatxatxatxatxatxatxatxatxatxa
+Voltorb||ka|10|4|1175|1|68|166|5vb77b8yabsag5aozas4atgatnatnatnatnatnatnatnatnatnatnatnatnatnatnatna
+Ditto||ka|50|0|940|1|1508|434|------3fb4kbbbaf2aimanjargat0atfatiatiatiatiatiatiatiatia
+Kadabra||ka|50|10|1175|1|1508|434|------3kc4zbb6aeyaicammaqmas4asmassassassassassassassassa
+Koffing||ka|10|7|1175|1|68|166|5hb6qb8aaaxaenaomas3asfaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswa
+Nidoranfe|Nidoran Female|ka|10|7|1465|1|68|166|5ba6ia8eaauaeoaooas5atfau4au4au4au4au4au4au4au4au4au4au4au4au4au4au4a
+Haunter||ka|50|13.7|1175|1|1508|434|------3dc4qbb7aetaicamzar3as7askasnasnasnasnasnasnasnasna
+Machop||ka|20|6|1465|1|248|251|--25a2va45aacadmahqaruasjaswaswaswaswaswaswaswaswaswaswaswaswaswa
+Farfetch'D|Farfetchd|ka|50|0.9|940|1|1508|434|------2vb3xb9qadlagmakwaqrasratmau1au1au1au1au1au1au1au1a
+Eevee||ka|40|0|1175|1|968|379|-----2sb46b5saddahgakwapdaspattau5au8au8au8au8au8au8au8au8a
+Clefairy||ka|40|17|1175|1|968|379|-----2ia3ma4zabzafbaipandaqsartaryaryaryaryaryaryaryaryarya
+Hitmonlee||ka|60|6|940|1|2168|484|-------2ac6ka9iad4ah3am9apnarnaueaueaueaueaueaueaueauea
+Dodrio||ka|60|0.9|940|1|2168|484|-------2ic66b9cadbaggam3aqoashattattattattattattattatta
+Hitmonchan||ka|60|6|940|1|2168|484|-------22c67a8yacdafoalraotar8at2at2at2at2at2at2at2at2a
+Persian||ka|50|0|940|1|1508|434|------2eb3cb86accaf3aj1aooarqat0atiatiatiatiatiatiatiatia
+Jigglypuff||ka|40|0.17|1175|1|968|379|-----2sb41a5tadeahdakfaovaseataathathathathathathathathatha
+Fearow||ka|50|0.9|940|1|1508|434|------2eb3db8iac4af6ajcaoeargasdasnasnasnasnasnasnasnasna
+Nidorino||ka|30|7|1175|1|548|320|----1sc4rb6ta8qairan7aqrasuau1au4au4au4au4au4au4au4au4au4au4a
+Raticate||ka|30|0|940|1|548|320|----1qc4kb6ja8naiealyapdas3at1at8at8at8at8at8at8at8at8at8at8a
+Drowzee||ka|30|10|1175|1|548|320|----1nb46a65a89ah7akwaobas0atoau7auaauaauaauaauaauaauaauaauaa
+Pidgeotto||ka|20|0.9|1175|1|248|251|--20c2pb3wb9jadfagoaqtasvatwaucaucaucaucaucaucaucaucaucaucaucauca
+Electrode||ka|40|4|940|1|968|379|-----2ab3db4qa98adpahealwaqnas2asmaszaszaszaszaszaszaszasza
+Grimer||ka|10|7|1175|1|68|166|3xb4xb69b8babial3aorar9asnasnasnasnasnasnasnasnasnasnasnasnasnasnasna
+Cloyster||ka|60|2.5|940|1|2168|484|-------1zd7ubaybdoaibanvarbaszatiatiatiatiatiatiatiatia
+Nidorina||ka|30|7|1175|1|548|320|----1lb47a68a8aahfal7aonaruaswaszaszaszaszaszaszaszaszaszasza
+Arbok||ka|40|7|940|1|968|379|-----2ab3fb4rbbbaf5aioankargasqat4at7at7at7at7at7at7at7at7a
+Porygon||ka|20|0|1465|1|248|251|--1ma26a34a7xaataeranoaraas7askasnasnasnasnasnasnasnasnasnasnasna
+Dugtrio||ka|40|8|940|1|968|379|-----28d57c71cfiaj6an3aqfasnatbateateateateateateateateatea
+Tauros||ka|60|0|940|1|2168|484|-------1xb50b7oaa8adoajiantaqyatyau2au2au2au2au2au2au2a
+Lickitung||ka|60|0|1175|1|2168|484|-------1qb4ha6ja94adfaieampappatmatqatqatqatqatqatqatqa
+Sandshrew||ka|20|8|1175|1|248|251|--1md28d4rccdbg1ak6atkavfavpavpavpavpavpavpavpavpavpavpavpavpavpa
+Primeape||ka|30|6|1175|1|548|320|----1kc47b66b88aj6anaapnassau4aubaubaubaubaubaubaubaubaubauba
+Golbat||ka|40|7.9|1175|1|968|379|-----21b31b47aarae7ahdaleaqhasbasvat5at5at5at5at5at5at5at5a
+Rattata||ka|1|0|1175|1|8|41|tnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatnatna
+Cubone||ka|20|8|1175|1|248|251|--1jd2rc3xcaebdcah7ar1aspat4at7at7at7at7at7at7at7at7at7at7at7at7a
+Machoke||ka|40|6|1175|1|968|379|-----24c38b4dbd7agwal2aofasbatkatvatvatvatvatvatvatvatvatva
+Bellsprout||ka|1|3.7|1465|1|8|41|t5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5a
+Oddish||ka|1|3.7|1465|1|8|41|t5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5at5a
+Hypno||ka|60|10|940|1|2168|484|-------1ib3oa5ia7uaazagaak9an6ashasqasqasqasqasqasqasqa
+Caterpie||ka|1|11|1465|1|8|41|t4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4at4a
+Paras||ka|1|11.3|1175|1|8|41|swaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswaswa
+Pidgey||ka|1|0.9|1465|1|8|41|spaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspaspa
+Weedle||ka|1|11.7|1465|1|8|41|skaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaska
+Marowak||ka|50|8|940|1|1508|434|------1kd2uc7maazadkai6anvarkat6auaauaauaauaauaauaauaauaa
+Sandslash||ka|60|8|940|1|2168|484|-------1jd5ja8iaazaenak8ao5aq2arharharharharharharharha
+Magikarp||ka|1|2|1175|1|8|41|ovaq5aqzas5as5as5as5as5as5as5as5as5as5as5as5as5as5as5as5as5as5as5as5a
+Dewgong||ka|60|2.5|940|1|2168|484|-------1jc3zb5sb7vabxah4akvao9asqat0at0at0at0at0at0at0a
+Poliwag||ka|1|2|1465|1|8|41|oraq0aquaryaryaryaryaryaryaryaryaryaryaryaryaryaryaryaryaryaryaryarya
+Geodude||ka|1|12.8|1465|1|8|41|ojap5aqiaqsarkarkarkarkarkarkarkarkarkarkarkarkarkarkarkarkarkarkarka
+Horsea||ka|10|2|1465|1|68|166|2ta3ia4ga64a8uahxam0aoxasmasmasmasmasmasmasmasmasmasmasmasmasmasmasma
+Shellder||ka|10|2|1175|1|68|166|2mc3bc47b5pb7wbhealraoqasrasrasrasrasrasrasrasrasrasrasrasrasrasrasra
+Chansey||ka|60|0|1175|1|2168|484|-------12b2ba3ha50a7iablag5ajxar1asxatcatcatcatcatcatca
+Dratini||ka|30|14|1465|1|548|320|----0ua2aa3ca4mad8ahralwaolas6at6atkatkatkatkatkatkatkatkatka
+Charmander||ka|20|1|1465|1|248|251|--0ya1aa1wa50a7ga9palpaooapyariaryaryaryaryaryaryaryaryaryaryarya
+Onix||ka|60|12.8|1175|1|2168|484|-------17c3ec50b6wb9qaexaiqamuar3ar8ar8ar8ar8ar8ar8ar8a
+Vulpix||ka|20|1|1175|1|248|251|--0wa18a1sa4qa6ua92aldaovaqlasqatwau4au4au4au4au4au4au4au4au4au4a
+Staryu||ka|20|2|1175|1|248|251|--0ud15d1yc5gb7fa9falnap9aqwartasgasgasgasgasgasgasgasgasgasgasga
+Growlithe||ka|30|1|1175|1|548|320|----0pa1wa2va3yackafxaj4amaaq4ar4arjarlarlarlarlarlarlarlarla
+Krabby||ka|10|2|1175|1|68|166|1wd3dc49c5tb8bbi5alzap6atqatqatqatqatqatqatqatqatqatqatqatqatqatqatqa
+Goldeen||ka|10|2|1175|1|68|166|1wc2cc30b43b5wbdhaiialgas6at3at3at3at3at3at3at3at3at3at3at3at3at3at3a
+Tentacool||ka|10|2.7|1175|1|68|166|1vc2ac2yb3zb5sactah6akrasfatkatvatzatzatzatzatzatzatzatzatzatzatzatza
+Squirtle||ka|20|2|1465|1|248|251|--0rb10a1ga41a63a7saiwambapearxastaszaszaszaszaszaszaszaszaszasza
+Charmeleon||ka|40|1|1175|1|968|379|-----0ya1ea1xa67a95achagaaluaomaqnasgasgasgasgasgasgasgasga
+Ponyta||ka|20|1|1175|1|248|251|--0qb0za1fa3xa5sa7taibamkap8arzatiattattattattattattattattattatta
+Seadra||ka|50|2|1175|1|1508|434|------0vd1fc51b7iba7adlaimam2ap9ar9arbarbarbarbarbarbarba
+Psyduck||ka|20|2|1175|1|248|251|--0pd13c1lc4cb66a8majyao3apkasbat9atgatgatgatgatgatgatgatgatgatga
+Kingler||ka|60|2|940|1|2168|484|-------0rd3pc51b6mba9aezaipamcat1aujaujaujaujaujaujauja
+Graveler||ka|40|12.8|1175|1|968|379|-----0vd1hc23c5jc8dbb8bezakraomar0asqasqasqasqasqasqasqasqa
+Rhyhorn||ka|30|8.12|1465|1|548|320|----0kb1ma2ea3fa96adcafzakdaq7as3asrasyasyasyasyasyasyasyasya
+Poliwhirl||ka|30|2|1175|1|548|320|----0jd1nc2eb3abaxaepahkalyapiarjas7asdasdasdasdasdasdasdasda
+Wartortle||ka|40|2|1175|1|968|379|-----0sc15c1mb5ta7zaauaehaizao2apparaarcarcarcarcarcarcarca
+Slowpoke||ka|10|2.10|1175|1|68|166|1ac1lc22b2sb40baeae2ailarrashasuasuasuasuasuasuasuasuasuasuasuasuasua
+Seel||ka|20|2|1175|1|248|251|--0kd0tc16c38b4ka68agxaluanwapzasgat0at0at0at0at0at0at0at0at0at0a
+Seaking||ka|50|2|940|1|1508|434|------0ld0wc39b4tb66a95adtaicalpaqxarnarnarnarnarnarnarna
+Kabuto||ka|20|12.2|1175|1|248|251|--0gd0ld0yc2rb41b5laehajuan8aqhaukauyav2av2av2av2av2av2av2av2av2a
+Omanyte||ka|20|12.2|1175|1|248|251|--0dd0id0tc2ab3gb4kadhaglakuaogartasyat5at5at5at5at5at5at5at5at5a
+Slowbro||ka|60|2.10|940|1|2168|484|-------0hd1zb31b3yb5va97adaahdap7asnattattattattattatta
+Furious Scizor||O|150|11.16|940|0|13508|839|-----------9tafoajyaobatqaugaugaugaugaugaugauga
+Furious Whimsicott||O|150|3.17|940|0|13508|839|-----------7mac0afsaj1as1ateathathathathathatha
+Ancient Pinsir||O|150|11|940|0|13508|839|-----------7mabfafjainaqyasdasdasdasdasdasdasda
+Furious Scyther||O|150|11.9|940|0|13508|839|-----------6dab9aeiaikariatzaugaugaugaugaugauga
+Ancient Meganium||O|150|3|940|0|13508|839|-----------57a8zadcafsapvatnaubaubaubaubaubauba
+Heavy Piloswine||O|150|5.8|940|0|13508|839|-----------58b8waciafwapyat1atnatnatnatnatnatna
+Pinsir||ka|100|11|940|1|6008|658|---------7la9wadmaiuanwaqhasxat0at0at0at0at0at0at0a
+Scyther||ka|100|11.9|1175|1|6008|658|---------6ua9baddai3alzapqasyat1at1at1at1at1at1at1a
+Furious Skarmory||O|150|16.9|940|0|13508|839|-----------5jb95acqafxap0asiassassassassassassa
+Psy Jynx||O|150|5.10|940|0|13508|839|-----------68balbe8ai6ar0at0atkatnatnatnatnatna
+Brave Venusaur||O|150|3.7|940|0|13508|839|-----------5ib93adeafzaoras6aslaslaslaslaslasla
+Jynx||ka|100|5.10|940|1|6008|658|---------6kb8xbcwahxamnap6asvat5at5at5at5at5at5at5a
+Magneton||ka|80|4.16|1175|1|3848|576|--------6kc9jccbbhgbnaap9artat5at5at5at5at5at5at5at5a
+Psy Exeggutor||O|150|3.10|940|0|13508|839|-----------5jb9bbdjag1aqpatvaubaubaubaubaubauba
+Venomoth||ka|60|11.7|940|1|2168|484|-------4zbbzafhaiwan9ardaseaslasoasoasoasoasoasoasoasoa
+Venusaur||ka|80|3.7|940|1|3848|576|--------5ib82bayaf0akdaovarzaucaufaufaufaufaufaufaufa
+Exeggutor||ka|100|3.10|940|1|6008|658|---------5kb82bbeah3akzao6atbatqatqatqatqatqatqatqa
+Vileplume||ka|70|3.7|940|1|2948|531|--------81bbcaecaiyanzasfaueavdavdavdavdavdavdavdavda
+Victreebel||ka|60|3.7|940|1|2168|484|-------4kcbdbf8ailamvareasnat2at5at5at5at5at5at5at5at5a
+Taekwondo Hitmonlee||O|150|6|940|0|13508|839|-----------3za6ka96ad3amaarmaubaumaumaumaumauma
+Brave Steelix||O|150|16.8|940|0|13508|839|-----------51a8cabfaezaouasgasqasqasqasqasqasqa
+Brave Alakazam||O|150|10|940|0|13508|839|-----------3bb5jb8gaazakmaqyatlau4au4au4au4au4a
+Mr. Mime||ka|80|10.17|940|1|3848|576|--------3gb51b70aa3afdaj5an4asiatbateateateateateatea
+Alakazam||ka|100|10|940|1|6008|658|---------3cb4qb6vabcaf7aiqar7asvat5at5at5at5at5at5a
+Electabuzz||ka|100|4|1175|1|6008|658|---------2nc3nc5ib95aczagzaq8asdat7ataataataataataa
+Evil Cloyster||O|150|2.5|940|0|13508|839|-----------4cc7ebb0bdmanzasmatkatnatnatnatnatna
+Gengar||ka|100|13.7|940|1|6008|658|---------3hb4mb6xabbaf6ainariat1at8at8at8at8at8at8a
+Raichu||ka|80|4|940|1|3848|576|--------2xc4cc63b94bdxaibalnas2assasvasvasvasvasvasva
+Jolteon||ka|80|4|940|1|3848|576|--------2jc3rc59b7ubc3ah0akmaryataatnatnatnatnatnatna
+Pidgeot||ka|80|0.9|940|1|3848|576|--------2xb49a5va8xadkahxakrasnatsatvatvatvatvatvatva
+Clefable||ka|80|17|940|1|3848|576|--------2aa3ha4na6yabyafbaixarvatxau4au4au4au4au4au4a
+Weezing||ka|60|7|940|1|2168|484|-------20b5ba81aazaezak1aoiar1aszat2at2at2at2at2at2at2a
+Machamp||ka|80|6|940|1|3848|576|--------33a4ga65a95adnai9am4astaudaudaudaudaudaudauda
+Kangaskhan||ka|80|0|940|1|3848|576|--------28b3fb4ma6vab0afbaiwas8aukausausausausausausa
+Wigglytuff||ka|80|0.17|940|1|3848|576|--------2hb3pa50a7oad2afvajbas6ateathathathathathatha
+Muk||ka|80|7|940|1|3848|576|--------1zb30b49a65aataefahoaqlasfasoasoasoasoasoasoa
+Nidoking||ka|80|7.8|940|1|3848|576|--------2sb47b5ta86adeahnaksas7at2at5at5at5at5at5at5a
+Nidoqueen||ka|80|7.8|940|1|3848|576|--------2eb3mb4wa72abzaf5aisaqjarqarqarqarqarqarqarqa
+Lapras||ka|100|2.5|940|1|6008|658|---------1oc2ec3ob5za95ac3aksaqnas8aseaseaseaseasea
+Rapidash||ka|70|1|940|1|2948|531|--------1ya30a42a5va9ladgagwaptasdatbatbatbatbatbatba
+Blastoise||ka|80|2|940|1|3848|576|--------14c1nb28b3hb5va80aaxaklapaarqas2as2as2as2as2a
+Charizard||ka|80|1.9|940|1|3848|576|--------1cb1zb2sa42a67a9iacpalzaqnatbatmatmatmatmatma
+Dragonair||ka|80|14|1175|1|3848|576|--------1qb2ja3ja5aa80aclafmao3arxasvasvasvasvasvasva
+Flareon||ka|80|1|940|1|3848|576|--------1ba1xa2sa42a67a9iacram5aqhaskasxasxasxasxasxa
+Golduck||ka|80|2|940|1|3848|576|--------1cc1zc2wb42b69a96acmaltapkar9arearearearearea
+Golem||ka|80|12.8|940|1|3848|576|--------0rd16d25c39c5ib85bazakeaqyathatwatwatwatwatwa
+Kabutops||ka|80|12.2|940|1|3848|576|--------0md0xd1lc2bc40b64b7zagvan3aryat5at5at5at5at5a
+Omastar||ka|80|12.2|940|1|3848|576|--------0kd0vd1fc25c3kb5bb7jafdam9argat5at5at5at5at5a
+Poliwrath||ka|80|2.6|940|1|3848|576|--------1rc2nc3pb51b7iaawadlakvapsasjat4at4at4at4at4a
+Starmie||ka|80|2.10|940|1|3848|576|--------1jc28c34b4mb7vaaxadman5argasuat0at0at0at0at0a
+Tentacruel||ka|80|2.7|940|1|3848|576|--------12c1lb28b39b5ja80aarajxapkascat4at4at4at4at4a
+Vaporeon||ka|80|2|940|1|3848|576|--------0vc1cc1ub2vb4ma6ma8zai0aobasrauaauaauaauaauaa
+Aerodactyl||ka|100|12.9|940|1|6008|658|---------0sd14d24c3lb5ib7gbggamvaroat2at5at5at5at5a
+Arcanine||ka|100|1|940|1|6008|658|---------18a1oa2ia49a5va82ah0amvarzat7at7at7at7at7a
+Dragonite||ka|100|14.9|940|1|6008|658|---------12b1hb25a3ja5aa7iafuamnaqvaszat6at6at6at6a
+Gyarados||ka|100|2.9|940|1|6008|658|---------0wd1gc22b3ob59a7iaflal3apiaqvaqxaqxaqxaqxa
+Magmar||ka|100|1|1175|1|6008|658|---------1ja22a33a5aa7vaa9ajcapqasxaudaudaudaudauda
+Ninetales||ka|100|1|940|1|6008|658|---------18a1qa2ia4ea65a82ahganxas8au4au4au4au4au4a
+Rhydon||ka|100|8.12|1175|1|6008|658|---------0za1ea25a3na5fa7uafzan6as0asyasyasyasyasya
+Snorlax||ka|100|0|940|1|6008|658|---------1db1wb2ya50a7faabajhaq4aszatgatgatgatgatga
+Ancient Dragonair||O|150|14|940|0|13508|839|-----------1pb2xa49a5uadaailapdasaasnasnasnasna
+Ancient Dragonite||O|150|14.9|940|0|13508|839|-----------10b1pb2na3oa83adsal2aq9asaasnasnasna
+Ancient Granbull||O|150|17|940|0|13508|839|-----------2ua4qa6zaa9aiyaoqasuat5at5at5at5at5a
+Ancient Hypno||O|150|10|940|0|13508|839|-----------24b3na5ia7bagbamqasdau0au4au4au4au4a
+Ancient Marowak||O|150|8|940|0|13508|839|-----------33a52a7saatajkaq4as7asgasgasgasgasga
+Ancient Pupitar||O|150|12.8|940|0|13508|839|-----------0vd1wc2wc3zb9tafnan8asvau8aubaubauba
+Ancient Xatu||O|150|10.9|940|0|13508|839|-----------39b5ka82abaakhaq7ascaslaslaslaslasla
+Banshee Misdreavus||O|150|13|940|0|13508|839|-----------33b5ca80aaxajuapgas0as6as6as6as6as6a
+Banshee Mismagius||O|150|13|940|0|13508|839|-----------2tb4ma74a9qairaozarras6as6as6as6as6a
+Brave Aerodactyl||O|150|12.9|940|0|13508|839|-----------0rd1cd2lc3kb94aezam6arvat3ateateatea
+Brave Arcanine||O|150|1|940|0|13508|839|-----------17a1za33a42aa6afwam2as1atuau2au2au2a
+Brave Blastoise||O|150|2|940|0|13508|839|-----------12c1sb2sb3ya8haf3alxaqzasuat4at4at4a
+Brave Charizard||O|150|1.9|940|0|13508|839|-----------1ab22a39a4faaqagxam9asbatdatkatkatka
+Brave Clefable||O|150|17|940|0|13508|839|-----------28a3pa5ja7vah2an2asaateathathathatha
+Brave Mantine||O|150|2.9|940|0|13508|839|-----------0wc1jb28b39a7vad8ajcaphar9arparrarra
+Brave Nidoking||O|150|7.8|940|0|13508|839|-----------2qb4la6oa9caiyaq1aufav9av9av9av9av9a
+Brave Nidoqueen||O|150|7.8|940|0|13508|839|-----------2bb3za64a85ahaanratdav9av9av9av9av9a
+Brave Noctowl||O|150|0.9|940|0|13508|839|-----------25b3pa5ja7lagpamkareaspassassassassa
+Brave Tyranitar||O|150|12.15|940|0|13508|839|-----------0jd0xd1qc2fc68bbgahtapwat5au8aubauba
+Brute Rhydon||O|150|8.12|940|0|13508|839|-----------0za1na2ja3na9kaexalfasmatwau0au0au0a
+Charged Raichu||O|150|4|940|0|13508|839|-----------2tc4rb71b99ajraq0asratsatwatwatwatwa
+Dark Crobat||O|150|7.9|940|0|13508|839|-----------2ib4aa66a8xahsaodasbat5at5at5at5at5a
+Enigmatic Girafarig||O|150|0.10|940|0|13508|839|-----------39b5ja81abbakgaqfasvat5at5at5at5at5a
+Enraged Typhlosion||O|150|1|940|0|13508|839|-----------1aa22a38a4eaaraghambatnaw7awmawmawma
+Freezing Aurorus||O|150|12.5|940|0|13508|839|-----------14d2nc3yc5kbd8akbaqcat6atnatnatnatna
+Freezing Dewgong||O|150|2.5|940|0|13508|839|-----------27c3pb5jb7vah4an4ascatkatnatnatnatna
+Furious Ampharos||O|150|4|940|0|13508|839|-----------1vc38c4rb6vbewalyarnatlatwatwatwatwa
+Furious Gyarados||O|150|2.9|940|0|13508|839|-----------0wd1pc2nb3nb82adwal1apyargarrarrarra
+Furious Magmar||O|150|1|940|0|13508|839|-----------1ia2fa3ra51abzai0apaassau7auaauaauaa
+Furious Pidgeot||O|150|0.9|940|0|13508|839|-----------2sb4la6wa9qaiqaokasfassassassassassa
+Furious Sandslash||O|150|8|940|0|13508|839|-----------39a5ha83abbakbaqdasmastastastastasta
+Furious Wigglytuff||O|150|0.17|940|0|13508|839|-----------2eb3ya5xa89ah8anvaslathathathathatha
+Hard Golem||O|150|12.8|940|0|13508|839|-----------0rd1bd2ic3jc94af6aldarsasnasqasqasqa
+Magma Magcargo||O|150|1.12|940|0|13508|839|-----------0ld15c1oc2fb66ab0ahkaoraspau3auaauaa
+Magnetic Electabuzz||O|150|4|940|0|13508|839|-----------2lc4eb68b95aimaplasoatsatwatwatwatwa
+Milch-Miltank||O|150|0|940|0|13508|839|-----------2fb44a65a8jahdao0arwas8as8as8as8as8a
+Roll Donphan||O|150|8|940|0|13508|839|-----------2sa4la6va9dahwaolasjastastastastasta
+Taekwondo Hitmonchan||O|150|6|940|0|13508|839|-----------3pa64a8xaceameaqwaubaumaumaumaumauma
+Taekwondo Hitmontop||O|150|6|940|0|13508|839|-----------3pa64a8wabyaltaqaat0ateateateateatea
+Toxic Toxicroak||O|150|7.6|940|0|13508|839|-----------3pb65a8iac3amcarfauwav9av9av9av9av9a
+Sunkern||jo|200|3|1175|1|19342|998|------------feaj7amzar9arharharharharharharha
+Hoppip||jo|200|3.9|1465|1|19342|998|------------ceag4aj8ar1ashaskaskaskaskaskaska
+Chikorita||jo|260|3|1465|1|26850|1168|--------------cdal7aqzasyat5at5at5at5at5a
+Ledyba||jo|230|11.9|1175|1|23035|1086|-------------b8ae8anxarmascasfasfasfasfasfa
+Spinarak||jo|230|11.7|1175|1|23035|1086|-------------dqahbaqfat0ataataataataataataa
+Swinub||jo|230|5.8|1465|1|23035|1086|-------------d8ag0aqqasmatkatnatnatnatnatna
+Pineco||jo|230|11|1175|1|23035|1086|-------------dbag0aqlatoau4au4au4au4au4au4a
+Smoochum||jo|290|5.10|1175|1|30776|1248|--------------aobkuapnasoatkatnatnatnatna
+Forretress||jo|440|11.16|940|1|51825|1603|---------------cuajgapqatdatwatwatwatwa
+Skiploom||jo|290|3.9|1175|1|30776|1248|--------------96aiqap5asyatqatqatqatqatqa
+Scizor||jo|470|11.16|940|1|56278|1667|---------------axaheap0askasyat1at1at1a
+Delibird||jo|320|5.9|940|1|34806|1324|---------------ioap7askatkatnatnatnatna
+War Heracross||O|150|11.6|940|0|13508|839|-----------6maaraelaicaq7aslasyasyasyasyasyasya
+Tribal Feraligatr||O|150|2|940|0|13508|839|-----------17c1zb33b49ba9ag5am2aruasbaswaswaswa
+Trickmaster Gengar||O|150|13.7|940|0|13508|839|-----------3gb5kb8xabaakrapwas9asiasiasiasiasia
+War Scrafty||O|150|15.6|940|0|13508|839|-----------32b4va7ia9kajbapkat6aumaumaumaumauma
+Togepi||jo|200|17|1465|1|19342|998|------------4qa73aa4ajaaqgauraw4aw4aw4aw4aw4a
+Chinchou||jo|230|2.4|1175|1|23035|1086|-------------1gb21b5ca9rafhancar8asqat0at0a
+Remoraid||jo|230|2|1175|1|23035|1086|-------------3pb59bbvahtaoparfas2as4as4as4a
+Sentret||jo|230|0|1175|1|23035|1086|-------------6ya9maj1apkat6atzatzatzatzatza
+Slugma||jo|230|1|1175|1|23035|1086|-------------3ha4maapagwammaskatoatwatwatwa
+Unown||jo|230|10|940|1|23035|1086|-------------5qb7uagjanhas3at6at9at9at9at9a
+Cleffa||jo|260|17|1465|1|26850|1168|--------------5wadqakuaqsatfattattattatta
+Cyndaquil||jo|260|1|1465|1|26850|1168|--------------3ha7wadhajvaqpasratuatyatya
+Hoothoot||jo|260|0.9|1175|1|26850|1168|--------------5dadcaisaqcatlau0au0au0au0a
+Houndour||jo|260|15.1|1175|1|26850|1168|--------------39b7vad9ak9apparbartarvarva
+Igglybuff||jo|260|0.17|1465|1|26850|1168|--------------69aexakaaq9ascascascascasca
+Mareep||jo|260|4|1465|1|26850|1168|--------------51acaajaaq9atoau7auaauaauaa
+Marill||jo|260|2.17|1175|1|26850|1168|--------------2bb5uaa9agwao7argasfat0at0a
+Phanpy||jo|260|8|1175|1|26850|1168|--------------4labdah4anyasjastaswaswaswa
+Pichu||jo|260|4|1465|1|26850|1168|--------------9oajrapearzasvasyasyasyasya
+Totodile||jo|260|2|1465|1|26850|1168|--------------2za6vackai8apaasaat6atdatda
+Wooper||jo|260|2.8|1175|1|26850|1168|--------------3sb8xaeealdaqsasfassassassa
+Dunsparce||jo|290|0|1175|1|30776|1248|--------------2nb6vac1aitar2au3aupausausa
+Elekid||jo|290|4|1465|1|30776|1248|--------------4caayah9ao0arlas6as8as8as8a
+Larvitar||jo|290|12.8|1465|1|30776|1248|--------------1qb4la80ae4aliaqfas7askasna
+Magby||jo|290|1|1465|1|30776|1248|--------------2fa64aazahaap6artat1atiatia
+Natu||jo|290|10.9|1175|1|30776|1248|--------------5vbdjak4aqhat7ateateateatea
+Smeargle||jo|290|0|940|1|30776|1248|--------------4wacfaicapcat0atfatiatiatia
+Snubbull||jo|290|17|1175|1|30776|1248|--------------4rabyahiaorat2athatlatlatla
+Sunflora||jo|290|3|940|1|30776|1248|--------------6uaf1aklaqcaruaruaruaruarua
+Teddiursa||jo|290|0|1465|1|30776|1248|--------------4caaxah0antarnas2as2as2as2a
+Tyrogue||jo|290|6|1175|1|30776|1248|--------------8uah8anuarraspaspaspaspaspa
+Aipom||jo|320|0|1175|1|34806|1324|---------------95af3alaaqtarfarfarfarfa
+Ariados||jo|320|11.7|940|1|34806|1324|---------------f2akqaqtathatlatlatlatla
+Bayleef||jo|320|3|1175|1|34806|1324|---------------e0al5arjauqautautautauta
+Croconaw||jo|320|2|1175|1|34806|1324|---------------3sb66ac2aisao9ar4atgatoa
+Flaaffy||jo|320|4|1175|1|34806|1324|---------------6abbeaipaqtasoatiatwatwa
+Furret||jo|320|0|940|1|34806|1324|---------------6uac0ai9aphar7arcarcarca
+Gligar||jo|320|8.9|1175|1|34806|1324|---------------7bacvaiuaqgasoasvasyasya
+Ledian||jo|320|11.9|940|1|34806|1324|---------------epakkaqxatiatxatxatxatxa
+Porygon2||jo|320|0|1175|1|34806|1324|---------------50a9jaf8anharmat3ateatea
+Quilava||jo|320|1|1175|1|34806|1324|---------------41a72acmakkapnas4auiauua
+Shuckle||jo|320|11.12|940|1|34806|1324|---------------59b9gafianuarbas9asmasma
+Bellossom||jo|350|3|940|1|38932|1397|---------------abagjangasfathatkatkatka
+Corsola||jo|350|2.12|940|1|38932|1397|---------------14c22b42a8fadgahianmarya
+Jumpluff||jo|350|3.9|940|1|38932|1397|---------------axah4ansascat2at5at5at5a
+Murkrow||jo|350|15.9|1175|1|38932|1397|---------------87ae6akpar9aspaszaszasza
+Qwilfish||jo|350|2.7|940|1|38932|1397|---------------3fb5vaayahyanbar4attau4a
+Sneasel||jo|350|15.5|1175|1|38932|1397|---------------crajuapuas2asbaseaseasea
+Stantler||jo|350|0|1175|1|38932|1397|---------------64abaahhaovaseat9atkatka
+Yanma||jo|350|11.9|1175|1|38932|1397|---------------fram0ar7astaswaswaswaswa
+Azumarill||jo|380|2.17|940|1|43147|1467|---------------1tb3aa65ac4ahkam0apxasja
+Hitmontop||jo|380|6|940|1|43147|1467|---------------5taapagkao4artat3atlatla
+Noctowl||jo|380|0.9|940|1|43147|1467|---------------3na6iachaiuaobaqnas2as2a
+Pupitar||jo|380|12.8|1175|1|43147|1467|---------------1sc3gb66bdaahramkaqmarra
+Quagsire||jo|380|2.8|940|1|43147|1467|---------------1zb3sb74addahwamiaqwasta
+Slowking||jo|380|2.10|940|1|43147|1467|---------------1lb2xb59aaaafpak9ap5arja
+Sudowoodo||jo|380|12|940|1|43147|1467|---------------1fd3gc67bd9ahsan8arqatja
+Octillery||jo|410|2|940|1|47446|1536|---------------1zc3ob6kadgahxamwaruauba
+Politoed||jo|410|2|940|1|47446|1536|---------------1ib2xb5aaa9afxajaapgasxa
+Ampharos||jo|440|4|940|1|51825|1603|---------------2bc4fb8fafjal8ap6as1aspa
+Blissey||jo|440|0|940|1|51825|1603|---------------1ca2ka51aahafqak8aoharka
+Crobat||jo|440|7.9|940|1|51825|1603|---------------33b5laaxai5ao1argasvat5a
+Donphan||jo|440|8|940|1|51825|1603|---------------3ea65ab9ainaomarxat5at8a
+Espeon||jo|440|10|940|1|51825|1603|---------------3jb6babkajdaooartat5atca
+Feraligatr||jo|440|2|940|1|51825|1603|---------------1ic2sb59aaaaf2ailaorarna
+Girafarig||jo|440|0.10|1175|1|51825|1603|---------------40b7aadcakzapsarrascasca
+Granbull||jo|440|17|940|1|51825|1603|---------------3ja6jac2aixaptasvaucaufa
+Houndoom||jo|440|15.1|940|1|51825|1603|---------------1qb37a5vac3ahfalzaqnatua
+Lanturn||jo|440|2.4|940|1|51825|1603|---------------0vb1nb39a6vab2afkamearda
+Meganium||jo|440|3|940|1|51825|1603|---------------6jabfahuaosarvas7as7as7a
+Miltank||jo|440|0|940|1|51825|1603|---------------30b5jaavahranzareaufauna
+Piloswine||jo|440|5.8|1175|1|51825|1603|---------------69bbbainaqrasmatgatnatna
+Togetic||jo|440|17.9|1175|1|51825|1603|---------------3ga66acaaj0ap2aroathatka
+Typhlosion||jo|440|1|940|1|51825|1603|---------------1la30a5jaarafxajyapmataa
+Umbreon||jo|440|15|940|1|51825|1603|---------------22a3wa7hadvaj8anzasnatsa
+Xatu||jo|440|10.9|940|1|51825|1603|---------------40b7ladcakpapmarfarwarwa
+Heracross||jo|470|11.6|940|1|56278|1667|---------------7kactajsaqyat3au7auaauaa
+Kingdra||jo|470|2.14|940|1|56278|1667|---------------0yc1qb3ga65a9ladlajfaosa
+Magcargo||jo|470|1.12|940|1|56278|1667|---------------0nd1ec2sb5pa95adhaivapla
+Mantine||jo|470|2.9|940|1|56278|1667|---------------0zc1sb3ja7iabzafvam4ar8a
+Misdreavus||jo|470|13|1175|1|56278|1667|---------------3gb68ac0ajbaojarcasxat4a
+Skarmory||jo|470|16.9|940|1|56278|1667|---------------67baqahcaozaslat7ateatea
+Steelix||jo|470|16.8|940|1|56278|1667|---------------5ja9raglaoqaskat8atnatna
+Tyranitar||jo|470|12.15|940|1|56278|1667|---------------0ld15d2pc5lba3adkaj3aqea
+Ursaring||jo|470|0|1175|1|56278|1667|---------------2sb52aa7ah9amrar5aucauxa
+Wobbuffet||jo|470|10|940|1|56278|1667|---------------1ua3ga6vadcaitan7asmau3a
+Anorith||ho|500|12.11|1175|1|60804|1731|---------------29d8xcecbnharaasnat5at5a
+Aron||ho|500|16.12|1465|1|60804|1731|---------------3pb6lackakkap9aslau1au4a
+Azurill||ho|500|0.17|1465|1|60804|1731|---------------51a97afranyarjat6athatha
+Bagon||ho|500|14|1465|1|60804|1731|---------------2xa5ia9hagsam0ap4as9at6a
+Baltoy||ho|500|8.10|1175|1|60804|1731|---------------49a84adoakwaqrasgatbatea
+Barboach||ho|500|2.8|1175|1|60804|1731|---------------2fc4mb8daf7ak8aopasmatza
+Beldum||ho|500|16.10|1465|1|60804|1731|---------------7zadkakkarbasiaspassassa
+Cacnea||ho|500|3|1175|1|60804|1731|---------------bcahcaonasxatcatfatfatfa
+Carvanha||ho|500|2.15|1175|1|60804|1731|---------------3pc66bbaai3an6aq4as2asea
+Cascoon||ho|500|11|1175|1|60804|1731|---------------cjaiqapjas0as2as2as2as2a
+Clamperl||ho|500|2|1175|1|60804|1731|---------------2fc4db7xaffak3aolar0as6a
+Corphish||ho|500|2|1175|1|60804|1731|---------------2sc50b8xafiakoao4aqtarea
+Duskull||ho|500|13|1465|1|60804|1731|---------------4ya8vaeqameardat6au6au9a
+Electrike||ho|500|4|1175|1|60804|1731|---------------50c94bfeaniartatiau0au4a
+Feebas||ho|500|2|1175|1|60804|1731|---------------3kb6faayai7anqapsarqas5a
+Gulpin||ho|500|7|1175|1|60804|1731|---------------3ja69ac5ajjaoqas1aszat2a
+Lileep||ho|500|12.3|1175|1|60804|1731|---------------2rb5aa9sah1amiaqeasvat5a
+Lotad||ho|500|2.3|1465|1|60804|1731|---------------6kabnahmapiasoatvauaauaa
+Luvdisc||ho|500|2|940|1|60804|1731|---------------24b3yb72adjai7amaaqyasda
+Meditite||ho|500|6.10|1175|1|60804|1731|---------------6wabjahmaosaqpar2ar7ar7a
+Mudkip||ho|500|2|1465|1|60804|1731|---------------28a41a7vadnaj7an5araasma
+Nincada||ho|500|11.8|1175|1|60804|1731|---------------dpal9armau7aumaumaumauma
+Nosepass||ho|500|12|1175|1|60804|1731|---------------15d2nc4zbaraf1aj5apfas4a
+Numel||ho|500|1.8|1175|1|60804|1731|---------------24a40a7jadjaisamxarmatfa
+Poochyena||ho|500|15|1175|1|60804|1731|---------------6wbbzaioaqgasvatsatwatwa
+Ralts||ho|500|10.17|1465|1|60804|1731|---------------7cad7ajuaqmasjat6at9at9a
+Seedot||ho|500|3|1465|1|60804|1731|---------------dhajgaqcat3ataataataataa
+Shedinja||ho|500|11.13|940|1|60804|1731|---------------dwbkvaqyasuat1at1at1at1a
+Shroomish||ho|500|3|1175|1|60804|1731|---------------85adoal1ar6as9asfasfasfa
+Shuppet||ho|500|13|1175|1|60804|1731|---------------5vbaxah4ao8argarwaryarya
+Skitty||ho|500|0|940|1|60804|1731|---------------5ca9mafpanyarsasyat9at9a
+Slakoth||ho|500|0|1465|1|60804|1731|---------------4ma8kae4ampar6asuatcatca
+Snorunt||ho|500|5|1175|1|60804|1731|---------------96afgan8aspaubausauvauva
+Spheal||ho|500|2.5|1465|1|60804|1731|---------------3oa6uacmak5aosas0asxat0a
+Spinda||ho|500|0|940|1|60804|1731|---------------3pb6nacnajbapiasbatfatia
+Spoink||ho|500|10|1175|1|60804|1731|---------------3fb66abzaiqao3arhasoasva
+Surskit||ho|500|11.2|1175|1|60804|1731|---------------66bb4bhpaofarsaseasqasqa
+Swablu||ho|500|0.9|1175|1|60804|1731|---------------3va75adaaksapqas0at2at5a
+Taillow||ho|500|0.9|1175|1|60804|1731|---------------6vbcdaiaapvasjateathatha
+Torchic||ho|500|1|1465|1|60804|1731|---------------2fa4ea7yaewajyaooas3atda
+Trapinch||ho|500|8|1465|1|60804|1731|---------------51a96affangaqvas5aseasea
+Treecko||ho|500|3|1465|1|60804|1731|---------------azaheao2artas8as8as8as8a
+Wailmer||ho|500|2|1175|1|60804|1731|---------------1gc2sb51a9radzajdap3arza
+Whismur||ho|500|0|1465|1|60804|1731|---------------5laaragjaomasbat7atiatia
+Wingull||ho|500|2.9|1175|1|60804|1731|---------------3ab5uaanai0amcapdasmat3a
+Wurmple||ho|500|11|1465|1|60804|1731|---------------dcajvaqtau1aujaujaujauja
+Wynaut||ho|500|10|1175|1|60804|1731|---------------33a5jaawai4anzaqrasrasya
+Zigzagoon||ho|500|0|1465|1|60804|1731|---------------5saawah4aohas0asvat2at2a
+Castform Fire|Castform|ho|550|0|940|1|68497|1832|----------------4ma95afwamdaqnau7auxa
+Gorebyss||ho|550|2|940|1|68497|1832|----------------2jc4mb9iaefai9ap8asia
+Illumise||ho|550|11|940|1|68497|1832|----------------aoagjao1as0asmaswaswa
+Kecleon||ho|550|0|940|1|68497|1832|----------------3ya7gae2aj3anaaqdaqva
+Lunatone||ho|550|12.10|940|1|68497|1832|----------------13d2ic5hb94adcaizapca
+Makuhita||ho|550|6|1175|1|68497|1832|----------------8xaelalsaraasuau4au4a
+Minun||ho|550|4|940|1|68497|1832|----------------48b7waexalkapkastau4a
+Plusle||ho|550|4|940|1|68497|1832|----------------4qb95bg4aljapbas6at0a
+Relicanth||ho|550|2.12|940|1|68497|1832|----------------0qd1lc3bb5ua7wadoal2a
+Solrock||ho|550|12.10|940|1|68497|1832|----------------16d2vc5wba9adnajvaqha
+Volbeat||ho|550|11|940|1|68497|1832|----------------apagzanyarqasaasjasja
+Absol||ho|600|15|940|1|76368|1931|----------------4mb94afuakyaocarcarka
+Mawile||ho|600|16.17|940|1|76368|1931|----------------97ag1aojas8at8atqatqa
+Sableye||ho|600|15.13|940|1|76368|1931|----------------51a95agcamzapras5asba
+Seviper||ho|600|7|940|1|76368|1931|----------------4cb81af2akraosasnatia
+Torkoal||ho|600|1|940|1|76368|1931|----------------1va3pa7iac0afram0arha
+Tropius||ho|600|3.9|940|1|76368|1931|----------------6jac1aj2aq3at2av9avda
+Vigoroth||ho|600|0|1175|1|76368|1931|----------------48b80aejakcaouassau1a
+Zangoose||ho|600|0|940|1|76368|1931|----------------4cb81af8akqaowasuatta
+Combusken||ho|650|1.6|1175|1|84404|2026|----------------33a5aa9jaelahiamiarra
+Dusclops||ho|650|13|940|1|84404|2026|----------------36b63abzahdam7arpau0a
+Grovyle||ho|650|3|1175|1|84404|2026|----------------awah3aojas6at8atmatma
+Kirlia||ho|650|10.17|1175|1|84404|2026|----------------64aaxaiaanraqrasiassa
+Lairon||ho|650|16.12|1175|1|84404|2026|----------------3bb68acbaidamzas1atma
+Linoone||ho|650|0|1175|1|84404|2026|----------------3jb6uaddaidandarpasha
+Lombre||ho|650|2.3|1175|1|84404|2026|----------------51b95bgcam4aoqas4at0a
+Loudred||ho|650|0|1175|1|84404|2026|----------------48b81aezakcaogaswatta
+Marshtomp||ho|650|2.8|1175|1|84404|2026|----------------1qc38b6kaayae4alsapna
+Metang||ho|650|16.10|1175|1|84404|2026|----------------68aazajbaovartat4atea
+Nuzleaf||ho|650|3.15|1175|1|84404|2026|----------------baahgaomas4asyat5at5a
+Roselia||ho|650|3.7|1175|1|84404|2026|----------------97aggaoeasxau8auxauxa
+Sealeo||ho|650|2.5|1175|1|84404|2026|----------------2zc5jbbgah3aksaqeasga
+Silcoon||ho|650|11|1175|1|84404|2026|----------------dqal9ar7asuat1at1at1a
+Vibrava||ho|650|8.14|1175|1|84404|2026|----------------2ja4sa96aeyaibaolasba
+Altaria||ho|700|14.9|940|1|92596|2118|----------------13b22a4fa74aaqagwan2a
+Armaldo||ho|700|12.11|940|1|92596|2118|----------------1hd2xdabbf8bjkaqaasua
+Banette||ho|700|13|940|1|92596|2118|----------------3hb66adeai9amqariat5a
+Breloom||ho|700|3.6|940|1|92596|2118|----------------9jafzan9ar8asmat0at0a
+Cacturne||ho|700|3.15|940|1|92596|2118|----------------7ybdkakyaqfas8at2at5a
+Camerupt||ho|700|1.8|940|1|92596|2118|----------------1ha2sa5va8iad3ailaoma
+Castform Rainy||ho|700|2|940|1|92596|2118|----------------1ic2xb5ua96adgajaapca
+Castform Snowy||ho|700|5|940|1|92596|2118|----------------63bbcajwaoiar7askasqa
+Castform Sunny||ho|700|1|940|1|92596|2118|----------------1ia2xa5ua96adfaj8apaa
+Chimecho||ho|700|10|940|1|92596|2118|----------------2gb4waa6af7aisaoras9a
+Claydol||ho|700|8.10|940|1|92596|2118|----------------2bb4la9aaeaairap4asga
+Cradily||ho|700|12.3|940|1|92596|2118|----------------1fd3yc84bdcah9anras4a
+Crawdaunt||ho|700|2.15|940|1|92596|2118|----------------1rc3ib6lbayaf7alfaq6a
+Delcatty||ho|700|0|940|1|92596|2118|----------------3gb6badeahsamfargaska
+Dustox||ho|700|11.7|940|1|92596|2118|----------------6mbciaiyao3aq7ar9ar9a
+Glalie||ho|700|5|940|1|92596|2118|----------------51b99ahgamkaprarfarka
+Grumpig||ho|700|10|940|1|92596|2118|----------------27b4da8yaduaifao4asea
+Hariyama||ho|700|6|940|1|92596|2118|----------------2ja4va9nae3aj6aplaska
+Huntail||ho|700|2|940|1|92596|2118|----------------1mc33b66aa8adhajtapma
+Manectric||ho|700|4|940|1|92596|2118|----------------2vc5jbb6agxakvaqnassa
+Masquerain||ho|700|11.9|940|1|92596|2118|----------------6lbc0ajfapcarhat5at8a
+Medicham||ho|700|6.10|940|1|92596|2118|----------------40b7iadmajcao5as7atma
+Mightyena||ho|700|15|940|1|92596|2118|----------------3bb65acuahsaltartau1a
+Milotic||ho|700|2|940|1|92596|2118|----------------0uc1ob3ja5ua82adlakoa
+Ninjask||ho|700|11.9|940|1|92596|2118|----------------95bfoan4araassat2at2a
+Pelipper||ho|700|2.9|940|1|92596|2118|----------------1lc33b67aa9adnajdapqa
+Sharpedo||ho|700|2.15|940|1|92596|2118|----------------21c3yb7zbcpagwam9aqya
+Shelgon||ho|700|14|1175|1|92596|2118|----------------1ub3ia6kaayaemal4aqia
+Slaking||ho|700|0|940|1|92596|2118|----------------1rb3gb70ac0afnamqasfa
+Swalot||ho|700|7|940|1|92596|2118|----------------25b49a8nadoahrao4asla
+Swellow||ho|700|0.9|940|1|92596|2118|----------------3zb7mae6ajlao3arqasba
+Wailord||ho|700|2|940|1|92596|2118|----------------10c1xb42a6wa9pagfan3a
+Whiscash||ho|700|2.8|940|1|92596|2118|----------------12c1zb4fa6zaa9agmamka
+Aggron||ho|850|16.12|940|1|118030|2381|-----------------1yd69cajbf2blgarua
+Beautifly||ho|850|11.9|940|1|118030|2381|-----------------cfbj9aooaroasyat1a
+Blaziken||ho|850|1.6|940|1|118030|2381|-----------------2xa5aa82ab5ahdalea
+Exploud||ho|850|0|940|1|118030|2381|-----------------32b6jaaxaf5alcarya
+Flygon||ho|850|8.14|940|1|118030|2381|-----------------1ob3ja5ua82adyakqa
+Gardevoir||ho|850|10.17|940|1|118030|2381|-----------------39b6uabbaf7alharja
+Ludicolo||ho|850|2.3|940|1|118030|2381|-----------------3sc80bcoagyamtarka
+Metagross||ho|850|16.10|940|1|118030|2381|-----------------5ibaxagkakyar2asna
+Salamence||ho|850|14.9|940|1|118030|2381|-----------------1jb39a5aa7kacqaj5a
+Sceptile||ho|850|3|940|1|118030|2381|-----------------89af9akxapmat0atsa
+Shiftry||ho|850|3.15|940|1|118030|2381|-----------------8xbfpakwaouasnat5a
+Swampert||ho|850|2.8|940|1|118030|2381|-----------------1dc2xb4ma71ac4ai8a
+Walrein||ho|850|2.5|940|1|118030|2381|-----------------2ic5cb94adgaj4apoa
+Bidoof||si|1000|0|1175|1|144617|2624|-----------------4la9qae6aiqapqau3a
+Bonsly||si|1000|12|1175|1|144617|2624|-----------------17d3gc5jb8xbdpakua
+Bronzor||si|1000|16.10|1175|1|144617|2624|-----------------5oaaxageakjap0aqxa
+Budew||si|1000|3.7|1465|1|144617|2624|-----------------anahlan3aptaryas7a
+Buizel||si|1000|2|1175|1|144617|2624|-----------------2nc5pb8vad8ai9ap4a
+Buneary||si|1000|0|1175|1|144617|2624|-----------------46b8nadhah9anvarja
+Burmy||si|1000|11|1175|1|144617|2624|-----------------d1ajmaplarmataatla
+Cherubi||si|1000|3|1175|1|144617|2624|-----------------awahxanharjattau8a
+Chimchar||si|1000|1|1465|1|144617|2624|-----------------2fa5aa8uackai0apaa
+Chingling||si|1000|10|1175|1|144617|2624|-----------------4mba4ae9aj8apxat4a
+Combee||si|1000|11.9|1175|1|144617|2624|-----------------dlal1aq7as6asvasya
+Cranidos||si|1000|12|1175|1|144617|2624|-----------------15d3oc65c96bf7amta
+Croagunk||si|1000|7.6|1175|1|144617|2624|-----------------66bc3ahyam0aqtasya
+Drifloon||si|1000|13.9|1175|1|144617|2624|-----------------3ib72abzaflamjarya
+Finneon||si|1000|2|1175|1|144617|2624|-----------------20b43b6la9kag5am9a
+Gible||si|1000|14.8|1465|1|144617|2624|-----------------25a4ea7iaayagwamha
+Glameow||si|1000|0|1175|1|144617|2624|-----------------58bayafgakcaplaraa
+Happiny||si|1000|0|1465|1|144617|2624|-----------------36a6qabdaf9al6aq8a
+Hippopotas||si|1000|8|1175|1|144617|2624|-----------------3ya81adaagransasna
+Kricketot||si|1000|11|1175|1|144617|2624|-----------------cmakaaqbasoau7auaa
+Mantyke||si|1000|2.9|1175|1|144617|2624|-----------------1gc33b59a7vad8ajta
+Mime Jr.||si|1000|10.17|1465|1|144617|2624|-----------------55aavafiajtapyasia
+Munchlax||si|1000|0|1175|1|144617|2624|-----------------1tb3ya6paaqag4amwa
+Piplup||si|1000|2|1465|1|144617|2624|-----------------21a49a6la9jageamua
+Riolu||si|1000|6|1175|1|144617|2624|-----------------6wadeaidankaqwasia
+Shellos||si|1000|2|1175|1|144617|2624|-----------------1kc39b5ja7vadfak5a
+Shieldon||si|1000|12.16|1175|1|144617|2624|-----------------34c6vbambepalhar5a
+Shinx||si|1000|4|1465|1|144617|2624|-----------------51aa4afcajfaq6as3a
+Skorupi||si|1000|7.11|1175|1|144617|2624|-----------------asbheanzaqxasyat5a
+Snover||si|1000|3.5|1175|1|144617|2624|-----------------ehbmoaqjas1asnasqa
+Starly||si|1000|0.9|1465|1|144617|2624|-----------------6wad9ahwamraq6arca
+Stunky||si|1000|7.15|1175|1|144617|2624|-----------------4cb96adoahqaoeas7a
+Turtwig||si|1000|3|1465|1|144617|2624|-----------------96ag4alcapxasnat5a
+Ambipom||si|1250|0|940|1|191142|3000|------------------48b6waaragbanda
+Carnivine||si|1250|3|940|1|191142|3000|------------------97ae6aisaorat4a
+Chatot||si|1250|0.9|940|1|191142|3000|------------------5cb8xaddaitapra
+Fan Rotom||si|1250|4.9|940|1|191142|3000|------------------39c5jb8abdqalqa
+Froslass||si|1250|5.13|940|1|191142|3000|------------------8eadhaiaaomasga
+Frost Rotom||si|1250|4.5|940|1|191142|3000|------------------72cb6bfpbm6arca
+Heat Rotom||si|1250|4.1|940|1|191142|3000|------------------1dc2eb3nb6macka
+Mismagius||si|1250|13|940|1|191142|3000|------------------3yb6ja9oaflamka
+Mothim||si|1250|11.9|940|1|191142|3000|------------------bbbgoakgar5atia
+Mow Rotom||si|1250|4.3|940|1|191142|3000|------------------7ucctbgnbntas1a
+Rotom||si|1250|4.13|940|1|191142|3000|------------------46c6wbaeagfao9a
+Spiritomb||si|1250|13.15|940|1|191142|3000|------------------3sb65a9mafkan6a
+Wash Rotom||si|1250|4.2|940|1|191142|3000|------------------1dc2eb3nb6macka
+Gallade||si|1500|10.6|940|1|240068|3348|------------------32b51b7kacqaj9a
+Glaceon||si|1500|5|940|1|240068|3348|------------------51b8xbc1airaq7a
+Gliscor||si|1500|8.9|940|1|240068|3348|------------------2lb4ha69abeaika
+Honchkrow||si|1500|15.9|940|1|240068|3348|------------------2vb4qb73acraj4a
+Leafeon||si|1500|3|940|1|240068|3348|------------------76abbafjamqarja
+Lickilicky||si|1500|0|940|1|240068|3348|------------------1sb32a4ma8mafaa
+Magnezone||si|1500|4.16|940|1|240068|3348|------------------4ec7kcawbhiao7a
+Mamoswine||si|1500|5.8|940|1|240068|3348|------------------4rb7wbbcaioap1a
+Pachirisu||si|1500|4|940|1|240068|3348|------------------2ib48b68abbaifa
+Porygon-Z||si|1500|0|940|1|240068|3348|------------------2ib4db6jabgaida
+Togekiss||si|1500|17.9|940|1|240068|3348|------------------1xb3ab51a9baf7a
+Weavile||si|1500|15.5|940|1|240068|3348|------------------5ob95bczakiaqma
+Yanmega||si|1500|11.9|940|1|240068|3348|------------------6ebazaf5al7ar8a
+Gabite||si|1750|14.8|1175|1|291083|3673|-------------------25b39a5vaaxa
+Grotle||si|1750|3|1175|1|291083|3673|-------------------8mac9aioapqa
+Luxio||si|1750|4|1175|1|291083|3673|-------------------4fc6mbbuajga
+Monferno||si|1750|1.6|1175|1|291083|3673|-------------------3ra51a82aefa
+Prinplup||si|1750|2|1175|1|291083|3673|-------------------1xc2xb5aa9ja
+Staravia||si|1750|0.9|1175|1|291083|3673|-------------------5vb94ae7al6a
+Abomasnow||si|2000|3.5|940|1|343959|3979|-------------------98bdfakjaqsa
+Bibarel||si|2000|0.2|940|1|343959|3979|-------------------1jc28b49b7va
+Bronzong||si|2000|16.10|940|1|343959|3979|-------------------47b68aayaiha
+Cherrim||si|2000|3|940|1|343959|3979|-------------------6ma9uafwan2a
+Drapion||si|2000|7.15|940|1|343959|3979|-------------------2sb49a7uadma
+Drifblim||si|2000|13.9|940|1|343959|3979|-------------------22b37a5waaya
+Floatzel||si|2000|2|940|1|343959|3979|-------------------1lc28c4eb81a
+Gastrodon||si|2000|2.8|940|1|343959|3979|-------------------0zc1jb2xb5aa
+Hippowdon||si|2000|8|940|1|343959|3979|-------------------22a33a5saawa
+Kricketune||si|2000|11|940|1|343959|3979|-------------------83abeahwap3a
+Lucario||si|2000|6.16|940|1|343959|3979|-------------------64a8xafdamoa
+Lumineon||si|2000|2|940|1|343959|3979|-------------------1cc1zb3wb6va
+Probopass||si|2000|12.16|940|1|343959|3979|-------------------17d2bc4eb8ub
+Purugly||si|2000|0|940|1|343959|3979|-------------------39b50a96af5a
+Rampardos||si|2000|12|940|1|343959|3979|-------------------0qd15d2yc5lb
+Skuntank||si|2000|7.15|940|1|343959|3979|-------------------2hb3pa6xacva
+Toxicroak||si|2000|7.6|940|1|343959|3979|-------------------3jb5aba5afxa
+Wormadam||si|2000|11.3|940|1|343959|3979|-------------------bzagfamfaraa
+Wormadam Sandy||si|2000|11.8|940|1|343959|3979|-------------------6ia9tafvan4a
+Wormadam Trash||si|2000|11.16|940|1|343959|3979|-------------------9padyal2aqka
+Bastiodon||si|3000|12.16|940|1|570980|5077|---------------------24c48b
+Dusknoir||si|3000|13|940|1|570980|5077|---------------------39b65a
+Electivire||si|3000|4|940|1|570980|5077|---------------------2yc5tb
+Lopunny||si|3000|0|940|1|570980|5077|---------------------3ha6aa
+Magmortar||si|3000|1|940|1|570980|5077|---------------------1la33a
+Rhyperior||si|3000|8.12|940|1|570980|5077|---------------------0ud22c
+Tangrowth||si|3000|3|940|1|570980|5077|---------------------86ae5a
+Vespiquen||si|3000|11.9|940|1|570980|5077|---------------------6xadfa
+Empoleon||si|3500|2.16|940|1|692317|5569|---------------------1qc3ib
+Garchomp||si|3500|14.8|940|1|692317|5569|---------------------0yb1ua
+Infernape||si|3500|1.6|940|1|692317|5569|---------------------22a3ya
+Luxray||si|3500|4|940|1|692317|5569|---------------------25c49b
+Roserade||si|3500|3.7|940|1|692317|5569|---------------------63bbba
+Staraptor||si|3500|0.9|940|1|692317|5569|---------------------2wb5ja
+Torterra||si|3500|3.8|940|1|692317|5569|---------------------4wa9ma
+Archen||un|5000|12.9|1175|1|1081265|6900|----------------------14d
+Axew||un|5000|14|1465|1|1081265|6900|----------------------2ia
+Basculin||un|5000|2|1175|1|1081265|6900|----------------------1pc
+Blitzle||un|5000|4|1175|1|1081265|6900|----------------------51c
+Cottonee||un|5000|3.17|1175|1|1081265|6900|----------------------aya
+Cubchoo||un|5000|5|1175|1|1081265|6900|----------------------96b
+Darumaka||un|5000|1|1175|1|1081265|6900|----------------------1xa
+Deerling||un|5000|0.3|1175|1|1081265|6900|----------------------96b
+Deino||un|5000|15.14|1465|1|1081265|6900|----------------------25a
+Drilbur||un|5000|8|1175|1|1081265|6900|----------------------4ca
+Ducklett||un|5000|2.9|1175|1|1081265|6900|----------------------1ya
+Dwebble||un|5000|11.12|1175|1|1081265|6900|----------------------2nd
+Elgyem||un|5000|10|1175|1|1081265|6900|----------------------3yb
+Ferroseed||un|5000|3.16|940|1|1081265|6900|----------------------c4a
+Foongus||un|5000|3.7|1175|1|1081265|6900|----------------------82a
+Frillish||un|5000|2.13|1175|1|1081265|6900|----------------------1mc
+Golett||un|5000|8.13|1175|1|1081265|6900|----------------------46b
+Gothita||un|5000|10|1465|1|1081265|6900|----------------------46a
+Joltik||un|5000|11.4|1175|1|1081265|6900|----------------------93a
+Karrablast||un|5000|11|1175|1|1081265|6900|----------------------axa
+Klink||un|5000|16|1465|1|1081265|6900|----------------------7wa
+Larvesta||un|5000|11.1|1175|1|1081265|6900|----------------------51a
+Lillipup||un|5000|0|1465|1|1081265|6900|----------------------51a
+Litwick||un|5000|13.1|1465|1|1081265|6900|----------------------24a
+Mienfoo||un|5000|6|1175|1|1081265|6900|----------------------5ua
+Minccino||un|5000|0|1175|1|1081265|6900|----------------------4ub
+Munna||un|5000|10|1175|1|1081265|6900|----------------------3cb
+Oshawott||un|5000|2|1465|1|1081265|6900|----------------------25a
+Panpour||un|5000|2|1175|1|1081265|6900|----------------------28b
+Pansage||un|5000|3|1175|1|1081265|6900|----------------------ata
+Pansear||un|5000|1|1175|1|1081265|6900|----------------------28a
+Patrat||un|5000|0|1175|1|1081265|6900|----------------------5jb
+Pawniard||un|5000|15.16|1465|1|1081265|6900|----------------------96a
+Petilil||un|5000|3|1175|1|1081265|6900|----------------------aza
+Pidove||un|5000|0.9|1465|1|1081265|6900|----------------------5ja
+Purrloin||un|5000|15|1175|1|1081265|6900|----------------------5ta
+Roggenrola||un|5000|12|1465|1|1081265|6900|----------------------1xb
+Rufflet||un|5000|0.9|1175|1|1081265|6900|----------------------3ob
+Sandile||un|5000|8.15|1465|1|1081265|6900|----------------------5ja
+Sawk||un|5000|6|940|1|1081265|6900|----------------------3ga
+Scraggy||un|5000|15.6|1175|1|1081265|6900|----------------------4mb
+Sewaddle||un|5000|11.3|1465|1|1081265|6900|----------------------gea
+Shelmet||un|5000|11|1175|1|1081265|6900|----------------------8wa
+Snivy||un|5000|3|1465|1|1081265|6900|----------------------aca
+Solosis||un|5000|10|1465|1|1081265|6900|----------------------4ra
+Tepig||un|5000|1|1465|1|1081265|6900|----------------------1za
+Throh||un|5000|6|940|1|1081265|6900|----------------------2ba
+Timburr||un|5000|6|1465|1|1081265|6900|----------------------51a
+Tirtouga||un|5000|2.12|1175|1|1081265|6900|----------------------0yc
+Trubbish||un|5000|7|1175|1|1081265|6900|----------------------3yb
+Tympole||un|5000|2|1465|1|1081265|6900|----------------------2fa
+Tynamo||un|5000|4|1465|1|1081265|6900|----------------------58a
+Vanillite||un|5000|5|1465|1|1081265|6900|----------------------9fa
+Venipede||un|5000|11.7|1465|1|1081265|6900|----------------------dla
+Vullaby||un|5000|15.9|1175|1|1081265|6900|----------------------33b
+Woobat||un|5000|10.9|1175|1|1081265|6900|----------------------48b
+Yamask||un|5000|13|1175|1|1081265|6900|----------------------4ab
+Zorua||un|5000|15|1175|1|1081265|6900|----------------------5sb`.trim().split(/\r?\n/).map(l=>{const[nome,esp,reg,nv,tp,cap,sh,xp,ouro,k]=l.split('|'),v=[];for(let p=0;p<k.length;)if(k[p]==='-'){v.push(null);p++}else{v.push([parseInt(k.slice(p,p+2),36),k[p+2]]);p+=3}
+ const tl=tp.split('.').map(i=>TIPOS[i]),o={id:nome+'|'+reg,nome,esp:esp||nome,reg:REG[reg]||reg,nv:+nv,tl,tipos:tl.join(' e '),cap:cap/1e5,sh:sh==='1',xp:+xp,ouro:+ouro,v};o.busca=sem([nome,o.esp,o.reg,o.tipos].join(' '));return o});
+const col=n=>{let c=0;while(c<COL.length-1&&COL[c+1]<=n)c++;return c};
+const lembra={};
+const lista=n=>lembra['l'+(n<15?n:'c'+col(n))]??=T.filter(a=>a.v[col(n)]&&(n>=15||a.nv<=n)).map(a=>{const[kph,r]=a.v[col(n)];return{...a,kph,r,xph:kph*a.xp,oh:kph*a.ouro}});
+// melhor área sem risco alto; se empata (até 5%), ganha a que é melhor na outra conta
+const melhor=(n,p='xph')=>lembra['m'+p+(n<15?n:'c'+col(n))]??=(()=>{const s=lista(n).filter(a=>a.r<'c'),m=Math.max(...s.map(a=>a[p])),o=p==='xph'?'oh':'xph';return s.filter(a=>a[p]>=m*.95).sort((a,b)=>b[o]-a[o])[0]})();
+const xpTotal=n=>50/3*(n**3-6*n*n+17*n-12),xpNivel=n=>xpTotal(n+1)-xpTotal(n);
+// no dia do tipo fogo o Charmander bate dobrado: tabela própria, até o nível 300 (nome|abre no|mil XP|mil ouro|risco %)
+const FOGO={
+15:"Kakuna|10|54.7|133.5|1;Metapod|10|54|131.9|1;Magnemite|10|53.9|131.5|2;Diglett|10|47|114.7|16;Exeggcute|10|44.4|108.5|2;Abra|10|41.2|100.6|2;Spearow|10|36|87.8|7;Doduo|10|34.8|85|9;Zubat|10|33.5|81.7|2;Mankey|10|32.6|79.5|2;Ekans|10|31.7|77.4|7;Nidoranma|10|30.9|75.5|2;Voltorb|10|29.3|71.4|6;Koffing|10|27.8|67.8|7;Nidoranfe|10|26.4|64.5|2;Grimer|10|20.3|49.6|8;Horsea|10|14.9|36.5|5;Krabby|10|14.2|34.7|25;Shellder|10|13.9|34|18;Goldeen|10|10.1|24.6|19;Tentacool|10|10|24.3|15;Rattata|1|8.5|43.7|1;Bellsprout|1|8.4|43|1;Oddish|1|8.4|43|1;Caterpie|1|8.4|43|0;Paras|1|8.3|42.6|0;Pidgey|1|8.3|42.3|1;Weedle|1|8.2|42.2|1;Magikarp|1|8.1|41.5|2;Poliwag|1|8.1|41.3|1;Geodude|1|7.7|39.5|1;Slowpoke|10|6.9|16.8|18",
+20:"Bulbasaur|20|91.4|92.5|3;Venonat|20|80.1|81.1|5;Gastly|20|63|63.7|4;Magnemite|10|62.3|152.2|2;Metapod|10|61.4|150|1;Kakuna|10|61.2|149.5|1;Diglett|10|54.3|132.6|11",
+24:"Bulbasaur|20|112.9|114.3|2;Venonat|20|104.3|105.6|4;Gastly|20|80.8|81.8|3;Magnemite|10|64.8|158.1|1;Metapod|10|64.5|157.4|1;Kakuna|10|64|156.1|1;Diglett|10|60.4|147.5|9;Exeggcute|10|60|146.6|1",
+30:"Weepinbell|30|155.9|91|7;Bulbasaur|20|144.8|146.6|2;Beedrill|30|140|81.7|21;Venonat|20|134.5|136.1|2;Gloom|30|130.3|76.1|7;Magnemite|10|67.9|165.7|1;Metapod|10|67|163.6|1;Kakuna|10|66.4|162|1",
+40:"Ivysaur|40|339.6|132.9|4;Weepinbell|30|331.2|193.4|3;Beedrill|30|303.2|177.1|8;Gloom|30|293.6|171.4|3;Butterfree|30|292.2|170.6|8;Bulbasaur|20|221.2|223.9|1;Venonat|20|215.1|217.7|1;Gastly|20|195.3|197.7|1",
+50:"Parasect|50|867|249.5|5;Tangela|50|586.4|168.8|5;Ivysaur|40|458.7|179.6|3;Weepinbell|30|418.3|244.3|2;Beedrill|30|380.8|222.4|6;Gloom|30|378.3|220.9|2;Venonat|20|247.9|250.9|1;Bulbasaur|20|245.5|248.5|0",
+60:"Parasect|50|1000|300.9|4;Tangela|50|729.2|209.9|4;Venomoth|60|648.6|144.8|14;Victreebel|60|644.4|143.9|17;Ivysaur|40|578.7|226.6|2;Pikachu|60|546.9|122.1|10;Weepinbell|30|459.5|268.3|1;Venonat|20|260.1|263.3|0",
+70:"Parasect|50|1200|335.8|3;Tangela|50|841.3|242.1|3;Venomoth|60|815.5|182.1|11;Victreebel|60|777.5|173.6|12;Vileplume|70|749.4|135|17;Ivysaur|40|672.5|263.3|2;Weepinbell|30|505.4|295.1|1;Beedrill|30|498.7|291.2|3",
+80:"Magneton|80|1500|227.4|30;Parasect|50|1500|427.5|1;Vileplume|70|1400|254.5|9;Venusaur|80|1400|211|10;Venomoth|60|1400|306.4|6;Victreebel|60|1300|298.9|6;Tangela|50|1300|381.5|1;Ivysaur|40|896.9|351.2|0",
+100:"Pinsir|100|2700|295.6|2;Scyther|100|2400|267.8|2;Jynx|100|2400|258.2|12;Exeggutor|100|2200|242.8|12;Magneton|80|2100|319.2|20;Venusaur|80|1900|280.3|7;Parasect|50|1600|449|0;Tangela|50|1500|424.5|0",
+120:"Pinsir|100|3400|367.3|1;Scyther|100|3200|352.6|2;Jynx|100|3000|333.6|8;Exeggutor|100|2900|315.4|9;Magneton|80|2500|381.4|14;Venusaur|80|2400|357.8|5;Parasect|50|1600|452.2|0;Tangela|50|1600|449.5|0",
+150:"Furious Scizor|150|7600|471.9|4;Furious Whimsicott|150|6100|380.8|3;Ancient Pinsir|150|5900|363.9|2;War Heracross|150|5700|357|4;Furious Scyther|150|5500|341.9|2;Psy Jynx|150|5200|322|12;Magneton|80|3200|484|9;Venomoth|60|2100|476.6|2",
+200:"Sunkern|200|14500|750.2|1;Hoppip|200|12200|630.5|1;Furious Scizor|150|10900|678.1|2;Furious Whimsicott|150|8400|519.7|2;Ancient Pinsir|150|8300|516.9|1;Furious Scyther|150|8300|513.8|1;Psy Jynx|150|8100|503.1|7;Pinsir|100|5300|584.1|1",
+300:"Spinarak|230|19500|918.3|1;Pineco|230|18600|876.7|1;Swinub|230|18500|871.6|1;Sunkern|200|18300|944.5|0;Hoppip|200|17600|908.7|0;Smoochum|290|17500|710.1|9;Ledyba|230|16900|796.5|1;Furious Scizor|150|13800|859.6|1"};
+const listaFogo=n=>{const f=Object.keys(FOGO).map(Number).filter(x=>x<=Math.max(15,n)).pop();return FOGO[f].split(';').map(x=>{const[nome,nv,xp,ouro,r]=x.split('|'),a=T.find(t=>t.nome===nome&&t.nv<=n+5)||{};return{...a,nome,nv:+nv,xph:Math.round(xp*1e3),oh:Math.round(ouro*1e3),kph:a.xp?Math.round(xp*1e3/a.xp):0,r:+r<20?'a':+r<50?'b':'c'}}).filter(a=>a.nv<=n)};
+
+// ---------- preços ----------
+// foto dos preços em 31/12/2026, para funcionar mesmo sem internet: ouro 25%, ouro mediana, gema 25%, gema mediana
+const PBASE={'Boss Token':[50787157,56073125,7,7],'Key Fragment':[914911267,951873682,134,139],'Bicycle Fragment':[693388399,735829316,90,98],'Shiny Stone Fragment':[252561886,301834833,31,35],'Sacrifice Bone':[30956340,32851115,4,4],'Mega Stone Fragment':[0,0,85,93],'Mega Shiny Stone Fragment':[0,0,585,620],'TM Disk Piece':[0,0,308,360],'AoE TM Disk Piece':[0,0,399,410],'Fire Stone':[86397,91685],'Earth Stone':[49624,57003],'Cocoon Stone':[18075,21602],'Rock Stone':[54789,59306],'Leaf Stone':[79817,83042],'Water Stone':[101228,113998],'Metal Stone':[45845,51629],'Feather Stone':[93519,95389],'Venom Stone':[65478,68123],'Ice Stone':[81414,84703],'Darkness Stone':[88125,91685],'Enigma Stone':[81414,86397],'Ancient Stone':[99243,101228],'Punch Stone':[84703,86397],'Sun Stone':[113998,118605],'Heart Stone':[99243,103252],'Thunder Stone':[107424,111764]};
+const PR={dolar:5.6768,em:Date.UTC(2026,11,31,15,40),vivo:false,itens:{},shinys:[900,1000,1050,1980,1999,2300,3100,7000],coisas:[]};
+for(const k in PBASE){const[a,b,c,d]=PBASE[k];PR.itens[k]={cat:'item',ouro:a?{p:a,m:b}:null,gema:c?{p:c,m:d}:null}}
+function lerPrecos(r){if(!r?.maisVendidos)return;PR.vivo=true;PR.em=r.ate;if(r.dolar>1)PR.dolar=r.dolar;for(const x of r.maisVendidos)(PR.itens[x.nome]??={cat:x.categoria,ouro:null,gema:null})[x.moeda]={p:x.p25,m:x.mediana,v:x.vendas,u:x.unidades};if(r.shinys?.length)PR.shinys=r.shinys.map(s=>s.unit).sort((a,b)=>a-b);if(r.coisas)PR.coisas=r.coisas}
+const quantil=(l,q)=>{l=[...l].sort((a,b)=>a-b);return l.length?l[Math.min(l.length-1,Math.floor(l.length*q))]:0};
+const gem=k=>PR.itens[k]?.gema?.p||0;
+const reais=g=>g*.009*PR.dolar;                                   // saque: US$ 0,009 por gema
+const taxaPk=v=>v<=500?.13:v<=5000?.10:.075;                      // pokemon vendido em gemas
+const taxa=(pk,moeda,v)=>pk&&moeda==='gema'?taxaPk(v):.15;
+// quanto ouro vira 1 gema limpa: comprar Boss Token com ouro e vender por gemas, já com os 15%
+const ouroGema=()=>PR.itens['Boss Token'].ouro.m/(gem('Boss Token')*.85);
+const PEDRA={Normal:'Sun Stone',Fogo:'Fire Stone','Água':'Water Stone',Planta:'Leaf Stone','Elétrico':'Thunder Stone',Gelo:'Ice Stone',Lutador:'Punch Stone',Venenoso:'Venom Stone',Terrestre:'Earth Stone',Voador:'Feather Stone','Psíquico':'Enigma Stone',Inseto:'Cocoon Stone',Pedra:'Rock Stone',Fantasma:'Darkness Stone',Sombrio:'Darkness Stone','Dragão':'Ancient Stone','Aço':'Metal Stone',Fada:'Heart Stone'};
+const MULT=[[150,1],[500,1.1],[750,1.15],[1000,1.25],[1500,1.5],[2250,2],[2500,2.15],[5000,3],[10000,4],[11000,4.25],[36000,9],[65000,20]];
+const mult=n=>MULT.filter(x=>x[0]<=n).pop()?.[1]||0;
+const FRAG=['Key Fragment','Bicycle Fragment','Shiny Stone Fragment','Sacrifice Bone'];
+
+// quanto uma hora numa área rende em gemas limpas (g) e quanto isso balança com a sorte (v = variância)
+function rende(a,n){
+ if(a.reg==='Outland'){const m=mult(n),t=a.kph*m/1e4,f=a.kph*m/25e4,bt=gem('Boss Token')*.85;return{g:t*bt+FRAG.reduce((s,k)=>s+f*gem(k)*.85,0),v:t*bt*bt+FRAG.reduce((s,k)=>s+f*(gem(k)*.85)**2,0),ouro:0}}
+ const pedra=Math.min(...(a.tl||['Inseto']).map(t=>PR.itens[PEDRA[t]]?.ouro?.p||18000)),ouro=a.oh+a.kph*.002*pedra*.85;return{g:ouro/ouroGema(),v:0,ouro}}
+const shinyPreco=()=>quantil(PR.shinys,.25);
+function rendeShiny(a){const l=a.kph*a.cap/24000,p=shinyPreco(),liq=p*(1-taxaPk(p));return{g:l*liq+a.kph*(a.ouro-130)/ouroGema(),v:l*liq*liq,ouro:0,shiny:l}}
+const PLANOS=[
+ {id:'zero',nome:'Do zero ao dinheiro',para:'Quem está começando agora',zero:true,ideia:'Sobe rápido até o nível 150 e passa a juntar o que mais vale em cada fase.'},
+ {id:'subir',nome:'Só subir de nível',para:'Quer ficar forte primeiro',ideia:'Fica sempre na área de mais XP. O dinheiro vem depois, com nível alto.'},
+ {id:'ouro',nome:'Ouro e pedras',para:'Quer algo previsível',ideia:'Fica nas áreas que soltam mais ouro e pedras. Depende pouco da sorte.'},
+ {id:'outland',nome:'Fichas da Outland',para:'Já passou do nível 150',ideia:'Junta Boss Token e fragmentos, que vendem direto por gemas.'},
+ {id:'crescer',nome:'Nível 1.000 e depois Outland',para:'Tem paciência',ideia:'Sobe até o 1.000, onde cada derrota na Outland rende mais, e só então junta.'},
+ {id:'shiny',nome:'Caçar shiny',para:'Tem VIP e gosta de arriscar',vip:true,ideia:'Joga Ultra Ball em todos. Pode demorar muito, mas um só vale centenas de gemas.'}];
+const chaveN=n=>n<15?n:'c'+col(n);
+function escolhe(id,n){return lembra['e'+id+chaveN(n)+PR.em]??=(()=>{const s=lista(n).filter(a=>a.r<'c'),mx=(l,f)=>l.reduce((m,a)=>!m||f(a)>f(m)?a:m,null),out=s.filter(a=>a.reg==='Outland'),fora=s.filter(a=>a.reg!=='Outland');
+ switch(id){case'ouro':return mx(fora,a=>rende(a,n).g);case'outland':return out.length?mx(out,a=>a.kph):melhor(n);case'crescer':return n>=1000&&out.length?mx(out,a=>a.kph):melhor(n);case'zero':return n>=150?mx(s,a=>rende(a,n).g):melhor(n);case'shiny':return mx(fora.filter(a=>a.sh),a=>rendeShiny(a).g);default:return melhor(n)}})()}
+// anda dia por dia, nível por nível. Devolve o resultado de UMA conta
+function simula(id,n,horas,dias,vip){let frac=0,g=0,v=0,shiny=0,saque=0,ouro=0;const f=[];const b=vip||id==='shiny'?1.5:1;
+ for(let d=0;d<dias;d++){let h=horas;while(h>1e-9){const a=escolhe(id,n),r=id==='shiny'?rendeShiny(a):rende(a,n),x=a.xph*b,t=xpNivel(n)*(1-frac)/x,dt=Math.min(h,t);g+=r.g*dt;v+=r.v*dt;ouro+=r.ouro*dt;shiny+=(r.shiny||0)*dt;
+   const u=f[f.length-1];if(u&&u.a.id===a.id){u.h+=dt;u.ate=n;u.g+=r.g*dt}else f.push({a,de:n,ate:n,h:dt,g:r.g*dt});if(t<=h){n++;frac=0}else frac+=dt/t*(1-frac);h-=dt}if(!saque&&g>=1000)saque=d+1}
+ return{g,dp:Math.sqrt(v),nivel:n,fases:f,saque,ouro,shiny}}
+// lucro em reais de todas as contas juntas: média e a faixa onde cai 8 vezes em cada 10
+function lucro(s,c){const m=s.g*c.contas,d=1.28*s.dp*Math.sqrt(c.contas);return{liq:reais(m),min:reais(Math.max(0,m-d)),max:reais(m+d),metade:reais(m/2)}}
+function revenda(){return Object.entries(PR.itens).flatMap(([nome,i])=>['gema','ouro'].filter(m=>i[m]).map(m=>({nome,m,compra:i[m].p,vende:i[m].m,sobra:i[m].m*.85-i[m].p,pct:(i[m].m*.85-i[m].p)/i[m].p*100,v:i[m].v||0}))).sort((a,b)=>b.pct-a.pct)}
+const viraGema=()=>Object.entries(PR.itens).filter(([,i])=>i.ouro&&i.gema&&i.cat==='item').map(([nome,i])=>({nome,ouro:i.ouro.m,gema:i.gema.p*.85,por:i.ouro.m/(i.gema.p*.85)})).sort((a,b)=>a.por-b.por);
+// Textos do Guia. As contas dentro deles vêm do motor, para não ficarem velhas.
+const FONTES={jogo:['Avisos oficiais do jogo','https://pokeidle.io'],hub:['Vendas do PokéIdle Hub','https://pokeidleguide.io'],guia:['Guia da comunidade','https://github.com/caiosantosxp/pokeidle-guia'],blog:['Blog da comunidade','https://pokeidle.blog.br/outland-pokeidle/'],tibia:['Wiki do Tibia','https://tibia.fandom.com/wiki/Experience_Formula']};
+const GUIA={
+passos:[
+ ['Crie as 4 contas',`<p>Cada pessoa pode ter no máximo <b>4 contas no total</b>. Quem passa disso perde todas.</p><ol><li>Na página <b>Contas</b> do QG, clique em <b>Abrir conta 1</b>. Abre uma janela só dela.</li><li>Crie a conta no jogo com um e-mail diferente para cada uma. Use nomes bem diferentes entre si, porque o QG reconhece a conta pelo nome.</li><li>Repita com as contas 2, 3 e 4.</li><li>Em cada uma, abra <b>Configurações</b> e <b>Vincular contas</b> e junte as quatro. O jogo exige isso.</li></ol>`],
+ ['Escolha o Charmander nas 4',`<p>As tabelas do QG foram calculadas para ele. O inicial não pode ser vendido e cresce junto com você. Evolua no nível <b>40</b> e no <b>80</b>, com 1 Fire Stone em cada vez.</p>`],
+ ['Ligue as automações de graça',`<p>Na janela <b>Automações</b> do jogo, ligue <b>Poção</b> em 60%, <b>Revive</b>, <b>Voltar à hunt</b> e <b>Auto Coleção</b>. As quatro funcionam sem VIP. Tenha umas 100 poções no começo e aumente conforme o gasto.</p>`],
+ ['Vá para a área certa e deixe rodando',()=>`<p>Uma área de cada vez, sempre a de mais XP sem risco alto:</p>${trilha(1,150)}<p>O QG avisa quando for hora de trocar.</p>`],
+ ['Deixe as 4 ao mesmo tempo',`<p>Um computador só dá conta. Abra as quatro pela página <b>Contas</b>: cada uma fica no navegador separado dela, então o login de uma não derruba o da outra. As janelas podem ficar uma atrás da outra, mas <b>não minimize</b>.</p><p>O jogo também tem uma tela oficial com as 4 juntas, em <b>pokeidle.io/multi</b>. Ela serve para jogar, mas o QG só consegue ler as contas quando cada uma está na janela dela.</p>`],
+ ['Todo dia, 5 minutos',`<ol><li>Pegue o <b>Passe de Batalha</b> grátis em cada conta.</li><li>Faça as <b>5 quests</b> do dia, na janela do PvP. Os prêmios ficam presos à conta, não dá para vender.</li><li>Às 18h o dia do jogo vira: muda o tipo forte, os chefes e a Torre.</li><li>Olhe poções e bolas de cada conta no Ao vivo.</li></ol>`],
+ ['No nível 150, comece a juntar para vender',()=>`<p>Abre a <b>Outland</b>. Lá cada derrota pode soltar Boss Token (1 em 10.000) e fragmentos (1 em 250.000 cada), que vendem direto por gemas. A chance cresce com o seu nível: no 1.000 já é 1,25 vez, no 5.000 é 3 vezes.</p>`],
+ ['Venda e saque',()=>`<p>Venda no <b>Market</b>, na parte de gemas. O saque mínimo é de <b>1.000 gemas por conta</b>, que hoje dão ${rs(reais(1000))}. A aba <b>Vender</b> explica clique por clique.</p>`]],
+vender:[
+ ['Onde vender',`<p>Só no <b>Market</b> do próprio jogo. Ele tem duas partes: por <b>ouro</b> e por <b>gemas</b>. Gema é a que vira dinheiro.</p><ol><li>Abra <b>Market</b>, no menu de cima, e depois <b>Vender</b>.</li><li>Escolha o item ou o pokemon e a moeda.</li><li>Ponha o preço que aparece em <b>Preços</b>, aqui no QG, na coluna Vende rápido.</li><li>Quando vender, a gema cai na sua conta já sem a taxa.</li></ol>`],
+ ['O que dá para vender',`<ul><li><b>Itens:</b> Boss Token, fragmentos, pedras e peças de TM. Taxa de 15%.</li><li><b>Pokemon:</b> precisa de nível 50 e nota 3,5 ou mais. Shiny não precisa, e só vende por gemas. Taxa de 13% até 500 gemas, 10% até 5.000 e 7,5% acima.</li><li><b>Não vende:</b> o inicial e os prêmios de quest.</li><li>Cada anúncio de pokemon custa 100.000 de ouro por dia.</li></ul>`],
+ ['Quanto vale cada coisa',()=>`<p>Preços de vendas reais, em <b>Preços</b>. Alguns exemplos de agora, já sem a taxa:</p>${['Boss Token','Shiny Stone Fragment','Bicycle Fragment','Key Fragment','TM Disk Piece','Mega Shiny Stone Fragment'].map(k=>linha(k,`${br(gem(k)*.85,1)} gemas, ${rs(reais(gem(k)*.85))}`)).join('')}${linha('Shiny barato (1 em cada 4 vende por menos)',`${br(shinyPreco())} gemas, ${rs(reais(shinyPreco()*(1-taxaPk(shinyPreco()))))}`)}`],
+ ['Do jogo para a sua conta',()=>`<p>1 gema custa US$ 0,01 para comprar e vale US$ 0,009 no saque. O saque sai pela rede Solana, a partir de 1.000 gemas por conta, e a equipe do jogo confere cada pedido. Em contas suspeitas de fazenda, ela pode pedir documento, e o saque fica travado até aprovar.</p>`],
+ ['Ouro também vira gema',()=>`<p>Compre com ouro um item que vende por gemas e venda. Hoje o melhor caminho é <b>${e(viraGema()[0].nome)}</b>: ${mil(Math.round(viraGema()[0].por))} de ouro para cada gema limpa.</p>`]],
+segredos:[
+ ['A curva de XP é a do Tibia','tibia','A XP para cada nível é 50/3 × (N³ − 6N² + 17N − 12), a mesma conta do Tibia. Por isso o tempo por nível cresce com o quadrado do nível, e dá para calcular quando você chega.'],
+ ['Matar com folga não rende mais','guia','Existe um teto perto de 1.100 derrotas por hora, porque o tempo de andar até o próximo não diminui. Quando seu pokemon já derruba com um golpe, mais força não ajuda: troque de área ou use a bicicleta.'],
+ ['Vantagem de tipo vale mais do que parece','guia','O jogo amplia a vantagem em 1,5 vez. Um golpe forte contra o tipo certo rende mais do que alguns níveis.'],
+ ['O dia do seu tipo é o melhor dia','jogo','Às 18h muda o tipo do dia. Seu pokemon desse tipo bate dobrado e recebe um quarto do dano: é hora de subir para uma área mais difícil.'],
+ ['A recarga anda enquanto você anda','guia','O tempo de recarga dos golpes conta durante a caminhada. Golpe forte e lento custa menos do que parece em área espalhada.'],
+ ['Velocidade tem teto','guia','O desconto de velocidade na recarga para em 7%. Não troque força por velocidade além disso.'],
+ ['Shiny é sorteado no pokemon capturado','jogo','É 1 em 24.000 por pokemon capturado, não por bola jogada. Por isso a bola melhor ajuda duas vezes. O Shiny Boost dobra. Na Outland não sai shiny.'],
+ ['Os fragmentos têm limite por dia','jogo','No servidor inteiro caem até 5.000 de cada fragmento e 200.000 Boss Tokens por dia. Quando acaba, só volta à meia-noite. Dá para ver em Wiki, Estatísticas.'],
+ ['O NPC não olha o nível','guia','O preço de venda para o NPC ignora o nível atual do pokemon. Não vale treinar para vender a ele.'],
+ ['O Bestiário paga por quantidade','guia','A mesma espécie dá 0,05%, 0,15% e 0,5% de bônus com 25 mil, 50 mil e 100 mil derrotas. Ficar numa área boa por muito tempo rende duas vezes.'],
+ ['Torre Eterna no começo quase empata','jogo',()=>{const c=gem('Boss Token'),v=(.01*gem('TM Disk Piece')+.01*gem('AoE TM Disk Piece')+.01*gem('Mega Stone Fragment')+.005*gem('Mega Shiny Stone Fragment'))*.85;return`Até o andar 10 custa 1 Boss Token (${br(c)} gemas). O chefe dele solta, em média, umas ${br(v,1)} gemas em peças, se cada peça tiver a chance de 1% que o jogo anuncia. O ganho certo é a XP, que lá é 5 vezes maior.`}]],
+tudo:[
+ ['Automações','São 19. Poção, Revive, Voltar à hunt e Auto Coleção são de todos. As outras 15 são do VIP: jogar bola em tudo, vender sozinho, trocar de área sozinho e mais.'],
+ ['Torre Eterna','100 andares, uma entrada por dia, renova às 18h. Custa 1 Boss Token a cada 10 andares. XP 5 vezes maior.'],
+ ['Bosses','Soltam peças de TM, fragmentos de Mega e tickets. O prêmio de cada um gira a cada 3 dias, às 18h.'],
+ ['Prey','Cartelas que dão bônus de XP, captura ou loot em um pokemon escolhido.'],
+ ['Bestiário','Bônus permanente por espécie, de acordo com quantas você derrotou.'],
+ ['Casas e bicicletas','Feitas com 10 fragmentos. A bicicleta diminui o tempo andando. Chance por raridade: 74,5%, 20%, 5%, 0,5% e 0,005%.'],
+ ['Professor Carvalho','Fabrica Mega Stones e outros itens com fragmentos.'],
+ ['Passe de Batalha','Prêmio grátis todo dia. O premium custa 50 diamantes por 30 dias e dá dias de VIP.'],
+ ['Votar, Twitch, Kick e tag IDLE','Bônus de XP grátis que somam com os outros. A tag IDLE vai no seu perfil do Discord.'],
+ ['PvP e quests','5 quests por dia e 8 por semana. Os prêmios ficam presos à conta.'],
+ ['Safari e Mystic Ticket','Entrada para capturar pokemon raros. Os tickets também vendem no Market.'],
+ ['Ovos','Cada conta tem 1 chocadeira. Pode sair shiny, com a mesma chance da captura.'],
+ ['Top Catch e torneios','Disputas da semana com prêmio em diamante. O domingo à meia-noite fecha a conta.'],
+ ['Radar do RMT','Do VIP: avisa quando alguém anuncia o que você procura abaixo do preço que marcou.']]};
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date())=>{const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const id=()=>Math.random().toString(36).slice(2,9);
+const br=(n,d=0)=>(+n).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const mil=n=>n==null||!isFinite(n)?'?':Math.abs(n)>=1e9?br(n/1e9,1)+' bi':Math.abs(n)>=1e6?br(n/1e6,1)+' mi':Math.abs(n)>=1e4?br(n/1e3)+' mil':br(n);
+const rs=n=>(n<0?'−':'')+'R$\u00a0'+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:Math.abs(n)<100?2:0,maximumFractionDigits:Math.abs(n)<100?2:0});
+const dur=ms=>{if(ms<0)ms=0;const m=Math.floor(ms/6e4),h=Math.floor(m/60);return h>=48?Math.floor(h/24)+' dias':h?`${h} h ${m%60} min`:`${m} min`};
+const tempo=h=>!isFinite(h)?'nunca':h<1?Math.max(1,Math.round(h*60))+' min':h<48?br(h,h<10?1:0)+' h':h<17520?br(h/24)+' dias':br(h/8760)+' anos';
+const num=s=>{s=String(s??'').trim().replace(/[^\d.,]/g,'');if(!s)return null;s=s.includes(',')?s.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s;const n=parseFloat(s);return isNaN(n)?null:n};
+const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
+const quando=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+
+let D={},A={disparados:[],historico:[],problemas:[]},L={estado:'semjogo',mobs:[],contas:[]},Q={},H=[],TL=[],pag='',ordem='xph',modo='cena',meta=0,hDia=0,sorte={p:.2,k:800},planoSel='',busca={},achado={},sim={qtd:10,compra:7,vende:9,moeda:'gema'};
+const aba={planos:'prontos',precos:'itens',carteira:'resumo',guia:'passos'};
+const GAT_NIVEL=[[24,'Trocar a rota para Bulbasaur'],[40,'Evoluir para Charmeleon e ir para Weepinbell'],[50,'Trocar a rota para Parasect'],[80,'Evoluir para Charizard'],[100,'Trocar a rota para Pinsir'],[150,'Outland abriu: ver os planos de fichas'],[200,'Johto abriu: ir para Sunkern']];
+function padrao(){const c=iso(),Le=(nome,tipo,hora,dia,abrir='jogo')=>({id:id(),nome,tipo,hora,dia,abrir,ativo:true,criado:c});
+return{versao:3,nivelTreinador:1,pokemon:'Charmander',nivelPokemon:1,tipoPokemon:'Fogo',rotaAtual:'',rotaInicio:c,diaTipo:'',diaTipoEm:c,eventoFim:'',eventoXp:0,rankings:{},feitos:{},carteira:[],estoque:[],contas:[],
+lembretes:[Le('Virou o dia no jogo: tipo novo, Prey e Torre Eterna','diario','18:01',0,'app'),Le('Pegar o Passe de Batalha e votar no IdleHub','diario','12:00',0),Le('Inscrição do Raid Gigantamax fecha às 16h','semanal','15:00',1),Le('Raid Gigantamax começa às 20h','semanal','19:50',1),Le('Inscrição do torneio da comunidade fecha às 20h','semanal','19:00',3),Le('Última chance da semana: Top Catch, Torre e PvP','semanal','21:00',6)],
+gatilhos:[{id:id(),nome:'Evento de XP acabando',quando:'evento',valor:30,abrir:'app',ativo:true,armado:c},{id:id(),nome:'Conferir poções e bolas',quando:'rota',valor:4,abrir:'jogo',ativo:true,armado:c},...GAT_NIVEL.map(([n,nome])=>({id:id(),nome,quando:'nivel',valor:n,abrir:'app',ativo:true,armado:c}))],
+tarefas:[['Passe de Batalha: pegar o prêmio','dia',0],['Votar no IdleHub (1 por dia)','dia',0],['5 quests do dia, no PvP','dia',0],['Prey: ver as cartelas','dia',18],['Torre Eterna: usar a entrada','dia',18],['Top Catch: capturar 10 espécies','semana',0],['8 quests da semana, no PvP','semana',0],['Inscrever no Raid Gigantamax','semana',0]].map(([nome,freq,vira])=>({id:id(),nome,freq,vira}))}}
+function atualizaVersao(){const v=D.versao||1;if(v>=3)return false;const c=iso();if(v<2){D.gatilhos=D.gatilhos.filter(g=>!(g.quando==='nivel'&&g.valor===20&&g.nome==='Abriram áreas novas: refazer a rota'));GAT_NIVEL.filter(([n])=>n>D.nivelTreinador).forEach(([n,nome])=>D.gatilhos.push({id:id(),nome,quando:'nivel',valor:n,abrir:'app',ativo:true,armado:c}))}for(const k of['carteira','estoque','contas'])D[k]??=[];D.versao=3;return true}
+
+const virada=(d=new Date())=>{const v=new Date(d);v.setHours(18,0,0,0);if(v<=d)v.setDate(v.getDate()+1);return v};
+const tipoHoje=()=>D.diaTipo&&new Date()<virada(new Date(D.diaTipoEm))?D.diaTipo:'';
+const eventoOn=()=>D.eventoFim&&new Date()<new Date(D.eventoFim);
+const fator=()=>eventoOn()?1+(+D.eventoXp||0)/100:1;
+const bom=()=>tipoHoje()===D.tipoPokemon;
+const cfg=()=>({contas:4,horas:24,dias:30,vip:false,...D.cfg,nivel:D.cfg?.nivel||D.nivelTreinador||1});
+function ranking(){const n=D.nivelTreinador||1,k=bom()?'bom':'outro',r=D.rankings?.[k],usa=r&&n<(r.nv||15)*1.25;
+ const l=usa?r.lista.map(x=>({...x,xph:x.xp,oh:x.ouro,kph:x.ab,r:x.risco==='morre'?'d':parseInt(x.risco)<20?'a':parseInt(x.risco)<50?'b':'c'})):bom()&&D.tipoPokemon==='Fogo'&&n<500?listaFogo(n):lista(n);
+ return l.filter(x=>x.nv<=n).sort((a,b)=>b[ordem]-a[ordem])}
+const melhorDe=l=>{const s=l.filter(a=>a.r<'c'),m=Math.max(...s.map(a=>a.xph));return s.filter(a=>a.xph>=m*.95).sort((a,b)=>b.oh-a.oh)[0]||l[0]};
+const periodo=t=>{const d=new Date(Date.now()-(t.vira||0)*36e5);if(t.freq==='semana')d.setDate(d.getDate()-d.getDay());return iso(d).slice(0,10)};
+const proximo=l=>{const[h,m]=l.hora.split(':'),d=new Date();d.setHours(h,m,0,0);while(d<=new Date()||(l.tipo==='semanal'&&d.getDay()!=l.dia))d.setDate(d.getDate()+1);return d};
+const RISCO={a:['ok','risco baixo'],b:['md','risco médio'],c:['ru','risco alto'],d:['ru','desmaia']};
+const risco=r=>`<span class="r-${RISCO[r][0]}">${RISCO[r][1]}</span>`;
+const opAbrir=v=>[['app','o QG'],['jogo','o jogo'],['calculadora','a calculadora']].map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');
+
+// ---------- mascote original e ícones ----------
+const VIGIA=["..KK........KK..",".KCCK......KCCK.",".KCCCKKKKKKCCCK.",".KCCCCCCCCCCCCK.","KCCWWWCCCCWWWCCK","KCWWWWWCCWWWWWCK","KCWSKSWCCWKKKWCK","KCWSSSWAAWKKKWCK","KCWWWWWAAWWWWWCK","KCCWWWCAACWWWCCK","KCCCCCCCCCCCCCCK","KDCCAACCCCAACCDK","KDDCCAAAAAACCDDK",".KDCCCCCCCCCCDK.","..KKCCCCCCCCKK..","....KAAKKAAK...."];
+const CORES={K:'#0d0a1f',C:'#ff7557',D:'#c9452f',A:'#ffc84a',W:'#fff4e0',S:'#62c4ff'};
+const vigia=(h='')=>{const f={dorme:{4:'KCCCCCCCCCCCCCCK',5:'KCCCCCCCCCCCCCCK',6:'KCKCCCKCCKCCCKCK',7:'KCCKKKCAACKKKCCK',8:'KCCCCCCAACCCCCCK',9:'KCCCCCCAACCCCCCK'},alerta:{6:'KCWWKWWCCWWKWWCK',7:'KCWWKWWAAWWKWWCK'}}[h]||{};return`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${VIGIA.map((l,y)=>[...(f[y]||l)].map((c,x)=>CORES[c]?`<path fill="${CORES[c]}" d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`};
+const NAV=[['vivo','Ao vivo','0110110;1000001;0001000;0011100;0001000;1000001;0110110',1],['planos','Planos','1100000;1100000;0100000;0111100;0000100;0000111;0000111',1],['precos','Preços','0001000;0111110;1101000;0111110;0001011;0111110;0001000',1],['carteira','Carteira','0000000;1111110;1000010;1000111;1000111;1000010;1111110',1],['contas','Contas','0110110;0110110;0000000;1111111;1111111;1111111;1111111'],['guia','Guia','1110111;1001001;1001001;1001001;1001001;1111111;0001000'],['agenda','Agenda','0100010;1111111;1000001;1010101;1000001;1010101;1111111'],['stats','Desempenho','0000011;0000011;0011011;0011011;1111011;1111011;1111011',0,1],['telas','Telas do jogo','1111111;1000001;1000001;1000001;1111111;0011100;0111110',0,1],['calc','Calculadora','1111111;1000001;1111111;1010101;1111111;1010101;1111111',0,1],['ajustes','Ajustes','0011100;1011101;0110110;1100011;0110110;1011101;0011100']].filter(x=>LOCAL||!x[4]);
+const ico=d=>`<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${d.split(';').map((l,y)=>[...l].map((c,x)=>c==='1'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg>`;
+document.body.classList.toggle('cel',!LOCAL);
+$('nav').innerHTML=`<div class="marca"><span id="mascote"></span><span>QG<small>PokeIdle</small></span></div>${NAV.map(([k,t,d,p])=>`<button data-p="${k}"${p?' class="prin"':''}>${ico(d)}${t}</button>`).join('')}<button data-p="mais" class="prin so-cel">${ico('0000000;0000000;0000000;1101011;1101011;0000000;0000000')}Mais</button><button class="b pri fim" data-a="jogo">Abrir o jogo</button>`;
+
+function avisa(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(a.t);a.t=setTimeout(()=>a.classList.remove('on'),3500)}
+let salvos=0;
+// mostra na hora e salva em seguida; se outro aparelho mexeu em outra coisa, as duas mudanças ficam
+let salvar=async function(msg){desenha();const s=++salvos;try{const r=await api('dados',JSON.stringify(D));if(s===salvos){D=r;rev=r._rev||rev}if(msg)avisa(msg)}catch(x){if(x.message==='409'){await recarrega();avisa('Os dados tinham mudado. Já atualizei a tela, tente de novo.')}else avisa('Não salvou. O QG foi fechado? Abra ele de novo.')}};
+async function recarrega(){const r=await api('dados');if(!r.lembretes){D={...padrao(),...r};rev=r._rev||rev;await salvar();return}D=r;rev=r._rev||rev;desenha()}
+const por=(el,h)=>{el=typeof el==='string'?$(el):el;if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
+const vezes=x=>br(x,1);
+const online=()=>['ok','menu','parado','semconexao'].includes(L.estado);
+const card=(t,v,s='')=>`<div class="placa"><div class="fraco peq">${t}</div><div class="num">${v}</div><div class="fraco peq">${s}</div></div>`;
+const linha=(a,b)=>`<div class="lin"><span>${a}</span><b>${b}</b></div>`;
+const abas=(p,l)=>`<div class="seg abas mt" role="group">${l.map(([k,t])=>`<button data-a="aba" data-v="${p}.${k}" class="${aba[p]===k?'on':''}">${t}</button>`).join('')}</div>`;
+const fonte=k=>FONTES[k]?`<a href="${FONTES[k][1]}" target="_blank" rel="noopener">${FONTES[k][0]}</a>`:'';
+const precoEm=()=>PR.vivo?'Preços de '+quando(PR.em):'Preços de 31/12, ainda sem atualizar';
+
+// ---------- decisão ----------
+function decisao(){const R=ranking(),M=melhorDe(R),cur=R.find(r=>r.nome===D.rotaAtual)||lista(D.nivelTreinador||1).find(r=>r.nome===D.rotaAtual),prev=cur?cur.xph*fator():0,med=L.medidoSeg>=180&&L.xpH>0?L.xpH:0;
+ const k=med&&prev?Math.min(1.5,Math.max(.5,med/prev)):1,agora=med||prev,la=M?M.xph*fator()*k:0,n=D.nivelTreinador||1,falta=xpNivel(n)*(1-Math.max(0,L.xpPct>=0?L.xpPct:0));
+ return{M,cur,prev,med,agora,la,x:agora?la/agora:0,falta,hAqui:agora?falta/agora:0}}
+function pintaJogada(){const d=decisao();let h='',t='',btn='';const ir=d.M?`<button class="b pri" data-a="ir" data-v="${e(d.M.nome)}">Ir para ${e(d.M.nome)}</button>`:'',st=L.estado;
+ if(st==='semconexao'){h='alerta';t='<h2>O jogo caiu</h2><p>Ele está sem conexão com o servidor. Confira a internet e recarregue a página do jogo.</p>'}
+ else if(st==='parado'){h='alerta';t='<h2>A imagem do jogo parou</h2><p>Deixe a janela do jogo aparecendo, sem nada cobrindo ela inteira.</p>'}
+ else if(st==='ok'&&L.centro){h='alerta';t=`<h2>Você está no Centro, sem ganhar XP</h2><p>Em ${e(d.M?.nome)} seriam cerca de <b>${mil(Math.round(d.la))} de XP por hora</b>.</p>`;btn=ir}
+ else if(!D.rotaAtual&&d.M){t=`<h2>Comece por ${e(d.M.nome)}</h2><p>É a melhor área para o nível ${br(D.nivelTreinador)}: ${mil(Math.round(d.la))} de XP por hora, ${risco(d.M.r)}.</p>`;btn=ir}
+ else if(d.M&&d.M.nome!==D.rotaAtual&&d.x>1.05){t=`<h2>Vale trocar: ${e(D.rotaAtual)} por ${e(d.M.nome)}</h2><div class="num">${vezes(d.x)} vezes mais XP</div><p class="peq">${mil(Math.round(d.agora))} por hora ${d.med?'medidos agora':'previstos'} contra ${mil(Math.round(d.la))} previstos lá, ${risco(d.M.r)}.</p>`;btn=ir}
+ else if(d.M&&!online()){t=`<h2>Seu lugar agora é ${e(D.rotaAtual)}</h2><p>É a melhor área para o nível ${br(D.nivelTreinador)}. Quando abrir o jogo, fique nela.</p>`}
+ else if(d.M){t=`<h2>Você está na melhor área: ${e(D.rotaAtual)}</h2><p>Continue aí. ${d.agora?`O próximo nível chega em cerca de <b>${dur(d.hAqui*36e5)}</b>.`:''}</p>`}
+ if(st==='semjogo')h='dorme';por('#jogada',vigia(h)+`<div class="t">${t}</div>${btn}`);por('#mascote',vigia(h))}
+
+const ESTADOS={ok:['ok','lendo a tela'],menu:['md','menu do jogo aberto'],parado:['ru','imagem parada'],semconexao:['ru','jogo sem conexão'],semjogo:['','jogo fechado'],minimizado:['md','jogo minimizado'],pequeno:['md','janela pequena demais']};
+const abertos=()=>(A.problemas||[]).filter(p=>!p.fim);
+const problema=p=>`<div class="prob"><b>${e(p.titulo)}${L.contas?.length>1?` <span class="fraco peq">${e(p.nick)}</span>`:''}</b><span class="peq">${e(p.texto)}, desde ${e(p.desde.slice(11,16))}</span><span class="peq"><span class="fraco">Por que acontece:</span> ${e(p.causa)}</span><span class="peq"><span class="fraco">Como resolver:</span> ${e(p.fazer)}</span>${LOCAL?`<div class="linha"><button class="b min" data-a="mostra" data-v="${e(p.conta)}">Mostrar o jogo</button><button class="b min" data-p="contas">Ver as contas</button></div>`:''}</div>`;
+function pintaVivo(){const[s,t]=ESTADOS[L.estado]||ESTADOS.semjogo;$('#selo').className='selo '+s;$('#selo span').textContent=!LOCAL&&L.estado==='semjogo'?'nenhum computador com o jogo aberto':t;
+ pintaJogada();if(pag!=='vivo')return;const d=decisao(),on=online(),n=D.nivelTreinador||1;
+ por('#quais',L.contas?.length>1?`<div class="seg abas solto" style="margin-bottom:14px">${L.contas.map(c=>`<button data-a="conta" data-v="${e(c.conta)}" class="${c.conta===L.conta?'on':''}">${e(c.nick)}</button>`).join('')}</div>`:'');
+ const vz=$('#vazio');vz.hidden=on;if(!on)por(vz,`<h2>${L.estado==='minimizado'?'O jogo está minimizado':L.estado==='pequeno'?'A janela do jogo está pequena demais':'O jogo não está aberto'}</h2><p class="fraco">${L.estado==='minimizado'?'Abra a janela dele de novo. Minimizada, ela não tem imagem para espelhar.':L.estado==='pequeno'?'Aumente a janela até aparecerem as três colunas do jogo.':'Abra o jogo e deixe a aba dele na frente. O espelho liga sozinho.'}</p>${L.estado==='semjogo'?'<button class="b pri" data-a="jogo">Abrir o jogo</button>':''}`);
+ const ab=abertos();por('#abertos',ab.length?`<div class="placa mt"><h2 class="r-ru">Precisa de você agora</h2>${ab.map(problema).join('')}</div>`:'');
+ const med=L.xpH!=null,poc=LOCAL?ritmoItem('pocoes'):0,g=d.cur?rende(d.cur,n).g:0;
+ por('#nums',card('XP por hora',med||d.cur?mil(Math.round(med?L.xpH:d.prev)):'?',med?`medido em ${dur(L.medidoSeg*1e3)}`:on&&!L.centro?'medindo, espere 1 minuto':'previsão para esta área')+card('Ouro por hora',mil(Math.round(med?L.ouroH:d.cur?.oh||0)),L.ouro>=0?mil(L.ouro)+' guardados':'')+card('Próximo nível',d.agora?dur(d.hAqui*36e5):'?',`faltam ${mil(Math.round(d.falta))} de XP para o ${n+1}`)+card('Evento de XP',eventoOn()?'+'+D.eventoXp+'%':'nenhum',eventoOn()?'acaba em '+dur(new Date(D.eventoFim)-Date.now()):'')+card('Poções',L.pocoes>=0?mil(L.pocoes):'?',poc?`acabam em ${dur(poc*36e5)}`:'sem gasto medido ainda')+card('Vale por dia',g?rs(reais(g*24)):'?',g?`${br(g*24,1)} gemas em 24 h`:'escolha uma área'));
+ const b=(n,v,x,c)=>`<div class="linha entre peq" style="margin-top:9px"><span>${n}</span><b>${x}</b></div><div class="barra" style="--c:var(--${c})"><i style="width:${Math.max(0,Math.min(1,v||0))*100}%"></i></div>`;
+ por('#vitais',`<h2>${e(L.nick||'Seu time')}</h2>${b(`${e(L.pk||D.pokemon)} nível ${L.pkNv||D.nivelPokemon||1}`,L.pkPct,L.pkPct>=0?br(L.pkPct*100,1)+'% do nível':'?','azul')}${b('Vida dele',L.hpPct,L.hpMax?`${mil(L.hp)} de ${mil(L.hpMax)}`:'?','vida')}${b(`Treinador nível ${br(n)}`,L.xpPct,L.xpPct>=0?br(L.xpPct*100,2)+'% do nível':'?','sol')}`);
+ por('#meuplano',meuPlano());
+ const his=(A.problemas||[]).filter(p=>p.fim).slice(0,5).map(p=>({q:p.desde,t:p.titulo,x:`resolvido às ${p.fim.slice(11,16)}`,p:p.id})).concat((A.historico||[]).slice(0,8).map(h=>({q:h.quando,t:h.titulo,x:h.texto}))).sort((a,b)=>b.q<a.q?-1:1).slice(0,7);
+ por('#fluxo',(ab.length?'':'<p class="r-ok">Tudo certo agora.</p>')+his.map(h=>`<div class="item peq"><span class="t"><b>${e(h.t)}</b><br><span class="fraco">${e(h.x)}</span></span>${h.p?`<button class="b min" data-a="porque" data-v="${h.p}">Entender</button>`:''}<span class="fraco">${h.q.slice(11,16)}</span></div>`).join(''))}
+function meuPlano(){const p=D.plano;if(!p)return'<h2>Seu plano</h2><p class="fraco">Escolha um plano pronto e o QG acompanha o dia a dia aqui.</p><button class="b pri" data-p="planos">Ver os planos</button>';
+ const P0=PLANOS.find(x=>x.id===p.id)||PLANOS[0],dia=Math.floor((Date.now()-new Date(p.em))/864e5)+1,n=D.nivelTreinador||1,a=escolhe(p.id,n),x=extrato();
+ return`<h2>${e(P0.nome)}</h2><p>Dia <b>${dia}</b> de ${p.dias}</p><div class="barra" style="--c:var(--sol)"><i style="width:${Math.min(100,dia/p.dias*100)}%"></i></div><p class="mt">Área desta fase: <b>${e(a.nome)}</b>${D.rotaAtual===a.nome?', você já está nela':''}</p><p class="fraco peq">Previsto no fim: ${rs(p.liq)}. Na sua carteira agora: ${rs(x.total)}.</p><button class="b min" data-p="planos">Abrir</button>`}
+function ritmoItem(k){const i={pocoes:9,bolas:8}[k],r=H.filter(x=>x.t>Date.now()-36e5&&x.e==='ok'&&daConta(x));let g=0,ms=0;for(let n=1;n<r.length;n++){const dt=r[n].t-r[n-1].t;if(dt>18e4)continue;ms+=dt;const a=r[n-1].c[i],b=r[n].c[i];if(a>=0&&b>=0&&b<a)g+=a-b}return g&&L[k]>0?L[k]/(g/(ms/36e5)):0}
+
+// ---------- espelho ----------
+const esp=$('#esp'),cx=esp.getContext('2d'),qc=()=>'&c='+encodeURIComponent(L.conta||'');
+async function espelha(){if(pag==='vivo'&&online()&&!document.hidden){try{const r=await fetch('/api/quadro?r='+modo+qc());if(r.status===200){const i=await createImageBitmap(await r.blob());if(esp.width!==i.width||esp.height!==i.height){esp.width=i.width;esp.height=i.height}cx.drawImage(i,0,0);i.close();if(modo==='cena')marcas()}}catch{}setTimeout(espelha,90)}else setTimeout(espelha,400)}
+function marcas(){const w=esp.width,h=esp.height;cx.font='600 15px "Pixelify Sans",sans-serif';cx.textAlign='center';
+ for(const m of L.mobs){const x=m.x*w,y=m.y*h,r=26,c=m.shiny&&!m.eu?'#ffc84a':m.eu?'#62c4ff':m.alvo?'#ff7557':'#fff4e0';cx.globalAlpha=m.eu||m.alvo||m.shiny?1:.6;for(const[k,s]of[['#0d0a1f',6],[c,3]]){cx.strokeStyle=k;cx.lineWidth=s;cx.beginPath();for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){cx.moveTo(x+a*r,y+b*(r-10));cx.lineTo(x+a*r,y+b*r);cx.lineTo(x+a*(r-10),y+b*r)}cx.stroke()}
+  if(m.alvo||m.shiny&&!m.eu){const t=m.shiny?'SHINY?':'ALVO '+pct(m.hp);cx.lineWidth=5;cx.strokeStyle='#0d0a1f';cx.strokeText(t,x,y+r+17);cx.fillStyle=c;cx.fillText(t,x,y+r+17)}}cx.globalAlpha=1}
+function trocaImg(id,u){const i=$(id);if(!i||i._c)return;i._c=1;const n=new Image();n.onload=()=>{i.src=n.src;i._c=0};n.onerror=()=>{i._c=0};n.src=u+qc()+'&t='+Date.now()}
+if(LOCAL)setInterval(()=>{if(!online()||document.hidden)return;if(pag==='vivo'){trocaImg('#i-equipe','/api/quadro?r=equipe');trocaImg('#i-estoque','/api/quadro?r=estoque')}if(pag==='telas')for(const r of['treinador','equipe','estoque','tudo'])trocaImg('#t-'+r,'/api/quadro?r='+r)},1500);
+
+// ---------- histórico ----------
+const daConta=x=>!x.c[12]||!L.conta||x.c[12]===L.conta;
+function lerHist(t){H=t.split('\n').filter(Boolean).map(l=>{const c=l.split(';').map((x,i)=>[1,5,11,12].includes(i)?x:i?+x:x);return{t:+new Date(c[0]),l:c[1],nv:c[2],xp:c[3],ouro:c[4],e:c[11],c}})}
+// soma só intervalos seguidos de até 3 minutos: o que o QG não viu não entra na conta
+function resumo(desde){const o={porArea:{},cac:0,centro:0,caiu:0,xp:0,ouro:0,horas:{}},h=H.filter(daConta);for(let i=1;i<h.length;i++){const a=h[i-1],b=h[i],dt=(b.t-a.t)/36e5;if(b.t<desde||dt<=0||dt>.05)continue;
+  const dx=a.xp>0&&b.xp>=a.xp?b.xp-a.xp:0,dg=a.ouro>=0&&b.ouro>a.ouro?b.ouro-a.ouro:0,k=new Date(b.t);k.setMinutes(0,0,0);
+  if(b.e==='semconexao'||b.e==='parado')o.caiu+=dt;else if(b.l==='Centro Pokemon')o.centro+=dt;else if(b.l){o.cac+=dt;const p=o.porArea[b.l]??={h:0,xp:0,ouro:0};if(a.l===b.l){p.h+=dt;p.xp+=dx;p.ouro+=dg}}o.xp+=dx;o.ouro+=dg;o.horas[+k]=(o.horas[+k]||0)+dx}return o}
+const tempo2=h=>h?h<1/60?'menos de 1 min':dur(h*36e5):'0 min';
+
+// ---------- planos ----------
+const campo=(n,t,v,x='')=>`<label class="c">${t}<input name="${n}" inputmode="decimal" value="${e(v)}" style="width:96px" ${x}></label>`;
+function trilha(de,ate,id='subir'){const f=[];for(let n=de;n<ate;n++){const a=escolhe(id,n),h=xpNivel(n)/a.xph,u=f[f.length-1];if(u&&u.a.id===a.id){u.h+=h;u.ate=n+1}else f.push({a,de:n,ate:n+1,h})}return fasesHtml(f)}
+const fasesHtml=(f,g)=>{const mx=Math.max(...f.map(x=>x.h));return f.map(x=>`<div class="trilha"><b>${br(x.de)}${x.ate>x.de?' a '+br(x.ate):''}</b><span><b>${e(x.a.nome)}</b> <span class="fraco peq">${x.a.reg}, ${risco(x.a.r)}</span></span><span style="text-align:right">${tempo(x.h)}${g?`<br><span class="fraco peq">${br(x.g,1)} gemas</span>`:''}</span><div class="barra" style="--c:var(--azul)"><i style="width:${Math.max(1,x.h/mx*100)}%"></i></div></div>`).join('')};
+function planosProntos(){const c=cfg(),l=PLANOS.map(p=>{const s=simula(p.id,p.zero?1:c.nivel,c.horas,c.dias,c.vip);return{p,s,r:lucro(s,c,c.dias)}}),top=Math.max(...l.map(x=>x.r.liq));planoSel||=D.plano?.id||'zero';const S=l.find(x=>x.p.id===planoSel)||l[0],s=S.s,seg=(v,t)=>`<button data-a="dias" data-v="${v}" class="${c.dias===v?'on':''}">${t}</button>`;
+ return`<div class="placa mt"><form data-f="cfg">${campo('contas','Quantas contas',c.contas)}${campo('horas','Horas por dia',c.horas)}${campo('nivel','Nível de agora',c.nivel)}<label class="c">VIP no jogo<select name="vip"><option value="">Não</option><option value="1"${c.vip?' selected':''}>Sim, XP 50% maior</option></select></label><button class="b pri">Calcular</button></form></div>
+ <div class="topo mt"><h2>Quanto dá em vendas</h2><div class="seg">${seg(7,'7 dias')}${seg(30,'30 dias')}${seg(90,'90 dias')}${seg(180,'6 meses')}${seg(365,'1 ano')}</div></div>
+ <div class="grade g2">${l.map(({p,s,r})=>`<button class="placa plano${p.id===planoSel?' on':''}${r.liq<0?' neg':''}" data-a="plano" data-v="${p.id}" aria-pressed="${p.id===planoSel}"><h2>${p.nome}</h2><span class="fraco peq">${p.para}</span><span class="num">${rs(r.liq)}</span><span class="peq">Se os preços caírem pela metade: ${rs(r.metade)}</span><span class="peq">${p.ideia}</span><span class="peq fraco">Chega ao nível ${br(s.nivel)}. ${s.saque?`Primeiro saque no dia ${s.saque}.`:`Não junta 1.000 gemas por conta neste prazo.`}${r.liq===top&&top>0?' <b class="r-md">Rende mais</b>':''}</span></button>`).join('')}</div>
+ <div class="placa mt"><div class="linha entre"><h2>Ficha: ${S.p.nome}</h2>${D.plano?.id===S.p.id?'<button class="b" data-a="largaPlano">Parar de acompanhar</button>':`<button class="b pri" data-a="segue" data-v="${S.p.id}">Seguir este plano</button>`}</div>${S.p.zero&&c.nivel>1?'<p class="fraco peq">Este plano conta todas as contas começando no nível 1.</p>':''}${S.p.vip?`<p class="r-md">Precisa de VIP em cada conta, e o preço do VIP não está descontado. Chance de sair pelo menos um shiny neste prazo: ${br((1-Math.exp(-s.shiny*c.contas))*100,1)}%.</p>`:''}
+ <div class="grade g2 mt"><div>${linha('Gemas vendidas, sem a taxa',br(s.g*c.contas))}${linha('Isso em reais',rs(S.r.liq))}${linha('Só pela sorte dos itens, vai de',rs(S.r.min)+' a '+rs(S.r.max))}</div><div>${linha('Por conta do jogo',br(s.g)+' gemas')}${linha('Por dia',rs(S.r.liq/c.dias))}${linha('Saque mínimo','1.000 gemas por conta')}${linha('Dólar usado','R$ '+br(PR.dolar,2))}</div></div>
+ <h3 class="mt">Onde ficar em cada nível</h3>${fasesHtml(s.fases,1)}
+ <p class="fraco peq mt">É uma estimativa: tabela do Charmander em dia comum e sem evento, ${precoEm().toLowerCase()}, vendendo no preço de venda rápida. O ouro e as pedras entram convertidos em gemas. Poções não estão descontadas fora da Outland; na Outland o ouro ganho foi todo reservado para elas. Se muita gente vender ao mesmo tempo, o preço cai.</p></div>`}
+function planosNivel(){const n=D.nivelTreinador||1,al=Math.min(5000,Math.max(n+1,meta||[50,100,150,300,1000].find(x=>x>n)||n+100)),hd=hDia||cfg().horas;let H=0,O=0;for(let k=n;k<al;k++){const a=melhor(k),h=xpNivel(k)/a.xph;H+=h;O+=h*a.oh}
+ return`<div class="placa mt"><h2>Quando eu chego lá?</h2><form data-f="meta" class="mt">${campo('n','Quero o nível',al)}${campo('h','Horas por dia',hd)}<button class="b pri">Calcular</button></form></div><div class="grade g3 mt">${card('Tempo de farm',tempo(H),`do nível ${br(n)} ao ${br(al)}, sem bônus`)}${card('Chega em',new Date(Date.now()+H/hd*864e5).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:H/hd>300?'numeric':undefined}),`com ${br(hd)} h por dia`)}${card('Ouro no caminho',mil(Math.round(O)),'antes de poções e bolas')}</div>
+ <div class="placa mt"><h2>Onde ficar em cada fase</h2><div class="mt">${trilha(n,al)}</div></div><div class="placa mt"><h2>Regiões</h2><div class="grade g3 mt">${REGIOES.map(([r,x])=>`<div class="linha entre"><b>${r}</b><span class="peq ${x<=n?'r-ok':'fraco'}">${x<=n?'aberta':'nível '+br(x)}</span></div>`).join('')}</div></div>`}
+function planosAreas(){const t=tipoHoje();return`<div class="placa mt"><div class="linha"><div class="seg">${[['xph','Mais XP'],['oh','Mais ouro'],['g','Mais dinheiro']].map(([k,x])=>`<button data-a="ordem" data-v="${k}" class="${ordem===k?'on':''}">${x}</button>`).join('')}</div><label class="c">Tipo de hoje no jogo<select id="tipo"><option value="">Não sei</option>${TIPOS.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select></label><span class="fraco peq">Muda às 18h, daqui a ${dur(virada()-Date.now())}.</span></div><form class="mt">${campo('nv','Ver como se eu fosse nível',busca.nv||D.nivelTreinador||1,'data-i="nv"')}<label class="c cresce">Procurar pokemon, tipo ou região<input data-i="area" type="search" value="${e(busca.area)}" placeholder="Kakuna, Fogo, Johto..."></label></form><div class="mt" id="r-areas">${resAreas()}</div></div>`}
+function resAreas(){const n=Math.max(1,+busca.nv||D.nivelTreinador||1),b=sem(busca.area||'').trim(),base=n===D.nivelTreinador?ranking():lista(n);let l=base.map(a=>({...a,g:rende(a,n).g})).filter(a=>!b||sem([a.nome,a.reg,a.tipos].join(' ')).includes(b)).sort((x,y)=>(x.r==='d')-(y.r==='d')||y[ordem]-x[ordem]).slice(0,b?40:15);
+ if(!l.length){l=T.filter(a=>a.busca.includes(b)).sort((x,y)=>x.nv-y.nv).slice(0,8);return l.length?`<p class="fraco">Ainda fechadas para o nível ${br(n)}:</p>`+l.map(a=>linha(e(a.nome)+` <span class="fraco peq">${a.reg}</span>`,'nível '+br(a.nv))).join(''):'<p class="fraco">Não achei nada com esse nome.</p>'}
+ return`<div class="rol"><table><thead><tr><th>Área</th><th>XP por hora</th><th>Ouro por hora</th><th>Vale por dia</th><th>Risco</th><th></th></tr></thead><tbody>${l.map(r=>`<tr class="${r.nome===D.rotaAtual?'atual':''}"><td><b>${e(r.nome)}</b><br><span class="fraco peq">${e(r.reg||'')}, ${e(r.tipos||'')}</span></td><td>${mil(Math.round(r.xph*fator()))}</td><td>${mil(r.oh)}</td><td>${rs(reais(r.g*24))}</td><td>${risco(r.r)}</td><td>${r.nome===D.rotaAtual?'<span class="fraco peq">você está aqui</span>':`<button class="b min" data-a="ir" data-v="${e(r.nome)}">Ir</button>`}</td></tr>`).join('')}</tbody></table></div>`}
+const BOLAS=[['Poke Ball',.25,5],['Great Ball',.5,20],['Super Ball',.75,50],['Ultra Ball',1,130],['Beast Ball',2,0]];
+function planosCapturar(){return`<div class="placa mt"><form><label class="c cresce">Qual pokemon<input data-i="cap" type="search" value="${e(busca.cap)}" placeholder="Digite o nome"></label><label class="c">Pokebola<select data-i="bola">${BOLAS.map((b,i)=>`<option value="${i}"${i==(busca.bola??3)?' selected':''}>${b[0]}</option>`).join('')}</select></label></form><div class="mt" id="r-cap">${resCap()}</div></div>`}
+function resCap(){const n=D.nivelTreinador||1,b=sem(busca.cap||'').trim(),[,m,ouro]=BOLAS[busca.bola??3],ok=lista(n).filter(a=>a.r!=='d'),base=b?ok.filter(a=>sem(a.esp).includes(b)):ok.filter(a=>a.nome===D.rotaAtual),um={};for(const a of base)if(!um[a.esp]||a.kph>um[a.esp].kph)um[a.esp]=a;const q=(p,c,k)=>Math.log(1-c)/Math.log(1-p)/k;
+ const h=Object.values(um).slice(0,6).map(a=>{const p=a.cap*m;return`<h2 class="mt">${e(a.esp)}</h2><p class="fraco peq">Melhor lugar: ${e(a.nome)}, ${a.reg}. ${br(a.kph)} derrotas por hora, ${risco(a.r)}</p>${linha('Chance em cada bola',br(p*100,2)+'%')}${linha('50% de chance de já ter',tempo(q(p,.5,a.kph)))}${linha('90% de chance de já ter',tempo(q(p,.9,a.kph)))}${linha('Ouro em bolas por hora',ouro?mil(a.kph*ouro):'só com diamante')}${a.sh?linha('Shiny, 50% de chance de já ter',tempo(q(p/24000,.5,a.kph))):''}`}).join('');
+ if(h)return h+'<p class="fraco peq mt">Conta uma bola em cada pokemon derrotado, o que sozinho só o VIP faz. Shiny é 1 em 24.000 por pokemon capturado.</p>';
+ const t=b?T.filter(a=>sem(a.esp).includes(b)).sort((x,y)=>x.nv-y.nv)[0]:0;return t?`<h2>${e(t.esp)}</h2><p>Aparece em ${e(t.nome)}, ${t.reg}, a partir do nível ${br(t.nv)}. ${t.nv<=n?'Hoje você desmaiaria lá.':'Ainda não abriu para você.'}</p>`:`<p class="fraco">${b?'Não achei esse pokemon.':'Digite um nome para ver onde aparece e quanto demora.'}</p>`}
+
+// ---------- preços ----------
+const slug=s=>sem(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const emReais=(v,m,pk)=>m==='gema'?reais(v*(1-taxa(pk,m,v))):reais(v*.85/ouroGema());
+function precosItens(){return`<div class="placa mt"><form><label class="c cresce">Procurar item ou pokemon<input data-i="item" type="search" value="${e(busca.item)}" placeholder="Boss Token, Fire Stone..."></label></form><div id="r-item" class="mt">${resItem()}</div></div>`}
+function resItem(){const b=sem(busca.item||'').trim(),l=Object.entries(PR.itens).filter(([n,i])=>b?sem(n).includes(b):i.cat==='item').flatMap(([n,i])=>['gema','ouro'].filter(m=>i[m]).map(m=>[n,m,i[m],i.cat==='pokemon'])).sort((a,c)=>emReais(c[2].p,c[1],c[3])-emReais(a[2].p,a[1],a[3]));
+ const mais=b&&LOCAL?[...new Set(PR.coisas.map(x=>String(x.nome||x).split('|')[0]))].filter(n=>sem(n).includes(b)&&!PR.itens[n]).slice(0,12):[];
+ return`<div class="rol"><table><thead><tr><th>Item</th><th>Vende rápido</th><th>Preço do meio</th><th>No seu bolso</th><th></th></tr></thead><tbody>${l.map(([n,m,x,pk])=>`<tr><td><b>${e(n)}</b></td><td>${mil(x.p)} ${m==='gema'?'gemas':'de ouro'}</td><td>${mil(x.m)}</td><td>${rs(emReais(x.p,m,pk))}</td><td><button class="b min" data-a="guarda" data-v="${e(n)}">Tenho</button></td></tr>`).join('')||'<tr><td colspan="5" class="fraco">Nada com esse nome entre os mais vendidos.</td></tr>'}</tbody></table></div>${mais.length?`<h3 class="mt">Vendem menos</h3><div class="linha mt">${mais.map(n=>`<button class="b min" data-a="serie" data-v="${e(n)}">${e(n)}</button>`).join('')}</div>`:''}${achado.serie?`<div class="mt">${achado.serie}</div>`:''}<p class="fraco peq mt">${precoEm()}, de ${fonte('hub')}. Vende rápido é o preço em que 1 em cada 4 vendas saiu por menos. No seu bolso já tira a taxa e usa o dólar a R$ ${br(PR.dolar,2)}. Item em ouro é convertido pelo Boss Token.</p>`}
+function precosPokemon(){return`<div class="placa mt"><h2>Quanto vale o meu pokemon?</h2><form data-f="especie" class="mt"><label class="c cresce">Pokemon<input name="n" required value="${e(achado.n||'')}" list="esps" placeholder="Charizard"></label>${campo('nv','Nível',achado.nv||'')}${campo('nota','Nota',achado.nota||'')}<button class="b pri">Ver o preço</button></form><datalist id="esps">${[...new Set(T.map(a=>a.esp))].map(n=>`<option>${e(n)}`).join('')}</datalist><div class="mt">${achado.pk||'<p class="fraco">O QG procura vendas reais parecidas com o seu. O nível e a nota deixam a conta mais certa.</p>'}</div></div>
+ <div class="placa mt"><h2>Shinys vendidos há pouco</h2>${linha('Barato (1 em 4 vende por menos)',br(shinyPreco())+' gemas, '+rs(emReais(shinyPreco(),'gema',1)))}${linha('Do meio',br(quantil(PR.shinys,.5))+' gemas, '+rs(emReais(quantil(PR.shinys,.5),'gema',1)))}<p class="fraco peq mt">${PR.shinys.length} vendas mais recentes, de todas as espécies e níveis.</p></div>`}
+function precosRevender(){const l=revenda().filter(x=>x.compra>0).slice(0,12),bons=l.filter(x=>x.pct>0),v=viraGema();return`<div class="placa mt"><h2>${bons.length?`Dá para ganhar em ${bons.length} ${bons.length===1?'item':'itens'}`:'Hoje comprar para revender dá prejuízo'}</h2><p>${bons.length?'Comprando no preço baixo e vendendo no do meio, já com a taxa:':'A taxa de 15% come a diferença em todos os itens mais vendidos. Só compensa quando alguém anuncia bem abaixo do preço. Os menos ruins:'}</p><div class="rol"><table><thead><tr><th>Item</th><th>Comprar por</th><th>Vender por</th><th>Resultado</th></tr></thead><tbody>${l.map(x=>`<tr><td><b>${e(x.nome)}</b></td><td>${mil(x.compra)} ${x.m==='gema'?'gemas':'ouro'}</td><td>${mil(x.vende)}</td><td class="${x.pct>0?'r-ok':'r-ru'}">${x.pct>0?'+':''}${br(x.pct,1)}%</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="placa mt"><h2>Transformar ouro em gemas</h2><p>Comprar com ouro e vender por gemas. Quanto menos ouro por gema, melhor.</p>${v.map((x,i)=>linha(`${e(x.nome)}${i?'':' <span class="r-md">melhor</span>'}`,`${mil(Math.round(x.por))} de ouro por gema`)).join('')}<p class="fraco peq mt">${precoEm()}. Já com a taxa de 15%.</p></div>`}
+
+// ---------- carteira ----------
+const TIPO={deposito:'Depósito',saque:'Saque',compra:'Compra',venda:'Venda',custo:'Gasto'};
+const limpo=r=>r.qtd*r.valor*(r.tipo==='venda'?1-taxa(r.pk,r.moeda,r.valor):1);
+const vale=i=>{const p=PR.itens[i.nome],x=p?.gema?[p.gema.p,'gema']:p?.ouro?[p.ouro.p,'ouro']:i.preco?[i.preco.v,i.preco.moeda]:null;return x?emReais(x[0],x[1],i.pk)*i.qtd:0};
+function extrato(){const o={posto:0,tirado:0,custo:0,gema:0,ouro:0};for(const r of D.carteira||[]){if(r.tipo==='deposito'){o.posto+=r.valor;o.gema+=r.qtd}else if(r.tipo==='saque'){o.tirado+=r.valor;o.gema-=r.qtd}else if(r.tipo==='custo')o.custo+=r.valor;else o[r.moeda]+=limpo(r)*(r.tipo==='venda'?1:-1)}
+ o.bolso=o.tirado-o.posto-o.custo;o.estoque=(D.estoque||[]).reduce((s,i)=>s+vale(i),0);o.jogo=reais(o.gema)+reais(o.ouro/ouroGema());o.total=o.bolso+o.jogo+o.estoque;return o}
+const nomesContas=()=>[...new Set([...(D.contas||[]).map(c=>c.nome),...(L.contas||[]).map(c=>c.nick)])];
+const selConta=()=>nomesContas().length>1?`<label class="c">Conta<select name="conta">${nomesContas().map(n=>`<option>${e(n)}</option>`).join('')}</select></label>`:'';
+function carteiraResumo(){const x=extrato(),t=busca.tipo||'venda',real=t==='deposito'||t==='saque';return`<div class="grade g3 mt">${card('Lucro total',`<span class="${x.total<0?'r-ru':'r-ok'}">${rs(x.total)}</span>`,'dinheiro, gemas e itens somados')}${card('No seu bolso',rs(x.bolso),`tirou ${rs(x.tirado)}, pôs ${rs(x.posto)}, gastou ${rs(x.custo)}`)}${card('Parado no jogo',rs(x.jogo),`${br(x.gema)} gemas e ${mil(Math.round(x.ouro))} de ouro das trocas`)}${card('Itens guardados',rs(x.estoque),`${(D.estoque||[]).length} tipos no estoque`)}</div>
+ <div class="placa mt"><h2>Anotar</h2><form data-f="carteira" class="mt"><label class="c">O que foi<select name="tipo" data-i="tipo">${Object.entries(TIPO).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></label>${real?`${campo('qtd','Quantas gemas','','required')}${campo('valor','Quanto em R$','','placeholder="calcula sozinho"')}`:t==='custo'?`<label class="c cresce">Com o quê<input name="nome" required maxlength="60" placeholder="VIP, diamantes..."></label>${campo('valor','Quanto em R$','','required')}`:`<label class="c cresce">O quê<input name="nome" required maxlength="60" list="nitens" placeholder="Boss Token"></label>${campo('qtd','Quantos',1,'required')}${campo('valor','Preço de cada','','required')}<label class="c">Em<select name="moeda"><option value="gema">gemas</option><option value="ouro">ouro</option></select></label><label class="c">É<select name="pk"><option value="">item</option><option value="1">pokemon</option></select></label>`}${selConta()}<label class="c">Dia<input name="dia" type="date" required value="${iso().slice(0,10)}"></label><button class="b pri">Guardar</button></form><datalist id="nitens">${Object.keys(PR.itens).map(n=>`<option>${e(n)}`).join('')}</datalist>${t==='venda'?'<p class="fraco peq mt">Ponha o preço do anúncio. A taxa do jogo sai sozinha.</p>':''}</div>
+ <div class="placa mt"><h2>Tudo que entrou e saiu</h2>${[...(D.carteira||[])].sort((a,b)=>b.dia<a.dia?-1:b.dia>a.dia?1:0).slice(0,60).map(r=>{const bom=r.tipo==='venda'||r.tipo==='saque',emR=['deposito','saque','custo'].includes(r.tipo);return`<div class="item"><span class="t"><b>${TIPO[r.tipo]}${r.nome?': '+e(r.nome):''}</b><br><span class="fraco peq">${r.dia.split('-').reverse().join('/')}${r.conta?', '+e(r.conta):''}${emR?r.qtd?`, ${br(r.qtd)} gemas`:'':`, ${br(r.qtd)} x ${mil(r.valor)}`}</span></span><b class="${bom?'r-ok':''}">${bom?'+':'−'}${emR?rs(r.valor):mil(Math.round(limpo(r)))+(r.moeda==='gema'?' gemas':' ouro')}</b><button class="b min" data-a="tiraC" data-v="${r.id}">Tirar</button></div>`}).join('')||'<p class="fraco">Vazio ainda. Anote a primeira venda acima.</p>'}</div>`}
+function carteiraEstoque(){const l=D.estoque||[];return`<div class="grade g3 mt">${card('Vale hoje',rs(l.reduce((s,i)=>s+vale(i),0)),'vendendo rápido, já sem a taxa')}${card('Tipos de item',l.length,precoEm())}</div><div class="placa mt"><h2>Pôr no estoque</h2><form data-f="estoque" class="mt"><label class="c cresce">O quê<input name="nome" required maxlength="60" list="nitens2" value="${e(busca.novo||'')}" placeholder="Fire Stone"></label>${campo('qtd','Quantos',1,'required')}<label class="c">É<select name="pk"><option value="">item</option><option value="1">pokemon</option></select></label>${campo('preco','Preço em gemas','','placeholder="se souber"')}${selConta()}<button class="b pri">Guardar</button></form><datalist id="nitens2">${Object.keys(PR.itens).map(n=>`<option>${e(n)}`).join('')}</datalist></div>
+ <div class="placa mt"><h2>O que você tem</h2>${[...l].sort((a,b)=>vale(b)-vale(a)).map(i=>`<div class="item"><span class="t"><b>${br(i.qtd)} ${e(i.nome)}</b><br><span class="fraco peq">${e(i.conta||'')}</span></span><b>${vale(i)?rs(vale(i)):'sem preço'}</b><button class="b min" data-a="vendi" data-v="${i.id}">Vendi</button><button class="b min" data-a="tiraE" data-v="${i.id}">Tirar</button></div>`).join('')||'<p class="fraco">Vazio. Ponha acima as pedras, fichas e pokemon que você guardou.</p>'}</div>`}
+function carteiraSimular(){const s=sim,t=s.vende*(1-taxa(s.pk,s.moeda,s.vende)),g=(t-s.compra)*s.qtd,min=s.compra/(1-taxa(s.pk,s.moeda,s.compra/.85)),emR=v=>s.moeda==='gema'?reais(v):reais(v/ouroGema()),q=sim.meta||300,c=cfg(),n=c.nivel,a=escolhe('zero',Math.max(150,n)),gh=rende(a,Math.max(150,n)).g,prec=q/reais(1)/(c.contas*c.horas*30);
+ return`<div class="placa mt"><h2>E se eu comprar para vender?</h2><form data-f="sim" class="mt">${campo('qtd','Quantos',s.qtd)}${campo('compra','Pago em cada',s.compra)}${campo('vende','Vendo cada por',s.vende)}<label class="c">Em<select name="moeda"><option value="gema">gemas</option><option value="ouro"${s.moeda==='ouro'?' selected':''}>ouro</option></select></label><label class="c">É<select name="pk"><option value="">item</option><option value="1"${s.pk?' selected':''}>pokemon</option></select></label><button class="b pri">Calcular</button></form><div class="mt">${linha('Você paga',mil(s.compra*s.qtd))}${linha('Recebe, já sem a taxa',mil(Math.round(t*s.qtd*100)/100))}${linha(g>=0?'Lucro':'Prejuízo',`<span class="${g>=0?'r-ok':'r-ru'}">${mil(Math.round(g*100)/100)} (${rs(emR(g))})</span>`)}${linha('Para empatar, venda por',br(min,1))}</div></div>
+ <div class="placa mt"><h2>Quero ganhar por mês</h2><form data-f="alvo" class="mt">${campo('v','R$ por mês',q)}<button class="b pri">Calcular</button></form><div class="mt">${linha('Cada conta precisa render',br(prec,1)+' gemas por hora')}${linha(`Hoje, no nível ${br(Math.max(150,n))}, uma conta rende`,br(gh,2)+' gemas por hora')}${linha('No nível 1.000',br(rende(escolhe('zero',1000),1000).g,2)+' gemas por hora')}${linha('No nível 5.000',br(rende(escolhe('zero',5000),5000).g,2)+' gemas por hora')}</div><p class="${prec>rende(escolhe('zero',5000),5000).g?'r-ru':'r-ok'} mt">${prec>rende(escolhe('zero',5000),5000).g?'Com estas contas, nem no nível 5.000 o farm sozinho chega nesse valor.':prec>gh?'Dá para chegar lá, mas só com nível mais alto.':'Dá para chegar lá já no nível de hoje.'}</p><p class="fraco peq">Com ${c.contas} contas, ${br(c.horas)} h por dia, já sem a taxa de venda. Mude em Planos.</p></div>`}
+
+// ---------- páginas ----------
+const titulo=(t,x='')=>`<div class="topo" style="margin-bottom:0"><h1>${t}</h1>${x}</div>`;
+const P={
+planos:()=>titulo('Planos')+abas('planos',[['prontos','Prontos'],['nivel','Subir de nível'],['areas','Áreas'],['capturar','Capturar']])+{prontos:planosProntos,nivel:planosNivel,areas:planosAreas,capturar:planosCapturar}[aba.planos](),
+precos:()=>titulo('Preços')+abas('precos',[['itens','Itens'],['pokemon','Pokemon'],['revender','Revender']])+{itens:precosItens,pokemon:precosPokemon,revender:precosRevender}[aba.precos](),
+carteira:()=>titulo('Carteira')+abas('carteira',[['resumo','Resumo'],['estoque','Estoque'],['simular','Simular']])+{resumo:carteiraResumo,estoque:carteiraEstoque,simular:carteiraSimular}[aba.carteira](),
+contas(){const v=L.contas||[],todas=[...v,...(D.contas||[]).filter(c=>!v.some(x=>x.conta===c.id)).map(c=>({conta:c.id,nick:c.nome,estado:'semjogo',nv:c.nv,lugar:c.lugar,ouro:c.ouro,em:c.em}))];
+ return titulo('Contas do jogo')+`${LOCAL?`<div class="placa mt"><h2>Abrir</h2><p>Cada botão abre o jogo em um navegador separado, com o login guardado só ali.</p><div class="linha">${[1,2,3,4].map(n=>`<button class="b${n===1?' pri':''}" data-a="abreConta" data-v="${n}">Abrir conta ${n}</button>`).join('')}</div><p class="fraco peq mt">Pode deixar uma janela atrás da outra. Só não minimize. O jogo aceita até 4 contas por pessoa.</p></div>`:''}
+ <div class="contas mt">${todas.map(c=>{const[s,t]=ESTADOS[c.estado]||ESTADOS.semjogo,m=c.nv?c.nv===D.nivelTreinador?decisao().M:melhorDe(lista(c.nv)):null,on=c.estado!=='semjogo';return`<div class="placa"><div class="linha entre"><h2 class="solto">${e(c.nick)}</h2><span class="selo ${s}"><i></i>${t}</span></div>${linha('Nível',c.nv?br(c.nv):'?')}${linha('Área',e(c.lugar||'?'))}${on?linha('XP por hora',c.xpH!=null?mil(c.xpH):'medindo')+linha('Poções',c.pocoes>=0?br(c.pocoes):'?'):c.em?linha('Vista em',quando(c.em)):''}${linha('Ouro',c.ouro>=0?mil(c.ouro):'?')}${m&&c.lugar&&m.nome!==c.lugar?`<p class="r-md peq mt">Melhor área agora: ${e(m.nome)}</p>`:''}<div class="linha mt">${on?`<button class="b min" data-a="conta" data-v="${e(c.conta)}">Acompanhar</button>`:''}${on&&LOCAL?`<button class="b min" data-a="mostra" data-v="${e(c.conta)}">Mostrar o jogo</button>`:''}${on?'':`<button class="b min" data-a="tiraConta" data-v="${e(c.conta)}">Tirar</button>`}</div></div>`}).join('')||`<div class="placa"><h2>Nenhuma ainda</h2><p>${LOCAL?'Abra uma conta acima. Ela aparece aqui sozinha quando o QG ler o nome na tela.':'Abra o jogo com o QG ligado no computador. As contas aparecem aqui sozinhas.'}</p></div>`}</div>
+ ${(Q.aparelhos||[]).filter(a=>a.id!==Q.eu).length?`<div class="placa mt"><h2>Outros aparelhos</h2>${Q.aparelhos.filter(a=>a.id!==Q.eu).map(a=>linha(e(a.nome)+`<br><span class="fraco peq">visto em ${quando(a.visto)}</span>`,`${(a.contas?.contas||[]).length} ${(a.contas?.contas||[]).length===1?'conta aberta':'contas abertas'}`)).join('')}</div>`:''}`},
+guia(){const val=x=>typeof x==='function'?x():x,k=aba.guia;return titulo('Guia')+abas('guia',[['passos','Começar do zero'],['vender','Vender'],['segredos','Segredos'],['tudo','Tudo do jogo']])+(k==='passos'?`<div class="grade mt">${GUIA.passos.map(([t,x],i)=>`<div class="placa passo"><b>${i+1}</b><div><h2>${t}</h2><div class="mt">${val(x)}</div></div></div>`).join('')}<div class="placa"><h2>Quanto isso dá, sem ilusão</h2>${(()=>{const c={...cfg(),contas:4,horas:24};return[30,90,180,365].map(d=>{const s=simula('zero',1,24,d,false),r=lucro(s,c,d);return linha(`4 contas, 24 h por dia, ${d} dias`,`${rs(r.liq)} no total, nível ${br(s.nivel)}`)}).join('')})()}<p class="fraco peq mt">É o valor das vendas, já sem a taxa do jogo e com o dólar de agora. Mude os números em Planos.</p></div></div>`:k==='vender'?`<div class="grade mt">${GUIA.vender.map(([t,x])=>`<div class="placa"><h2>${t}</h2><div class="mt">${val(x)}</div></div>`).join('')}</div>`:k==='segredos'?`<div class="placa mt">${GUIA.segredos.map(([t,f,x])=>`<details><summary>${t}</summary><p>${val(x)}</p><p class="fraco peq">Fonte: ${fonte(f)}</p></details>`).join('')}</div>`:`<div class="placa mt">${GUIA.tudo.map(([t,x])=>`<details><summary>${t}</summary><p>${val(x)}</p></details>`).join('')}</div>`)},
+stats(){const o=resumo(Date.now()-7*864e5),dia=resumo(new Date().setHours(0,0,0,0)),tot=o.cac+o.centro+o.caiu,ar=Object.entries(o.porArea).filter(([,v])=>v.h>.02).sort((a,b)=>b[1].xp/b[1].h-a[1].xp/a[1].h),rit=o.cac?o.xp/o.cac:0,perd=(o.centro+o.caiu)*rit;
+ const hs=[];for(let i=23;i>=0;i--){const k=new Date();k.setMinutes(0,0,0);k.setHours(k.getHours()-i);hs.push([k,o.horas[+k]||0])}const mx=Math.max(1,...hs.map(x=>x[1])),kh=sorte.k||1,q=p=>Math.log(1-p)/Math.log(1-sorte.p/100);
+ return`<div class="topo"><h1>Desempenho${L.contas?.length>1?' de '+e(L.nick):''}</h1></div>${tot?'':`<div class="placa jogada">${vigia('dorme')}<div class="t"><h2>Ainda sem medição</h2><p>Deixe o jogo aberto com o QG ligado. Ele anota um ponto por minuto e as contas aparecem aqui.</p></div></div>`}
+ <div class="grade g3 mt">${card('XP de hoje',mil(Math.round(dia.xp)),`em ${tempo2(dia.cac)} caçando`)}${card('Ouro de hoje',mil(Math.round(dia.ouro)),'só o que entrou')}${card('XP perdida parado',mil(Math.round(perd)),`${tempo2(o.centro+o.caiu)} em 7 dias`)}</div>
+ <div class="placa mt"><h2>XP por hora do dia</h2><p class="fraco peq">Últimas 24 horas</p><div class="graf">${hs.map(([k,v])=>`<span data-tip="${k.getHours()}h: ${mil(Math.round(v))} de XP"><i style="height:${v/mx*100}%"></i></span>`).join('')}</div><div class="eixo">${hs.map(([k],i)=>`<span>${i%4===0?k.getHours()+'h':''}</span>`).join('')}</div></div>
+ <div class="grade g2 mt"><div class="placa"><h2>Seu tempo em 7 dias</h2>${tot?`<div class="tempo">${[[o.cac,'azul','Caçando'],[o.centro,'sol','No Centro'],[o.caiu,'coral','Jogo caído']].filter(x=>x[0]).map(([v,c,n])=>`<i style="flex:${v};background:var(--${c})" data-tip="${n}: ${tempo2(v)}"></i>`).join('')}</div>`:''}${[['Caçando',o.cac,'azul'],['No Centro',o.centro,'sol'],['Jogo caído ou parado',o.caiu,'coral']].map(([n,v,c])=>`<div class="linha entre" style="padding:3px 0"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--${c})"></i>${n}</span><b>${tempo2(v)}</b></div>`).join('')}</div>
+ <div class="placa"><h2>Quanto falta de sorte?</h2><form data-f="sorte" class="mt">${campo('p','Chance por derrota (%)',br(sorte.p,4))}${campo('k','Derrotas por hora',sorte.k)}<button class="b">Calcular</button></form><div class="mt">${[.5,.9,.99].map(p=>linha(`${pct(p)} de chance de já ter saído`,`${br(Math.ceil(q(p)))} derrotas, ${tempo(q(p)/kh)}`)).join('')}</div><p class="fraco peq mt">Começa com a Fire Stone: 0,2% em pokemon de fogo de primeiro estágio, segundo o guia da comunidade.</p></div></div>
+ <div class="placa mt"><h2>O que você mediu em cada área</h2><div class="rol"><table><thead><tr><th>Área</th><th>Tempo</th><th>XP por hora</th><th>Ouro por hora</th></tr></thead><tbody>${ar.map(([n,v])=>`<tr><td><b>${e(n)}</b></td><td>${tempo2(v.h)}</td><td>${mil(Math.round(v.xp/v.h))}</td><td>${mil(Math.round(v.ouro/v.h))}</td></tr>`).join('')||'<tr><td colspan="4" class="fraco">Nenhuma ainda.</td></tr>'}</tbody></table></div><p class="fraco peq mt">Lido da tela do jogo, com os bônus que estavam ligados na hora.</p></div>`},
+telas(){const m=(r,t)=>`<div class="placa esp"><h2>${t}</h2><p></p><img id="t-${r}" alt="${t}, espelhado do jogo"></div>`;
+ return`<div class="topo"><h1>Telas do jogo</h1></div>${online()?`<div class="grade g2">${m('treinador','Treinador')}${m('equipe','Equipe')}${m('estoque','Itens e automações')}</div><div class="mt">${m('tudo','Jogo inteiro')}</div>`:'<div class="placa"><p>O jogo não está na tela agora. Abaixo ficam as últimas telas que o QG viu.</p></div>'}
+ <div class="placa mt"><h2>Guardadas para ver depois</h2><p class="fraco">Quando você abre a mochila, a Pokedex, o mapa ou outro menu no jogo, o QG guarda a última imagem aqui, só neste computador.</p><div class="telas mt">${TL.map(x=>`<div><button data-a="amplia" data-v="${e(x.nome)}"><img loading="lazy" src="/api/tela?n=${encodeURIComponent(x.nome)}&t=${e(x.quando)}" alt="${e(x.nome)}"></button><b>${e(x.nome)}</b> <span class="fraco peq">${quando(x.quando)}</span></div>`).join('')||'<p class="fraco">Nenhuma ainda. Abra a mochila no jogo para testar.</p>'}</div></div>`},
+agenda(){const q={tempo:g=>`${g.valor} min depois de ligar`,rota:g=>`Depois de ${g.valor} h na mesma área`,nivel:g=>`Quando você chegar ao nível ${g.valor}`,evento:g=>`${g.valor} min antes de o evento acabar`},chave=g=>'g:'+g.id+':'+g.armado+(g.quando==='rota'?':'+D.rotaInicio:g.quando==='evento'?':'+D.eventoFim:'');
+ return`<div class="topo"><h1>Agenda</h1></div><div class="grade g2">${['dia','semana'].map(f=>`<div class="placa"><h2>${f==='dia'?'Hoje':'Esta semana'}</h2>${D.tarefas.filter(x=>x.freq===f).map(x=>{const ok=D.feitos[x.id]===periodo(x);return`<div class="item"><input type="checkbox" id="t${x.id}" data-a="feito" data-v="${x.id}"${ok?' checked':''}><label class="t ${ok?'feito':''}" for="t${x.id}">${e(x.nome)}</label><button class="b min" data-a="tiraTarefa" data-v="${x.id}" aria-label="Tirar ${e(x.nome)}">Tirar</button></div>`}).join('')||'<p class="fraco">Nenhuma tarefa.</p>'}<form data-f="tarefa" data-freq="${f}" class="mt"><input class="cresce" name="nome" required maxlength="80" placeholder="Nova tarefa" aria-label="Nova tarefa"><button class="b">Criar</button></form></div>`).join('')}</div>
+ <div class="placa mt"><h2>Lembretes com hora</h2>${LOCAL?'':'<p class="fraco peq">Quem avisa na hora é o computador com o QG ligado.</p>'}${D.lembretes.map(l=>`<div class="item"><input type="checkbox" data-a="ligaL" data-v="${l.id}"${l.ativo?' checked':''} aria-label="Ligar ${e(l.nome)}"><span class="t">${e(l.nome)}<br><span class="fraco peq">${l.tipo==='diario'?'Todo dia':'Toda semana, '+DIAS[l.dia]} às ${e(l.hora)}${l.ativo?', daqui a '+dur(proximo(l)-Date.now()):''}</span></span><button class="b min" data-a="tiraL" data-v="${l.id}">Tirar</button></div>`).join('')||'<p class="fraco">Nenhum lembrete.</p>'}
+ <form data-f="lembrete" class="mt"><label class="c cresce">Novo lembrete<input name="nome" required maxlength="100"></label><label class="c">Quando<select name="dia"><option value="d">Todo dia</option>${DIAS.map((d,i)=>`<option value="${i}">Toda semana: ${d}</option>`).join('')}</select></label><label class="c">Hora<input name="hora" type="time" required value="20:00"></label><label class="c">Ao clicar, abrir<select name="abrir">${opAbrir('jogo')}</select></label><button class="b pri">Criar</button></form></div>
+ <div class="placa mt"><h2>Gatilhos</h2>${D.gatilhos.map(g=>{const ja=A.disparados.includes(chave(g));return`<div class="item"><input type="checkbox" data-a="ligaG" data-v="${g.id}"${g.ativo?' checked':''} aria-label="Ligar ${e(g.nome)}"><span class="t">${e(g.nome)}<br><span class="fraco peq">${q[g.quando](g)}${ja?', já avisou':''}</span></span>${ja?`<button class="b min" data-a="rearma" data-v="${g.id}">Ligar de novo</button>`:''}<button class="b min" data-a="tiraG" data-v="${g.id}">Tirar</button></div>`}).join('')||'<p class="fraco">Nenhum gatilho.</p>'}
+ <form data-f="gatilho" class="mt"><label class="c cresce">Me avise com<input name="nome" required maxlength="100"></label><label class="c">Quando<select name="quando"><option value="tempo">Passarem X minutos</option><option value="rota">Eu ficar X horas na mesma área</option><option value="nivel">Meu nível chegar a X</option><option value="evento">Faltarem X minutos para o evento acabar</option></select></label><label class="c">X<input name="valor" type="number" min="1" max="99999" required value="30" style="width:90px"></label><label class="c">Ao clicar, abrir<select name="abrir">${opAbrir('jogo')}</select></label><button class="b pri">Criar</button></form></div>`},
+ajustes(){const av=D.avisosVivo||{},s=k=>av[k]!==false;return`<div class="topo"><h1>Ajustes</h1></div><div class="grade g2"><div class="placa"><h2>Sua conta do QG</h2>${Q.ligada?`<p>Entrou como <b class="solto">${e(Q.email)}</b></p>${linha('Sincronização',Q.erro?`<span class="r-ru">${e(Q.erro)}</span>`:Q.falta?`enviando ${Q.falta}`:'<span class="r-ok">em dia</span>')}${Q.leu?linha('Última leitura',quando(Q.leu)):''}<form data-f="aparelho" class="mt"><label class="c cresce">Nome deste aparelho<input name="n" required maxlength="40" value="${e(Q.nome)}"></label><button class="b">Salvar</button></form><div class="linha mt"><button class="b min" data-a="trocaSenha">Trocar a senha</button><button class="b min" data-a="sai">Sair da conta</button></div>`:`<p>Entre para ver os mesmos dados em todos os seus aparelhos. Cada pessoa só vê o que é dela.</p><button class="b pri" data-a="entrar">Entrar ou criar conta</button>`}</div>
+ ${LOCAL?`<div class="placa"><h2>Avisos</h2>${[['queda','Jogo caiu, fechou ou farm sem render'],['centro','Parado 3 minutos no Centro'],['shiny','Parece ter um shiny na tela'],['estoque','Poções ou pokebolas acabando']].map(([k,t])=>`<div class="item"><input type="checkbox" id="v${k}" data-a="avVivo" data-v="${k}"${s(k)?' checked':''}><label class="t" for="v${k}">${t}</label></div>`).join('')}<button class="b mt" data-a="teste">Mandar um aviso de teste</button></div>
+ <div class="placa"><h2>Este computador</h2><div class="item"><input type="checkbox" id="ini" data-a="inicio"><label class="t" for="ini">Ligar o QG sozinho quando o computador ligar</label></div><div class="item"><input type="checkbox" id="dorme" data-a="dorme"${D.semDormir===false?'':' checked'}><label class="t" for="dorme">Não deixar o computador dormir enquanto o jogo estiver aberto</label></div><p class="fraco peq">Fechar esta janela não desliga os avisos: o QG continua perto do relógio do Windows.</p></div>`:''}
+ <div class="placa"><h2>Seu pokemon principal</h2><form data-f="poke" class="mt"><label class="c">Pokemon<input name="pokemon" required maxlength="40" value="${e(D.pokemon)}"></label><label class="c">Tipo dele<select name="tipo">${TIPOS.map(t=>`<option${t===D.tipoPokemon?' selected':''}>${t}</option>`).join('')}</select></label><button class="b">Salvar</button></form></div>
+ <div class="placa"><h2>Nível e evento</h2><p class="fraco peq">Com o jogo aberto no computador, isso muda sozinho.</p><form data-f="nivel">${campo('n','Seu nível',D.nivelTreinador)}${campo('p','Nível do pokemon',D.nivelPokemon||1)}<button class="b">Salvar</button></form><form data-f="evento" class="mt">${campo('xp','Bônus de XP (%)',D.eventoXp||0)}<label class="c">Acaba em<input name="fim" type="datetime-local" value="${e((D.eventoFim||'').slice(0,16))}"></label><button class="b">Salvar</button></form></div></div>`},
+mais:()=>titulo('Mais')+`<div class="grade mt">${NAV.filter(x=>!x[3]).map(([k,t])=>`<button class="b" data-p="${k}">${t}</button>`).join('')}<a class="b" style="text-align:center;color:inherit;text-decoration:none" href="https://pokeidle.io" target="_blank" rel="noopener">Abrir o jogo</a></div>`};
+
+function desenha(){if(!D.lembretes)return;if(pag==='vivo'||pag==='calc'){pintaVivo();return}por('#p-'+pag,P[pag]());pintaJogada();if(pag==='ajustes'&&LOCAL)api('inicio').then(v=>{const i=$('#ini');if(i)i.checked=v})}
+function abre(p){pag=p;document.querySelectorAll('.pag').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));const men=NAV.find(x=>x[0]===p)?.[3]?p:'mais';document.querySelectorAll('nav [data-p]').forEach(b=>b.dataset.p===p||b.dataset.p===men&&men==='mais'?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));desenha();scrollTo(0,0);if(p==='telas')buscaTelas();if(p==='stats')buscaHist();if(p==='calc'&&!$('#fr').src)$('#fr').src='https://pokeidleguide.io/#hunt';if(p==='ajustes'||p==='contas')estadoNuvem()}
+function lerTabela(t){const cab=t.match(/#\s*HUNT\s+(XP|OURO)/i);if(!cab)return[];const xpPrimeiro=cab[1].toUpperCase()==='XP';
+ const k=t.slice(cab.index).split(/[\n\t\r]+/).map(x=>x.trim()).filter(Boolean),nm=/^≈?\s*([\d.,]+)\s*(mil|mi)?$/;
+ const n=s=>{const m=(s||'').match(nm);return m?Math.round(parseFloat(m[1].replace(/\./g,'').replace(',','.'))*(m[2]==='mil'?1e3:m[2]==='mi'?1e6:1)):null},out=[];
+ k.forEach((x,i)=>{const nv=x.match(/^Nv\s*([\d.]+)$/i);if(!nv||!i)return;let j=i+2;const tipos=[];while(j<k.length&&!nm.test(k[j])){tipos.push(k[j].split('/')[0]);j++}
+  const um=n(k[j++]),ab=n(k[j++]);if(/^[\d.]+\s*–\s*[\d.]+$/.test(k[j]||''))j++;j++;const r=k[j++]||'',dois=n(k[j]);
+  if(um==null||dois==null)return;out.push({nome:k[i-1],nv:+nv[1].replace(/\./g,''),tipos:tipos.join('/')||T.find(a=>a.nome===k[i-1])?.tipos||'',xp:xpPrimeiro?um:dois,ouro:xpPrimeiro?dois:um,ab,risco:/hit/.test(r)?'morre':(r.match(/\d+%/)||['?'])[0]})});
+ return out}
+function janela(h,largo){const d=$('#d');d.classList.toggle('largo',!!largo);d.innerHTML=h;if(!d.open)d.showModal()}
+
+// ---------- conta do QG ----------
+let porta='entrar';
+function pintaPorta(msg=''){const n=porta;por('#porta',`<div class="entrada"><div class="placa"><div class="jogada">${vigia()}<div class="t"><h1>QG PokeIdle</h1></div></div><h2 class="mt">${{entrar:'Entrar',criar:'Criar conta',esqueci:'Criar outra senha',nova:'Escolha a senha nova'}[n]}</h2><form data-f="porta" class="mt">${n==='nova'?'':`<label class="c">E-mail<input name="email" type="email" required autocomplete="email" value="${e(busca.mail)}"></label>`}${n==='esqueci'?'':`<label class="c">Senha<input name="senha" type="password" required minlength="6" autocomplete="${n==='entrar'?'current-password':'new-password'}"></label>`}<p id="recado" role="status" class="${msg.startsWith('ok:')?'r-ok':'r-ru'}">${e(msg.replace(/^ok:/,''))}</p><button class="b pri">${{entrar:'Entrar',criar:'Criar conta',esqueci:'Mandar o link no meu e-mail',nova:'Guardar a senha'}[n]}</button></form>
+ ${n==='nova'?'':`<div class="linha mt">${n==='entrar'?'<button class="b min" data-a="porta" data-v="criar">Criar conta</button><button class="b min" data-a="porta" data-v="esqueci">Esqueci a senha</button>':'<button class="b min" data-a="porta" data-v="entrar">Já tenho conta</button>'}<button class="b min" data-a="semConta">Agora não</button></div>`}</div></div>`)}
+const fechaPorta=()=>por('#porta','');
+async function estadoNuvem(){try{Q=await api('nuvem')||{}}catch{}if((pag==='ajustes'||pag==='contas')&&!digitando())desenha()}
+
+const troca=(l,v,f)=>{const x=D[l].find(y=>y.id===v);if(x)f(x);return x};
+const acoes={
+ jogo(){LOCAL?api('abrir','jogo'):open('https://pokeidle.io','_blank')},calcfora(){api('abrir','calculadora')},fecha(){$('#d').close()},modo(v){modo=v;document.querySelectorAll('[data-a=modo]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))},
+ abreConta(v){api('abrir','conta'+v);avisa('Abrindo a conta '+v)},
+ async mostra(v){if(!await api('janela',v))avisa('A janela dessa conta não está aberta')},
+ conta(v){D.contaPrincipal=v;L.conta=v;abre('vivo');salvar()},
+ tiraConta(v){D.contas=D.contas.filter(c=>c.id!==v);salvar('Conta tirada da lista')},
+ aba(v){const[p,k]=v.split('.');aba[p]=k;desenha()},
+ dias(v){D.cfg={...cfg(),dias:+v};if(!D.cfg.nivelFixo)delete D.cfg.nivel;salvar()},
+ plano(v){planoSel=v;desenha()},
+ segue(v){const c=cfg(),p=PLANOS.find(x=>x.id===v),r=lucro(simula(v,p.zero?1:c.nivel,c.horas,c.dias,c.vip),c,c.dias);D.plano={id:v,em:iso(),dias:c.dias,liq:Math.round(r.liq*100)/100};salvar('Plano escolhido. Ele aparece no Ao vivo.')},
+ largaPlano(){D.plano=null;salvar('Plano parado')},
+ guarda(v){busca.novo=v;aba.carteira='estoque';abre('carteira')},
+ async serie(v){achado.serie='<p class="fraco">Procurando...</p>';desenha();const[g,o]=await Promise.all(['gema','ouro'].map(m=>api('serie?n='+encodeURIComponent(v)+'&m='+m).catch(()=>({pontos:[]}))));const l=[[g,'gema','gemas'],[o,'ouro','de ouro']].filter(x=>x[0].pontos?.length).map(([s,m,t])=>{const u=s.pontos[s.pontos.length-1];return linha(`Em ${m==='gema'?'gemas':'ouro'}, ${s.pontos.reduce((a,p)=>a+p.vendas,0)} vendas em 7 dias`,`${mil(u.p25)} a ${mil(u.p75)} ${t}, ${rs(emReais(u.p25,m,0))} no bolso`)}).join('');achado.serie=`<h3>${e(v)}</h3>${l||'<p class="fraco">Sem vendas nos últimos 7 dias.</p>'}<button class="b min mt" data-a="guarda" data-v="${e(v)}">Tenho</button>`;desenha()},
+ tiraC(v){const r=D.carteira.find(x=>x.id===v);janela(`<h2>Tirar esta anotação?</h2><p>${TIPO[r.tipo]}${r.nome?': '+e(r.nome):''}</p><div class="linha"><button class="b pri" data-a="tiraC2" data-v="${v}">Tirar</button><button class="b" data-a="fecha">Cancelar</button></div>`)},
+ tiraC2(v){$('#d').close();D.carteira=D.carteira.filter(x=>x.id!==v);salvar('Anotação tirada')},
+ tiraE(v){D.estoque=D.estoque.filter(x=>x.id!==v);salvar('Item tirado')},
+ vendi(v){const i=D.estoque.find(x=>x.id===v),p=PR.itens[i.nome],m=p?.gema||!p?.ouro?'gema':'ouro';janela(`<h2>Vendi ${e(i.nome)}</h2><form data-f="vendi" data-id="${v}" class="mt">${campo('qtd','Quantos',i.qtd,'required')}${campo('valor','Preço de cada',Math.round((p?.[m]?.p||i.preco?.v||0)*100)/100||'','required')}<label class="c">Em<select name="moeda"><option value="gema">gemas</option><option value="ouro"${m==='ouro'?' selected':''}>ouro</option></select></label><button class="b pri">Guardar</button><button type="button" class="b" data-a="fecha">Cancelar</button></form>`)},
+ porque(v){const p=A.problemas.find(x=>x.id===v);if(p)janela(`<h2>${e(p.titulo)}</h2><p>${e(p.texto)}</p>${linha('Começou',quando(p.desde))}${linha('Resolvido',p.fim?quando(p.fim):'ainda não')}${linha('Avisos mandados',p.vezes)}<p class="mt"><b>Por que acontece.</b> ${e(p.causa)}</p><p><b>Para não repetir.</b> ${e(p.fazer)}</p><button class="b pri" data-a="fecha">Entendi</button>`)},
+ cheia(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>avisa('Aperte F11 para tela cheia'))},
+ amplia(v){janela(`<h2>${e(v)}</h2><img src="/api/tela?n=${encodeURIComponent(v)}" alt="${e(v)}" style="display:block;max-width:100%;margin:12px 0"><button class="b" data-a="fecha">Fechar</button>`,1)},
+ async ir(v){let ok=true;try{await navigator.clipboard.writeText(v)}catch{ok=false}
+  janela(`<h2>Ir para ${e(v)}</h2><ol><li>No jogo, clique em <b>Mapa</b>, no menu de cima.</li><li>Em "buscar área", ${ok?'cole o nome, que já está copiado.':`escreva <b>${e(v)}</b>.`}</li><li>Clique na área para entrar.</li></ol><p class="fraco peq">Com o jogo aberto no computador, o QG percebe a troca sozinho.</p><div class="linha"><button class="b" data-a="cheguei" data-v="${e(v)}">Já troquei</button><button class="b pri" data-a="fecha">Entendi</button></div>`)},
+ cheguei(v){D.rotaAtual=v;D.rotaInicio=iso();$('#d').close();salvar('Área trocada para '+v)},
+ ordem(v){ordem=v;desenha()},
+ avVivo(v){D.avisosVivo={...(D.avisosVivo||{}),[v]:$('#v'+v).checked};salvar('Salvo')},
+ dorme(){D.semDormir=$('#dorme').checked;salvar('Salvo')},
+ feito(v){const t=D.tarefas.find(x=>x.id===v);if(D.feitos[v]===periodo(t))delete D.feitos[v];else D.feitos[v]=periodo(t);salvar()},
+ tiraTarefa(v){D.tarefas=D.tarefas.filter(x=>x.id!==v);delete D.feitos[v];salvar('Tarefa tirada')},
+ ligaL(v){const l=troca('lembretes',v,l=>{l.ativo=!l.ativo;l.criado=iso()});salvar(l.ativo?'Lembrete ligado':'Lembrete desligado')},
+ tiraL(v){D.lembretes=D.lembretes.filter(x=>x.id!==v);salvar('Lembrete tirado')},
+ ligaG(v){const g=troca('gatilhos',v,g=>{g.ativo=!g.ativo;if(g.ativo)g.armado=iso()});salvar(g.ativo?'Gatilho ligado':'Gatilho desligado')},
+ rearma(v){troca('gatilhos',v,g=>{g.armado=iso();g.ativo=true});salvar('Gatilho ligado de novo')},
+ tiraG(v){D.gatilhos=D.gatilhos.filter(x=>x.id!==v);salvar('Gatilho tirado')},
+ teste(){api('teste','').then(()=>avisa('Aviso enviado. Olhe o canto da tela.'))},
+ inicio(){api('inicio',String($('#ini').checked)).then(()=>avisa($('#ini').checked?'O QG vai abrir junto com o Windows':'O QG não abre mais sozinho'))},
+ entrar(){porta='entrar';pintaPorta()},porta(v){busca.mail=$('#porta [name=email]')?.value;porta=v;pintaPorta()},semConta(){ls('qg-sem',1);fechaPorta()},trocaSenha(){porta='nova';pintaPorta()},
+ async sai(){await api('conta',JSON.stringify({acao:'sair'}));await estadoNuvem();avisa('Você saiu. Os dados continuam neste aparelho.')},
+ importa(){janela(`<h2>Trazer a tabela para o QG</h2><form data-f="importa" class="mt"><label class="c" style="width:100%">Cole aqui a tabela copiada<textarea name="t" rows="7" required></textarea></label><label class="c">Conta feita para<select name="k"><option value="bom">dia de ${e(D.tipoPokemon)}</option><option value="outro">os outros dias</option></select></label><button class="b pri">Trazer</button><button type="button" class="b" data-a="fecha">Cancelar</button></form>`)},
+ limpaR(){D.rankings={};salvar('Tabela original de volta')}};
+const entre=(v,a,b,p)=>Math.min(b,Math.max(a,num(v)??p));
+const envios={
+ cfg(f){const n=Math.round(entre(f.nivel.value,1,1e5,1));D.cfg={contas:Math.round(entre(f.contas.value,1,4,4)),horas:entre(f.horas.value,.5,24,24),vip:!!f.vip.value,dias:cfg().dias,...(n!==D.nivelTreinador?{nivel:n,nivelFixo:true}:{})};salvar()},
+ meta(f){meta=Math.round(entre(f.n.value,2,5000,150));hDia=entre(f.h.value,.5,24,24);desenha()},sorte(f){sorte={p:entre(f.p.value,.000001,99,.2),k:entre(f.k.value,1,1e5,800)};desenha()},
+ sim(f){sim={...sim,qtd:entre(f.qtd.value,1,1e9,1),compra:entre(f.compra.value,0,1e13,0),vende:entre(f.vende.value,0,1e13,0),moeda:f.moeda.value,pk:!!f.pk.value};desenha()},alvo(f){sim.meta=entre(f.v.value,1,1e7,300);desenha()},
+ carteira(f){const t=f.tipo.value,r={id:id(),tipo:t,dia:f.dia.value,qtd:num(f.qtd?.value)||0,valor:num(f.valor.value)};if(t==='deposito'||t==='saque'){if(!r.qtd)return avisa('Escreva quantas gemas');r.valor??=Math.round(r.qtd*(t==='saque'?.009:.01)*PR.dolar*100)/100}else if(r.valor==null)return avisa('Escreva o valor');else{r.nome=f.nome.value.trim();if(t!=='custo'){r.moeda=f.moeda.value;r.pk=!!f.pk.value;r.qtd||=1}}if(f.conta)r.conta=f.conta.value;(D.carteira??=[]).push(r);salvar('Guardado na carteira')},
+ estoque(f){const n=f.nome.value.trim(),p=num(f.preco.value),nome=Object.keys(PR.itens).find(k=>sem(k)===sem(n))||n,i={id:id(),nome,qtd:num(f.qtd.value)||1,pk:!!f.pk.value};if(p)i.preco={v:p,moeda:'gema',em:iso()};if(f.conta)i.conta=f.conta.value;(D.estoque??=[]).push(i);busca.novo='';salvar('Guardado no estoque')},
+ vendi(f){const i=D.estoque.find(x=>x.id===f.dataset.id),q=Math.min(i.qtd,num(f.qtd.value)||0),v=num(f.valor.value);if(!q||v==null)return avisa('Confira os números');D.carteira.push({id:id(),tipo:'venda',nome:i.nome,pk:!!i.pk,qtd:q,valor:v,moeda:f.moeda.value,dia:iso().slice(0,10),...(i.conta?{conta:i.conta}:{})});i.qtd-=q;if(!i.qtd)D.estoque=D.estoque.filter(x=>x!==i);$('#d').close();salvar('Venda guardada na carteira')},
+ async especie(f){const n=f.n.value.trim(),nv=num(f.nv.value),nt=num(f.nota.value);Object.assign(achado,{n,nv,nota:nt,pk:'<p class="fraco">Procurando vendas...</p>'});desenha();const j=await api('especie?n='+slug(n)).catch(()=>({vendas:[]})),t=j.vendas||[];let l=t.filter(v=>(!nv||v[0]>=nv*.6&&v[0]<=nv*1.6)&&(!nt||Math.abs(v[1]-nt)<=.5)),perto=true;if(l.length<4){l=t.filter(v=>!nt||Math.abs(v[1]-nt)<=1);perto=false}if(!l.length)l=t;
+  const g=l.filter(v=>v[6]==='g').map(v=>v[5]),o=l.filter(v=>v[6]==='o').map(v=>v[5]),b=(x,m,u)=>x.length?linha(`${x.length} vendas em ${m==='gema'?'gemas':'ouro'}`,`${mil(quantil(x,.25))} a ${mil(quantil(x,.75))} ${u}<br><span class="r-md">${rs(emReais(quantil(x,.25),m,1))} a ${rs(emReais(quantil(x,.75),m,1))} no bolso</span>`):'';
+  achado.pk=l.length?`<h3>${e(n)}</h3>${b(g,'gema','gemas')}${b(o,'ouro','de ouro')}<p class="fraco peq">${perto&&(nv||nt)?'Só vendas parecidas com o seu.':'Poucas vendas iguais ao seu, então entraram todas as parecidas: use como ideia, não como certeza.'} Pokemon comum precisa de nível 50 e nota 3,5 para ser anunciado.</p>`:`<p class="fraco">Não achei vendas de ${e(n)}. Confira o nome em inglês, como aparece no jogo.</p>`;desenha()},
+ async porta(f){const b=f.querySelector('.pri');b.disabled=true;$('#recado').textContent='';const acao=porta==='nova'?'senha':porta,r=await api('conta',JSON.stringify({acao,email:f.email?.value,senha:f.senha?.value})).catch(()=>'O QG não respondeu. Tente de novo.');b.disabled=false;if(r){const x=$('#recado');x.className=r.startsWith('ok:')?'r-ok':'r-ru';x.textContent=r.replace(/^ok:/,'');return}fechaPorta();await estadoNuvem();await recarrega();avisa(acao==='senha'?'Senha trocada':'Pronto, você entrou');buscaPrecos()},
+ async aparelho(f){await api('conta',JSON.stringify({acao:'nome',email:f.n.value}));avisa('Nome salvo');estadoNuvem()},
+ nivel(f){D.nivelTreinador=Math.round(entre(f.n.value,1,1e5,1));D.nivelPokemon=Math.round(entre(f.p.value,1,1e5,1));salvar('Nível atualizado')},
+ tarefa(f){D.tarefas.push({id:id(),nome:f.nome.value.trim(),freq:f.dataset.freq,vira:0});salvar('Tarefa criada')},
+ lembrete(f){const s=f.dia.value;D.lembretes.push({id:id(),nome:f.nome.value.trim(),tipo:s==='d'?'diario':'semanal',dia:s==='d'?0:+s,hora:f.hora.value,abrir:f.abrir.value,ativo:true,criado:iso()});salvar('Lembrete criado')},
+ gatilho(f){D.gatilhos.push({id:id(),nome:f.nome.value.trim(),quando:f.quando.value,valor:+f.valor.value,abrir:f.abrir.value,ativo:true,armado:iso()});salvar('Gatilho criado')},
+ poke(f){D.pokemon=f.pokemon.value.trim();D.tipoPokemon=f.tipo.value;salvar('Salvo')},
+ evento(f){D.eventoXp=entre(f.xp.value,0,5000,0);D.eventoFim=f.fim.value?f.fim.value+':00':'';salvar('Evento salvo')},
+ importa(f){const l=lerTabela(f.t.value);if(!l.length){avisa('Não achei rotas nesse texto. Copie desde a linha "# HUNT".');return}(D.rankings??={})[f.k.value]={lista:l,nv:D.nivelTreinador,meta:`${D.pokemon} nível ${D.nivelPokemon}`};$('#d').close();salvar(l.length+' rotas trazidas')}};
+const aoDigitar={area:()=>por('#r-areas',resAreas()),nv:()=>por('#r-areas',resAreas()),cap:()=>por('#r-cap',resCap()),bola:()=>por('#r-cap',resCap()),item:()=>{achado.serie='';por('#r-item',resItem())},tipo:()=>desenha()};
+document.addEventListener('input',ev=>{const k=ev.target.dataset?.i;if(k){busca[k]=ev.target.value;aoDigitar[k]()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-p],[data-a]');if(!b)return;if(b.dataset.p)abre(b.dataset.p);else acoes[b.dataset.a](b.dataset.v)});
+document.addEventListener('submit',ev=>{ev.preventDefault();document.activeElement?.blur?.();envios[ev.target.dataset.f]?.(ev.target)});
+document.addEventListener('change',ev=>{if(ev.target.id==='tipo'){D.diaTipo=ev.target.value;D.diaTipoEm=iso();salvar('Tipo do dia salvo')}});
+document.addEventListener('mousemove',ev=>{const t=ev.target.closest?.('[data-tip]'),d=$('#dica');d.classList.toggle('on',!!t);if(t){d.textContent=t.dataset.tip;d.style.left=Math.min(ev.clientX+12,innerWidth-d.offsetWidth-8)+'px';d.style.top=ev.clientY-38+'px'}});
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('cheia',!!document.fullscreenElement));
+const digitando=()=>$('#d').open||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox'||[...document.querySelectorAll('.pag.on form input')].some(i=>i.value!==i.defaultValue);
+async function vivo(){try{L=await api('vivo?c='+encodeURIComponent(D.contaPrincipal||''))||L;L.contas??=[];
+  if(!LOCAL&&!L.nv){const c=(D.contas||[]).find(x=>x.id===D.contaPrincipal)||(D.contas||[]).find(x=>x.nv);if(c?.nv)L.sync={nivelTreinador:c.nv,rotaAtual:c.lugar||null}}
+  if(LOCAL&&rev&&L.rev!=null&&String(L.rev)!==rev&&!digitando()&&!salvando())await recarrega();
+  let m=false;for(const k in L.sync)if(L.sync[k]!=null&&D[k]!==L.sync[k]){D[k]=L.sync[k];m=true}if(pag==='vivo'||!m)pintaVivo();else if(!digitando())desenha()}catch{L={estado:'semjogo',mobs:[],contas:[]};if(D.lembretes)pintaVivo()}setTimeout(vivo,LOCAL?pag==='vivo'&&online()?300:1500:5000)}
+let feitos=0;const salvando=()=>Date.now()-feitos<2500;{const s=salvar;salvar=m=>{feitos=Date.now();return s(m)}}
+const buscaHist=()=>LOCAL?fetch('/api/historico').then(r=>r.text()).then(t=>{lerHist(t);if(pag==='stats'&&!digitando())desenha()}).catch(()=>{}):null;
+const buscaTelas=()=>api('telas').then(t=>{TL=t||[];if(pag==='telas')desenha()}).catch(()=>{});
+const buscaPrecos=()=>api('precos').then(r=>{const v=PR.em;lerPrecos(r);if(PR.em!==v&&['planos','precos','carteira','guia'].includes(pag)&&!digitando())desenha()}).catch(()=>{});
+setInterval(async()=>{try{A=await api('avisos')}catch{return}buscaHist();if(pag==='telas')buscaTelas();if(pag==='agenda'&&!digitando())desenha();estadoNuvem()},15000);setInterval(buscaPrecos,120000);
+(async()=>{por('#mascote',vigia());
+ const h=new URLSearchParams((window.QGLINK||location.hash).slice(1));let nova=false;if(h.get('refresh_token')){history.replaceState(null,'',location.pathname);const r=await api('conta',JSON.stringify({acao:'link',token:h.get('refresh_token')})).catch(()=>'O QG não respondeu');if(r)setTimeout(()=>avisa(r),500);else nova=h.get('type')==='recovery'}else if(h.get('error_description')){history.replaceState(null,'',location.pathname);setTimeout(()=>avisa('Esse link venceu. Peça outro em Esqueci a senha.'),500)}
+ const d=await api('dados');rev=d._rev||'';const novo=!d.lembretes;D=novo?{...padrao(),...d}:d;try{A=await api('avisos')}catch{}
+ const mud=atualizaVersao();abre('vivo');if(mud||novo)salvar();await estadoNuvem();buscaPrecos();buscaHist();vivo();if(LOCAL)espelha();else api.aoMudar(()=>{estadoNuvem();if(!digitando())recarrega();buscaPrecos()});
+ if(nova){porta='nova';pintaPorta()}else if(!Q.ligada&&!ls('qg-sem'))pintaPorta()})();
+</script>
+</body>
+</html>
