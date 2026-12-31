@@ -90,6 +90,7 @@ body.cheia{grid-template-columns:1fr}
 .balao{background:var(--placa);border:3px solid var(--tinta);border-radius:12px;padding:6px 14px;position:relative;height:84px;min-width:0;margin-left:9px}.balao:before{content:"";position:absolute;left:-11px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:9px solid var(--tinta)}
 .l1{display:flex;align-items:center;gap:12px;height:38px}.l1>b{font:700 18px/1.2 "Segoe UI Variable Display","Segoe UI",sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l1>.b{flex:none}.l1>.dito{white-space:normal;max-height:66px;align-self:start;padding-top:6px}
 .l2{display:flex;gap:18px;height:28px;align-items:center;overflow:hidden}.l2 .d{font-size:14px;color:var(--fraco);white-space:nowrap}.l2 .d b{color:var(--texto);font-size:15px;font-variant-numeric:tabular-nums}
+.nmk{font:800 14px/20px "Segoe UI",sans-serif;font-style:normal;display:inline-block;min-width:20px;text-align:center;background:#ffde00;color:#0d0a1f;border-radius:4px;margin-right:6px}.l1>.avd,.l2 .avd{color:#ffde00;font-weight:700}.l1 .nmk{font-size:16px;line-height:24px;min-width:24px;margin-right:8px}.l2{flex-wrap:wrap;gap:0 16px}.l2 .d{line-height:28px}
 .bot{display:grid;grid-template-rows:40px 40px;gap:4px;justify-items:end;align-items:center}.bot .linha{flex-wrap:nowrap;gap:7px}.bot .seg{flex-wrap:nowrap}.bot button{white-space:nowrap}.jogar #aviso{top:auto;bottom:16px;right:16px}
 .quatro{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:32px;gap:4px 6px}.quatro button{display:flex;gap:4px 12px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;border:2px solid var(--tinta);border-radius:8px;background:var(--placa2);color:var(--fraco);padding:0 10px;font-size:13.5px;cursor:pointer}.quatro button.on{box-shadow:inset 0 0 0 2px var(--sol)}.quatro b{color:var(--texto)}
 #mascote:focus-visible{outline:0}#mascote{border:0;background:none;padding:0;cursor:pointer;line-height:0}.diz{color:var(--sol);font-weight:700}
@@ -1441,7 +1442,7 @@ function passos(c){const l=[],n=c.nv||D.nivelTreinador||1,al=alvoConta(c),M=al.a
  if(c.pk==='Charmander'&&c.pkNv>=40||c.pk==='Charmeleon'&&c.pkNv>=80)l.push({t:`${c.pk} já pode evoluir: use 1 Fire Stone`,onde:'Evoluir'});
  if(M&&(al.troca||c.centro))l.push({t:c.centro?`Volte a caçar: ${M.nome}`:`${M.nome} ${motivo(al)}`,onde:'Mapa',rota:1,b:['ir','Ir para lá',M.nome]});
  if(['shiny','diamante'].includes(id)&&c.bolas>=0&&c.bolas<200)l.push({t:`Compre bolas no Market: restam ${mil(c.bolas)}`,onde:'Market'});
- const gr=()=>{dia(/idlehub/i,'Vote no IdleHub: a cada 2 votos cai 1 diamante','Voto');if(n>=10)dia(/passe/i,'Pegue o prêmio do dia no Passe de Batalha','Passe')};
+ const gr=()=>{dia(/idlehub/i,'Vote no IdleHub: a cada 2 votos cai 1 diamante','Voto');if(n>=10)dia(/passe/i,'Passe de Batalha: pegue o prêmio do dia','Passe')};
  if(id==='diamante'){gr();sem('obj-tag','Use a tag IDLE no Discord: 5 diamantes, e mais 5 a cada 10 dias');dia(/top catch/i,'Top Catch: capture espécies diferentes nesta semana','Mapa')}
  if(n>=150&&['gemas','equilibrado','diamante'].includes(id))sem('obj-pvp','Entre no PvP Ranqueado: é grátis, e o mês paga gemas aos 2.000 primeiros','PvP');
  if(id==='gemas'||id==='tokens')if(n>=150)sem('obj-vender','Venda no RMT as fichas e os fragmentos que juntou','RMT');
@@ -1496,7 +1497,9 @@ function ritmoItem(k){const i={pocoes:9,bolas:8}[k],r=H.filter(x=>x.t>Date.now()
 let J={abertas:[],conta:1,cheia:false},passo=null,quer=null,ultPalco='',ultProf='',profOn=ls('qg-prof')!==false;
 // o que o Lordelas marca em cima do jogo, na ordem do que mais ajuda agora. Quem clica é sempre a pessoa
 function conselhos(c,frente){if(!c?.nv)return[];if(frente&&passo)return[{onde:'Mapa',t:'Abra o Mapa',num:'1',rota:1},{onde:'buscar',t:'Clique e cole: Ctrl+V',num:'2',rota:1},{onde:passo,t:'Entre nesta área',num:'3',rota:1}];
- const l=passos(c).filter(p=>p.onde).slice(0,3).map(p=>({onde:p.onde,t:p.t}));l.push({onde:'gratis',t:''});return l.map((a,i)=>({...a,num:String(i+1)}))}
+ const l=passos(c).filter(p=>p.onde).slice(0,3).map(p=>({onde:p.onde,t:p.t}));if(c.livres?.length)l.push({onde:'gratis',t:`Ligue ${c.livres.join(' e ')}: é grátis`});return l.map((a,i)=>({...a,num:String(i+1)}))}
+// o texto das marcas mora na faixa, fora do jogo: número amarelo igual ao do contorno
+const selo=n=>`<i class="nmk">${n}</i>`,marcaDa=c=>APP&&profOn?conselhos(c,false):[];
 function professor(){if(!APP)return;const o={};if(profOn&&pag==='jogar')for(const a of J.abertas){const c=(L.contas||[]).find(c=>c.nick&&c.nick===a.nick)||(J.abertas.length===1?L:null),k=conselhos(c,a.n===J.conta);if(k.length)o[a.n]=k}const s=JSON.stringify(o);if(s!==ultProf){ultProf=s;manda({professor:Object.keys(o).length?o:null})}}
 // a conta que está na frente é a que manda no nível, na área e nos conselhos
 function segue(){const f=J.abertas.find(a=>a.n===J.conta)?.nick?.toLowerCase();if(f&&D.lembretes&&D.contaPrincipal!==f&&(L.contas||[]).some(c=>c.conta===f)){D.contaPrincipal=f;passo=quer;quer=null;salvar();return true}}
@@ -1504,13 +1507,13 @@ function segue(){const f=J.abertas.find(a=>a.n===J.conta)?.nick?.toLowerCase();i
 function pintaFaixa(){if(segue())return;professor();const d=decisao(),b=(a,t,v='',p='')=>`<button class="b min${p}" data-a="${a}" data-v="${e(v)}">${t}</button>`,x=(t,v)=>`<span class="d">${t} <b>${v}</b></span>`,st=L.estado,ent=!J.abertas.find(a=>a.n===J.conta)?.nick;let h='',s='';
  if(passo&&D.rotaAtual===passo)passo=null;
  const nums=()=>x('XP/h',d.agora?mil(Math.round(d.agora)):'?')+x('Nível '+((D.nivelTreinador||1)+1)+' em',d.agora?dur(d.hAqui*36e5):'?')+x('Poções',L.pocoes>=0?mil(L.pocoes):'?')+x('Bolas',L.bolas>=0?mil(L.bolas):'?');
- if(passo){h=`<b>${e(passo)}</b>${b('passoFim','Pronto')}`;s='<span class="d">1. <b>Mapa</b></span><span class="d">2. <b>Ctrl+V</b> em “buscar área”</span><span class="d">3. clique na área</span>'}
+ if(passo){h=`<b>${e(passo)}</b>${b('passoFim','Pronto')}`;s=`<span class="d">${selo(1)}<b>Mapa</b></span><span class="d">${selo(2)}<b>Ctrl+V</b> em “buscar área”</span><span class="d">${selo(3)}clique na área</span>`}
  else if(ent||st!=='ok'&&!L.nv){h=`<b>Entre com a conta ${J.conta} do jogo</b>`;s='<span class="d">São até 4, uma em cada lugar. O login fica guardado.</span>'}
- else if(Date.now()<ditoAte)h=`<b class="dito">${e(dito)}</b>`;
+ else if(Date.now()<ditoAte&&!passos(L).some(p=>p.t===dito))h=`<b class="dito">${e(dito)}</b>`;
  else if(st==='semconexao'){h=`<b class="r-ru">O jogo parou aqui</b>${b('recarrega','Abrir de novo','',' pri')}`;s='<span class="d">Ele caiu ou a conta está aberta em outro lugar</span>'}
  else if(st==='parado'){h=`<b class="r-ru">A imagem parou</b>${b('recarrega','Recarregar','',' pri')}`}
  else if(st==='coberto'){h='<b>Tem um aviso na frente do jogo</b>';s='<span class="d">Feche ele com um clique para o QG voltar a ler</span>'}
- else{const p=passos(L)[0];h=p?`<b${p.ok?' class="r-ok"':''}>${e(p.t)}</b>${p.b?b(p.b[0],p.b[1],p.b[2],' pri'):''}`:'';s=nums()}
+ else{const p=passos(L)[0],ms=marcaDa(L),eu=ms.find(m=>m.t===p?.t);s=ms.filter(m=>m!==eu).map(m=>`<span class="d avd" title="${e(m.t)}">${selo(m.num)}${e(m.t.split(':')[0])}</span>`).join('');h=p?`<b${p.ok?' class="r-ok"':eu?' class="avd"':''}>${eu?selo(eu.num):''}${e(p.t)}</b>${p.b?b(p.b[0],p.b[1],p.b[2],' pri'):''}`:'';s+=nums()}
  const lugares=[1,2,3,4].map(n=>{const a=J.abertas.find(a=>a.n===n);return`<button data-a="slot" data-v="${n}" class="${n===J.conta?'on':''}" title="${a?'Conta '+n:'Abrir a conta '+n}">${n}${a?.nick?' '+e(a.nick):a?'':' +'}</button>`}).join('');
  if(!$('#dizer'))$('#faixa').innerHTML='<div class="balao" id="dizer"></div><div class="bot" id="botoes"></div>';
  por('#dizer',J.juntas?`<div class="quatro">${J.abertas.map(a=>{const c=(L.contas||[]).find(c=>c.nick&&c.nick===a.nick);return`<button data-a="slot" data-v="${a.n}" class="${a.n===J.conta?'on':''}"><b>${a.n} ${e(a.nick||'Entre nesta conta')}</b>${c?`<span>Nv ${c.nv}</span><span>${c.estado==='semconexao'?'parado':e(c.lugar||'?')}</span><span>${c.xpH!=null?mil(Math.round(c.xpH))+' XP/h':'medindo XP'}</span><span>vida ${c.hpPct>=0?pct(c.hpPct):'?'}</span>`:''}</button>`}).join('')}</div>`:`<div class="l1">${h}</div><div class="l2">${s}</div>`);
