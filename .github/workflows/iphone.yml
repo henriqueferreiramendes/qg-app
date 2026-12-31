@@ -1,0 +1,30 @@
+# Abre a tela do QG no Safari de um iPhone simulado e guarda as fotos no ramo "fotos"
+name: iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/iphone.yml']
+permissions:
+  contents: write
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir no iPhone simulado
+        run: |
+          ID="$(xcrun simctl list devices available | grep -E '^ +iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}')"
+          xcrun simctl list devices available | grep "$ID"
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          U=https://henriqueferreiramendes.github.io/qg-app/
+          mkdir -p fotos
+          xcrun simctl openurl "$ID" "$U"; sleep 40
+          xcrun simctl io "$ID" screenshot fotos/1-abrir.png
+          xcrun simctl openurl "$ID" "$U?t=2#error_description=teste"; sleep 12
+          xcrun simctl io "$ID" screenshot fotos/2-link.png
+      - name: Guardar as fotos
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan fotos; git rm -rqf --cached .; git add -f fotos; git commit -qm "Fotos do iPhone simulado"; git push -qf origin fotos
