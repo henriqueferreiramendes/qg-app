@@ -2913,7 +2913,7 @@ Conta quantas **espécies diferentes** você capturou **com bola** de domingo a 
 | 2º ao 10º | 20 diamantes |
 | 11º ao 100º | 5 diamantes |
 Além da posição, cada marca de espécies na semana dá boosts: {{topcatch}}
->> A captura da Torre também conta. E quem quer volume pula de área assim que captura: cada espécie nova vale o mesmo ponto, então as de chance maior primeiro. O QG monta essa fila em **Caçar, Capturar**.
+>> A captura da Torre também conta. E quem quer volume pula de área assim que captura: cada espécie nova vale o mesmo ponto, então as de chance maior primeiro. O QG monta essa fila em **Decisões, Capturar**.
 
 @@ evolucao|2|Evoluir|Nível, pedra, as exceções e o atalho para completar famílias|evoluir evolução eevee nível pedra bebê forma final família cadeia
 Evoluir pede **duas coisas juntas**: o nível certo e **1 pedra** do tipo. Faltando uma, o botão recusa e não gasta nada.
@@ -3052,7 +3052,7 @@ Quem está abaixo do nível do meio do servidor tem um escudinho dourado: os sel
 Sem o escudo, se o ícone do dia piscar em vermelho, os selvagens daquela área estão dobrados contra você. Troque de área até as 18h do dia seguinte.
 ## Onde não vale
 PvP, guerra, torneios, chefes, Raid, Safari, Arena Mística, Torre e ginásios.
->> Dia do **seu** tipo é o dia de tentar a área mais forte que você já abriu. Em **Caçar, Onde caçar**, conte qual é o tipo de hoje e os planos mudam sozinhos.
+>> Dia do **seu** tipo é o dia de tentar a área mais forte que você já abriu. Em **Decisões, Onde caçar**, conte qual é o tipo de hoje e os planos mudam sozinhos.
 
 @@ captura|3|Captura|A chance de verdade de cada bola, quanto custa um pokemon e o que aumenta|capturar pokebola bola chance ultra beast great poke ball pegar arremesso corpo
 Só se captura **corpo no chão**. Cada corpo aceita **uma** bola: errou, ele some.
@@ -3079,7 +3079,7 @@ O selvagem luta no nível da área, mas o capturado entra no máximo no nível d
 Todos multiplicam entre si, até o teto de 10%.
 ## Jogar bola sozinho
 A automação **Pokebola** é VIP. Ela joga uma bola por corpo, a cada 1,2 segundo. **Até capturar** para na primeira. **Sem parar** segue para sempre, e é a certa para shiny. Sem VIP, você tem 30 segundos por corpo para clicar.
->> Em **Caçar, Capturar** o QG calcula quem vale a pena pegar agora, quantas derrotas vai levar e quanto ouro gasta.
+>> Em **Decisões, Capturar** o QG calcula quem vale a pena pegar agora, quantas derrotas vai levar e quanto ouro gasta.
 
 @@ prey|3|Prey: a cartela do dia|O bônus grátis das 18h, quando pagar por outra roleta e quando parar|prey cartela roleta estrela dano defensivo spawn bônus diario espécie
 Uma cartela por dia, **de graça**, que dá um bônus contra **uma** espécie. Fica em **Mochila, Prey**. A segunda cartela custa 100 diamantes, uma vez só.
