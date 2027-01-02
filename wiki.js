@@ -3225,6 +3225,7 @@ Abra o botão da guild e vá no **Quadro**. Use **só as que posso entrar** e or
 - Quem sai espera 5 minutos para entrar em outra e **24 horas** para lutar por ela.
 - Doação não volta, nem para quem é expulso.
 - Criar custa 250.000 de ouro. Trocar o nome, 50 diamantes.
+- Uma guild só com as suas contas não dá bônus: com até **15 pessoas** não existe reserva para o Boss Raid, e abaixo da 64ª em força ela não entra na guerra.
 ## Sub-dono
 Faz quase tudo que o dono faz: convida, expulsa, escala o time, cuida da guerra e do chat. Só não apaga a guild, não passa a liderança e não nomeia outro.
 
@@ -3587,7 +3588,7 @@ O QG só faz a conta. Endereço, senha e saque são sempre com você, direto no 
 Diamante é consumo: gastou, acabou. Não vende e não saca. Dá para ganhar sem pagar, e [[gratis]] conta como.
 ## O que existe
 | Coisa | Diamantes | Efeito |
-| VIP | varia | +50% de XP nos dois níveis e todas as automações |
+| VIP | 10 por 30 dias | +50% de XP nos dois níveis e todas as automações |
 | Boosts | varia | XP, XP Pokemon, Loot, Captura e Shiny, de 1 hora a 30 dias |
 | Passe Premium | 50 | 30 dias de prêmio em dobro. Veja [[passe]] |
 | Segunda cartela de Prey | 100 | Para sempre |
@@ -3602,7 +3603,7 @@ Diamante é consumo: gastou, acabou. Não vende e não saca. Dá para ganhar sem
 - Tipos diferentes rodam juntos e se multiplicam.
 - O **Pacote de Suprimentos** é o que dá mais bola por diamante, uma vez por semana.
 ## Com poucos diamantes
-Primeiro o que é para sempre, depois o que é por tempo. Com 50, o Passe Premium devolve cerca de 20 dias de VIP dentro do mês, espalhados entre os prêmios.
+O VIP vem antes de tudo: 10 diamantes, e o voto de cada dia já paga. Depois, primeiro o que é para sempre, depois o que é por tempo. Com 50, o Passe Premium devolve cerca de 20 dias de VIP dentro do mês, espalhados entre os prêmios.
 
 @@ gratis|5|Diamante de graça|Todos os caminhos sem pagar, do mais fácil ao mais difícil|diamante gratis votar voto discord tag idle indicar convite codigo resgatar
 | Caminho | Ganha | Esforço |
@@ -3924,7 +3925,7 @@ Existe um limite perto de **1.100 derrotas por hora**, porque andar até o próx
 ## Antes de um botão que assusta
 Pare e pergunte ao Lordelas. Se aqui diz que **não se desfaz**, espere até amanhã. Nada no jogo obriga a decidir na hora.
 
-@@ quatro|7|Jogar com quatro contas|Um papel para cada uma e a soma que fica maior que as partes|quatro contas 4 multi papel dividir estrategia juntas poção
+@@ quatro|7|Jogar com quatro contas|O que soma de verdade e o que só dá trabalho|quatro contas 4 multi papel dividir estrategia juntas poção
 Quatro é o máximo por pessoa, e é o que o QG acompanha. Veja antes [[contas]], sobre vincular.
 ## O que se multiplica por quatro
 - O Passe, o voto, as quests e a Prey grátis.
@@ -3935,13 +3936,11 @@ Quatro é o máximo por pessoa, e é o que o QG acompanha. Veja antes [[contas]]
 - O vínculo do Discord é de uma conta só.
 - Ouro enviado entre elas perde 15%.
 - O PvP entre elas não vale ponto.
-## Papéis que combinam
-| Papel | Onde fica | O que faz |
-| Líder | Área de mais XP | Abre regiões |
-| Coletora | [[outland]] | Tokens e fragmentos |
-| Caçadora | Área de captura | Top Catch e shiny |
-| Vendedora | Área de pedras | Anuncia e guarda |
-Não é obrigatório. Com todas abaixo do nível 150, o melhor é as quatro subirem juntas.
+## O que faz a equipe ganhar mais
+- **Nenhuma parada.** Cuide das quatro na mesma visita, começando pela que perde mais por hora.
+- **Todas numa guild grande**, com mais de 15 pessoas. Até a reserva ganha. Veja [[guild]].
+- **Uma paga a poção da outra** só quando faltar, porque o envio queima 15%.
+Dividir papéis não junta mais gemas: uma conta não ajuda a outra a caçar. Com todas abaixo do nível 150, o melhor é as quatro subirem juntas.
 ## Cada conta é uma conta
 No QG, as automações e avisos ligam separados, um por conta ou nas quatro de uma vez, em **Automações**.
 
